@@ -60,18 +60,22 @@ CONFIGS = [
     # E1.3 — alternative strategies
     {"strategy": "semantic"},
     {"strategy": "propositional"},
-    # late chunking is attempted last — skipped silently if no JINA_API_KEY
-    {"strategy": "late", "chunk_size": 512, "overlap": 0.0},
+    # E1.4 — late chunking (needs a long-context embedder, so it runs on
+    # config.late_chunking_embedding_model). It is compared only against the naive
+    # "sentence" control on the SAME model and SAME boundaries, not against E1.1–E1.3.
+    {"strategy": "sentence", "chunk_size": 512, "embedding": "late_chunking"},
+    {"strategy": "late", "chunk_size": 512, "embedding": "late_chunking"},
 ]
 
 
+def embedding_model_for(params: dict, config: Config) -> str:
+    if params.get("embedding") == "late_chunking":
+        return config.late_chunking_embedding_model
+    return config.default_embedding_model
+
+
 def collection_name(params: dict) -> str:
-    strategy = params["strategy"]
-    if strategy == "fixed":
-        size = params.get("chunk_size", 512)
-        overlap = int(params.get("overlap", 0.0) * 100)
-        return f"rq1_fixed_{size}_o{overlap}"
-    return f"rq1_{strategy}"
+    return run_name(params).replace("-", "_")
 
 
 def run_name(params: dict) -> str:
@@ -80,6 +84,8 @@ def run_name(params: dict) -> str:
         size = params.get("chunk_size", 512)
         overlap = int(params.get("overlap", 0.0) * 100)
         return f"rq1-fixed-{size}-overlap{overlap}pct"
+    if params.get("embedding") == "late_chunking":
+        return f"rq1-latepair-{strategy}-{params.get('chunk_size', 512)}"
     return f"rq1-{strategy}"
 
 
@@ -93,7 +99,7 @@ def load_qa(path: Path, n: int) -> list[dict]:
 
 def build_chunks(docs, params: dict, config: Config) -> tuple[list[Chunk], float]:
     strategy = params["strategy"]
-    kwargs = {k: v for k, v in params.items() if k != "strategy"}
+    kwargs = {k: v for k, v in params.items() if k not in ("strategy", "embedding")}
     return chunk_with_cost(docs, strategy=strategy, config=config, **kwargs)
 
 
@@ -104,12 +110,16 @@ def index_chunks(
     coll: str,
     recreate: bool,
 ) -> None:
-    store.create_collection(coll, vector_size=embedder.dims, recreate=recreate)
+    precomputed = [c.embedding for c in chunks if c.embedding is not None]
+    if precomputed and len(precomputed) != len(chunks):
+        raise ValueError("Część chunków ma gotowe embeddingi, a część nie — indeks byłby niespójny")
+    dims = len(precomputed[0]) if precomputed else embedder.dims
+    store.create_collection(coll, vector_size=dims, recreate=recreate)
     if store.count(coll) == len(chunks) and not recreate:
         logger.info(f"Collection '{coll}' already indexed — skipping")
         return
-    texts = [c.text for c in chunks]
-    embeddings = embedder.embed(texts)
+    # Late chunking embeddings must not be recomputed — that would erase the strategy
+    embeddings = precomputed or embedder.embed([c.text for c in chunks])
     store.index(chunks, embeddings, coll)
 
 
@@ -122,7 +132,7 @@ def evaluate_config(
     generate: bool = True,
     chunking_cost: float = 0.0,
 ) -> dict:
-    embedder = get_embedder(config.default_embedding_model, config)
+    embedder = get_embedder(embedding_model_for(params, config), config)
     store = VectorStore(config.qdrant_host, config.qdrant_port)
     index_chunks(chunks, embedder, store, coll, recreate=True)
     # One-off cost, reported separately from per-query cost for the RQ6 Pareto analysis
@@ -254,8 +264,8 @@ def main() -> None:
         coll = collection_name(params)
         logger.info(f"\n{'='*60}\nRunning: {rname}\n{'='*60}")
 
-        if params["strategy"] == "late" and not config.jina_api_key:
-            logger.warning("Skipping late chunking — JINA_API_KEY not set")
+        if params.get("embedding") == "late_chunking" and not config.jina_api_key:
+            logger.warning(f"Pomijam {rname} — brak JINA_API_KEY")
             continue
 
         try:
@@ -271,7 +281,7 @@ def main() -> None:
                 "strategy": params["strategy"],
                 "chunk_size": params.get("chunk_size", "n/a"),
                 "overlap_pct": int(params.get("overlap", 0.0) * 100),
-                "embedding_model": config.default_embedding_model,
+                "embedding_model": embedding_model_for(params, config),
                 "llm_model": config.default_llm_model,
                 "top_k": config.default_top_k,
                 "eval_sample": args.eval_sample,

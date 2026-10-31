@@ -15,7 +15,7 @@ from shared.types import Chunk, Document
 
 logger = logging.getLogger(__name__)
 
-ChunkStrategy = Literal["fixed", "semantic", "propositional", "late"]
+ChunkStrategy = Literal["fixed", "semantic", "sentence", "propositional", "late"]
 
 _TOKENIZER = tiktoken.get_encoding("cl100k_base")
 
@@ -64,18 +64,20 @@ def chunk_with_cost(
     per_doc_chunkers = {
         "fixed": _fixed_chunker,
         "semantic": _semantic_chunker,
-        "late": _late_chunker,
+        "sentence": _sentence_chunker,
     }
 
     if strategy == "propositional":
         all_chunks, cost = _propositional_chunk_all(documents, config)
+    elif strategy == "late":
+        all_chunks, cost = _late_chunk_all(documents, config, **kwargs)
     elif strategy in per_doc_chunkers:
         all_chunks = []
         for doc in documents:
             all_chunks.extend(per_doc_chunkers[strategy](doc, config=config, **kwargs))
         cost = 0.0
     else:
-        raise ValueError(f"Nieznana strategia: {strategy}. Dostępne: {[*per_doc_chunkers, 'propositional']}")
+        raise ValueError(f"Nieznana strategia: {strategy}. Dostępne: {[*per_doc_chunkers, 'propositional', 'late']}")
 
     logger.info(f"Strategia '{strategy}': {len(all_chunks)} chunków z {len(documents)} dokumentów")
     return all_chunks, cost
@@ -228,78 +230,98 @@ def _proposition_cache_key(text: str) -> str:
 
 # ── Late Chunking ─────────────────────────────────────────────────────────────
 
-def _late_chunker(
-    doc: Document,
-    chunk_size: int = 512,
-    overlap: float = 0.0,
-    config: Config | None = None,
-    **_,
-) -> list[Chunk]:
+def _group_sentences(sentences: list[str], chunk_size: int) -> list[list[int]]:
+    """Greedy grouping of consecutive sentences into chunks of at most chunk_size tokens."""
+    groups: list[list[int]] = []
+    current: list[int] = []
+    current_tokens = 0
+    for i, sentence in enumerate(sentences):
+        token_count = count_tokens(sentence)
+        if current and current_tokens + token_count > chunk_size:
+            groups.append(current)
+            current, current_tokens = [], 0
+        current.append(i)
+        current_tokens += token_count
+    if current:
+        groups.append(current)
+    return groups
+
+
+def _sentence_chunker(doc: Document, chunk_size: int = 512, config: Config | None = None, **_) -> list[Chunk]:
     """
-    Late chunking: najpierw embedduje cały dokument używając Jina API (late_chunking=True),
-    które zwraca embeddingi na poziomie zdań zachowując pełny kontekst dokumentu.
-    Następnie łączy zdania w chunki zadanego rozmiaru.
-
-    Wymaga JINA_API_KEY. Fallback do fixed-size jeśli klucz niedostępny.
+    Naive control for late chunking: identical sentence-aligned boundaries, but each
+    chunk is embedded on its own later. Comparing against this isolates the effect
+    of contextual (late) embedding from the effect of where chunks are cut.
     """
-    config = config or Config.load()
-
-    if not config.jina_api_key:
-        logger.warning("JINA_API_KEY nie ustawiony — late chunking fallback do fixed-size")
-        return _fixed_chunker(doc, chunk_size=chunk_size, overlap=overlap)
-
-    import requests
-
     sentences = _split_into_sentences(doc.text)
-    if not sentences:
-        return _fixed_chunker(doc, chunk_size=chunk_size, overlap=overlap)
+    return [
+        _make_chunk(doc, i, " ".join(sentences[j] for j in group), {"strategy": "sentence", "chunk_size": chunk_size})
+        for i, group in enumerate(_group_sentences(sentences, chunk_size))
+    ]
 
-    response = requests.post(
-        "https://api.jina.ai/v1/embeddings",
-        headers={
-            "Authorization": f"Bearer {config.jina_api_key}",
-            "Content-Type": "application/json",
-        },
-        json={
-            "model": "jina-embeddings-v3",
-            "input": sentences,
-            "task": "retrieval.passage",
-            "late_chunking": True,
-        },
-        timeout=60,
-    )
-    response.raise_for_status()
-    sentence_embeddings = [item["embedding"] for item in response.json()["data"]]
 
-    # Łączymy zdania w chunki wg limitu tokenów, embeddingi poolujemy przez mean
-    chunks = []
-    chunk_idx = 0
-    i = 0
-    while i < len(sentences):
-        buffer_sentences = []
-        buffer_tokens = 0
-        buffer_embeddings = []
+def _late_chunk_all(
+    documents: list[Document],
+    config: Config,
+    chunk_size: int = 512,
+    **_,
+) -> tuple[list[Chunk], float]:
+    """
+    Late chunking: cały dokument przechodzi przez model naraz (Jina, late_chunking=True),
+    więc embedding każdego zdania „widzi” kontekst całego dokumentu. Zdania łączymy
+    w chunki (te same granice co _sentence_chunker), a ich embeddingi uśredniamy.
 
-        while i < len(sentences):
-            token_count = len(_TOKENIZER.encode(sentences[i]))
-            if buffer_tokens + token_count > chunk_size and buffer_sentences:
-                break
-            buffer_sentences.append(sentences[i])
-            buffer_tokens += token_count
-            buffer_embeddings.append(sentence_embeddings[i])
-            i += 1
+    Chunks come back with .embedding set — they must be indexed as-is and queried
+    with the same model (config.late_chunking_embedding_model), never re-embedded.
+    The returned cost is the Jina embedding cost, i.e. this strategy's indexing cost.
+    """
+    if not config.jina_api_key:
+        raise ValueError("Late chunking wymaga JINA_API_KEY")
 
-        text = " ".join(buffer_sentences)
-        # Mean pooling embedów zdań w chunku
-        import numpy as np
-        pooled = list(np.mean(buffer_embeddings, axis=0))
+    import numpy as np
 
-        c = _make_chunk(doc, chunk_idx, text, {"strategy": "late", "chunk_size": chunk_size})
-        c.embedding = pooled
-        chunks.append(c)
-        chunk_idx += 1
+    from shared.cost_calculator import embedding_cost
+    from shared.embedders import jina_embed_request
 
-    return chunks
+    model = config.late_chunking_embedding_model
+
+    def process(doc: Document) -> tuple[list[Chunk], int]:
+        sentences = _split_into_sentences(doc.text)
+        if not sentences:
+            return [], 0
+        data = jina_embed_request(
+            config.jina_api_key, model, sentences, task="retrieval.passage", late_chunking=True
+        )
+        sentence_embeddings = [item["embedding"] for item in sorted(data["data"], key=lambda x: x["index"])]
+        if len(sentence_embeddings) != len(sentences):
+            raise RuntimeError(f"Jina zwróciła {len(sentence_embeddings)} embeddingów dla {len(sentences)} zdań")
+
+        chunks: list[Chunk] = []
+        for i, group in enumerate(_group_sentences(sentences, chunk_size)):
+            c = _make_chunk(
+                doc, i, " ".join(sentences[j] for j in group),
+                {"strategy": "late", "chunk_size": chunk_size, "embedding_model": model},
+            )
+            c.embedding = np.mean([sentence_embeddings[j] for j in group], axis=0).tolist()
+            chunks.append(c)
+        return chunks, data.get("usage", {}).get("total_tokens", 0)
+
+    results: dict[str, list[Chunk]] = {}
+    total_tokens = 0
+    t0 = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=config.jina_max_workers) as pool:
+        futures = {pool.submit(process, doc): doc for doc in documents}
+        for done, future in enumerate(as_completed(futures), start=1):
+            doc_chunks, tokens = future.result()  # any failure aborts: a partial index is not comparable
+            results[futures[future].id] = doc_chunks
+            total_tokens += tokens
+            if done % 100 == 0 or done == len(documents):
+                logger.info(f"Late chunking: {done}/{len(documents)} ({time.perf_counter() - t0:.0f}s)")
+
+    all_chunks = [c for doc in documents for c in results[doc.id]]
+    cost = embedding_cost(model, total_tokens)
+    logger.info(f"Late chunking [{model}]: {total_tokens} tokenów, koszt ${cost:.4f}")
+    return all_chunks, cost
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────

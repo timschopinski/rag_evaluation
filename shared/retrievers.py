@@ -30,7 +30,7 @@ class VectorRetriever(BaseRetriever):
         self._collection = collection_name
 
     def retrieve(self, query: str, top_k: int = 5) -> list[RetrievalResult]:
-        query_embedding = self._embedder.embed([query])[0]
+        query_embedding = self._embedder.embed_query(query)
         return self._store.search(query_embedding, self._collection, top_k=top_k)
 
 

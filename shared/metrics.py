@@ -45,7 +45,7 @@ def evaluate_rag(
     return MetricsResult(
         context_precision=ragas_scores.get("context_precision", 0.0),
         context_recall=ragas_scores.get("context_recall", 0.0),
-        answer_relevance=ragas_scores.get("answer_relevancy", 0.0),
+        answer_relevance=ragas_scores.get("answer_relevance", 0.0),
         faithfulness=ragas_scores.get("faithfulness", 0.0),
         hallucination_rate=float(hallucination),
         correct_refusal=refusal,
@@ -78,6 +78,127 @@ def evaluate_retrieval_only(
 
 # ── RAGAS ─────────────────────────────────────────────────────────────────────
 
+# RAGAS metric name → our MLflow metric name (names fixed by CLAUDE.md)
+_RAGAS_NAME_MAP = {
+    "llm_context_precision_with_reference": "context_precision",
+    "context_recall": "context_recall",
+    "answer_relevancy": "answer_relevance",
+    "faithfulness": "faithfulness",
+}
+RAGAS_METRIC_NAMES = list(_RAGAS_NAME_MAP.values())
+
+
+@dataclass
+class RagasSample:
+    question: str
+    answer: str
+    contexts: list[str]
+    ground_truth: str
+
+
+@dataclass
+class RagasBatchResult:
+    per_sample: list[dict[str, float]]  # NaN where RAGAS failed for a sample
+    means: dict[str, float]             # NaN-ignoring means
+    failed_counts: dict[str, int]
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+
+
+def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBatchResult:
+    """
+    One evaluate() call for the whole batch — RAGAS parallelises internally, so
+    per-sample calls would be several times slower.
+
+    The judge LLM/embeddings come from config.eval_* and never from the system
+    under test; otherwise RQ2/RQ4 would change the ruler together with the object.
+    Judge cost covers LLM calls only; answer_relevancy also embeds a few short
+    generated questions per sample, which is negligible and not counted.
+    """
+    import math
+
+    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+    from ragas import EvaluationDataset, evaluate
+    from ragas.cost import get_token_usage_for_openai
+    from ragas.embeddings import LangchainEmbeddingsWrapper
+    from ragas.llms import LangchainLLMWrapper
+    from ragas.metrics import (
+        Faithfulness,
+        LLMContextPrecisionWithReference,
+        LLMContextRecall,
+        ResponseRelevancy,
+    )
+
+    from shared.cost_calculator import llm_cost
+
+    config.require_openai()
+    if not samples:
+        nan = float("nan")
+        return RagasBatchResult([], {m: nan for m in RAGAS_METRIC_NAMES}, {m: 0 for m in RAGAS_METRIC_NAMES}, 0, 0, 0.0)
+
+    # bypass_n: langchain-openai drops the n= parameter RAGAS sets, so answer_relevancy
+    # silently got 1 generated question instead of 3; separate calls restore that
+    llm = LangchainLLMWrapper(
+        ChatOpenAI(model=config.eval_llm_model, temperature=0.0, api_key=config.openai_api_key),
+        bypass_n=True,
+    )
+    embeddings = LangchainEmbeddingsWrapper(
+        OpenAIEmbeddings(model=config.eval_embedding_model, api_key=config.openai_api_key)
+    )
+
+    dataset = EvaluationDataset.from_list([
+        {
+            "user_input": s.question,
+            "response": s.answer,
+            "retrieved_contexts": s.contexts,
+            "reference": s.ground_truth,
+        }
+        for s in samples
+    ])
+
+    result = evaluate(
+        dataset,
+        metrics=[LLMContextPrecisionWithReference(), LLMContextRecall(), ResponseRelevancy(), Faithfulness()],
+        llm=llm,
+        embeddings=embeddings,
+        token_usage_parser=get_token_usage_for_openai,
+        show_progress=False,
+    )
+
+    df = result.to_pandas()
+    per_sample: list[dict[str, float]] = []
+    for _, row in df.iterrows():
+        per_sample.append({
+            ours: float(row[theirs]) if theirs in df.columns and row[theirs] is not None else float("nan")
+            for theirs, ours in _RAGAS_NAME_MAP.items()
+        })
+
+    means: dict[str, float] = {}
+    failed_counts: dict[str, int] = {}
+    for name in RAGAS_METRIC_NAMES:
+        values = [r[name] for r in per_sample if not math.isnan(r[name])]
+        failed_counts[name] = len(per_sample) - len(values)
+        means[name] = sum(values) / len(values) if values else float("nan")
+        if failed_counts[name]:
+            logger.warning(f"RAGAS: {failed_counts[name]}/{len(per_sample)} próbek bez wyniku dla '{name}'")
+
+    usage = result.total_tokens()
+    # total_tokens() returns a list when several models were used; we use one judge
+    if isinstance(usage, list):
+        input_tokens = sum(u.input_tokens for u in usage)
+        output_tokens = sum(u.output_tokens for u in usage)
+    else:
+        input_tokens, output_tokens = usage.input_tokens, usage.output_tokens
+
+    cost = llm_cost(config.eval_llm_model, input_tokens, output_tokens)
+    logger.info(
+        f"[RAGAS/{config.eval_llm_model}] {len(samples)} próbek | in={input_tokens} out={output_tokens} "
+        f"koszt=${cost:.4f}"
+    )
+    return RagasBatchResult(per_sample, means, failed_counts, input_tokens, output_tokens, cost)
+
+
 def _run_ragas(
     question: str,
     answer: str,
@@ -86,22 +207,11 @@ def _run_ragas(
     config: Config,
 ) -> dict[str, float]:
     try:
-        from datasets import Dataset
-        from ragas import evaluate
-        from ragas.metrics import context_precision, context_recall, answer_relevancy, faithfulness
-
-        data = {
-            "question": [question],
-            "answer": [answer],
-            "contexts": [contexts],
-            "ground_truth": [ground_truth],
-        }
-        dataset = Dataset.from_dict(data)
-        result = evaluate(dataset, metrics=[context_precision, context_recall, answer_relevancy, faithfulness])
-        return dict(result)
+        result = evaluate_ragas_batch([RagasSample(question, answer, contexts, ground_truth)], config)
+        return result.per_sample[0]
     except Exception as e:
         logger.warning(f"RAGAS ewaluacja nie powiodła się: {e}")
-        return {"context_precision": 0.0, "context_recall": 0.0, "answer_relevancy": 0.0, "faithfulness": 0.0}
+        return {name: 0.0 for name in RAGAS_METRIC_NAMES}
 
 
 # ── Custom metrics ────────────────────────────────────────────────────────────
@@ -144,9 +254,10 @@ def _precision_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
 def _recall_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
     if not relevant:
         return 0.0
-    retrieved_k = retrieved[:k]
-    hits = sum(1 for r in retrieved_k if r in relevant)
-    return hits / len(relevant)
+    # Retrieved ids may repeat (several chunks of one doc); each relevant id counts once
+    relevant_set = set(relevant)
+    hits = len(relevant_set & set(retrieved[:k]))
+    return hits / len(relevant_set)
 
 
 def _mean_reciprocal_rank(retrieved: list[str], relevant: list[str]) -> float:
@@ -158,11 +269,14 @@ def _mean_reciprocal_rank(retrieved: list[str], relevant: list[str]) -> float:
 
 def _ndcg_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
     import math
-    dcg = sum(
-        1.0 / math.log2(rank + 2)
-        for rank, item in enumerate(retrieved[:k])
-        if item in relevant
-    )
-    ideal_hits = min(len(relevant), k)
+    relevant_set = set(relevant)
+    # Only the first occurrence of each relevant id gains credit, otherwise NDCG can exceed 1
+    seen: set[str] = set()
+    dcg = 0.0
+    for rank, item in enumerate(retrieved[:k]):
+        if item in relevant_set and item not in seen:
+            seen.add(item)
+            dcg += 1.0 / math.log2(rank + 2)
+    ideal_hits = min(len(relevant_set), k)
     idcg = sum(1.0 / math.log2(rank + 2) for rank in range(ideal_hits))
     return dcg / idcg if idcg > 0 else 0.0

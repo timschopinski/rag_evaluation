@@ -19,8 +19,9 @@ class Config:
     qdrant_port: int = 6333
     qdrant_collection: str = "rag_evaluation"
 
-    # MLflow
-    mlflow_tracking_uri: str = "./results/mlflow"
+    # MLflow — file store is refused by MLflow 3.x, hence SQLite
+    mlflow_tracking_uri: str = "sqlite:///results/mlflow.db"
+    mlflow_artifact_root: str = "results/mlflow/artifacts"
 
     # Paths
     data_dir: Path = Path("data")
@@ -32,6 +33,11 @@ class Config:
     default_chunk_size: int = 512
     default_chunk_overlap: float = 0.1
     default_top_k: int = 5
+
+    # RAGAS judge — kept fixed across all RQs so that scores stay comparable
+    # even when the system's own LLM / embedding model is the variable under test
+    eval_llm_model: str = "gpt-4o-mini"
+    eval_embedding_model: str = "text-embedding-3-small"
 
     @classmethod
     def load(cls) -> "Config":
@@ -45,12 +51,15 @@ class Config:
             qdrant_host=os.getenv("QDRANT_HOST", "localhost"),
             qdrant_port=int(os.getenv("QDRANT_PORT", "6333")),
             qdrant_collection=os.getenv("QDRANT_COLLECTION", "rag_evaluation"),
-            mlflow_tracking_uri=os.getenv("MLFLOW_TRACKING_URI", "./results/mlflow"),
+            mlflow_tracking_uri=os.getenv("MLFLOW_TRACKING_URI", "sqlite:///results/mlflow.db"),
+            mlflow_artifact_root=os.getenv("MLFLOW_ARTIFACT_ROOT", "results/mlflow/artifacts"),
             default_embedding_model=os.getenv("DEFAULT_EMBEDDING_MODEL", "text-embedding-3-small"),
             default_llm_model=os.getenv("DEFAULT_LLM_MODEL", "gpt-4o-mini"),
             default_chunk_size=int(os.getenv("DEFAULT_CHUNK_SIZE", "512")),
             default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.1")),
             default_top_k=int(os.getenv("DEFAULT_TOP_K", "5")),
+            eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
+            eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )
 
     def require_openai(self) -> None:

@@ -9,18 +9,11 @@ logger = logging.getLogger(__name__)
 _RAW_PATH = Path("data/raw/electronics_products.jsonl")
 
 
-def load_documents(source: str = "file", max_products: int = 800, min_ratings: int = 50) -> list[Document]:
+def load_documents(path: Path = _RAW_PATH) -> list[Document]:
     """
-    Wczytuje produkty elektroniczne jako dokumenty RAG.
-    source='file'  — z lokalnego JSONL (szybkie, po prepare_dataset.py)
-    source='hf'    — bezpośrednio z HuggingFace (wolne, ~30 min pierwsze pobieranie)
+    Wczytuje produkty elektroniczne z lokalnego JSONL.
+    Przed pierwszym użyciem uruchom: python data/prepare_dataset.py
     """
-    if source == "file":
-        return _load_from_file(_RAW_PATH)
-    return _load_from_huggingface(max_products, min_ratings)
-
-
-def _load_from_file(path: Path) -> list[Document]:
     if not path.exists():
         raise FileNotFoundError(
             f"{path} nie istnieje. Uruchom najpierw: python data/prepare_dataset.py"
@@ -31,29 +24,6 @@ def _load_from_file(path: Path) -> list[Document]:
             raw = json.loads(line)
             docs.append(Document(id=raw["id"], text=raw["text"], metadata=raw["metadata"]))
     logger.info(f"Wczytano {len(docs)} dokumentów z {path}")
-    return docs
-
-
-def _load_from_huggingface(max_products: int, min_ratings: int) -> list[Document]:
-    from datasets import load_dataset  # leniwy import — nie każdy moduł potrzebuje HF
-
-    logger.info("Pobieranie Amazon Reviews 2023 Electronics z HuggingFace...")
-    dataset = load_dataset(
-        "McAuley-Lab/Amazon-Reviews-2023",
-        "raw_meta_Electronics",
-        split="full",
-        trust_remote_code=True,
-    )
-
-    docs = []
-    for product in dataset:
-        if not _is_valid(product, min_ratings):
-            continue
-        docs.append(_to_document(product))
-        if len(docs) >= max_products:
-            break
-
-    logger.info(f"Wczytano {len(docs)} dokumentów z HuggingFace")
     return docs
 
 

@@ -183,6 +183,14 @@ Typy wykresów per RQ:
 
 ---
 
+## Konwencje komentarzy i docstringów
+
+- Komentarze i docstringi w kodzie piszemy **wyłącznie po angielsku**
+- Komentarze piszemy tylko gdy logika jest nieoczywista — nie opisujemy co robi kod, tylko dlaczego
+- Polskiego używamy wyłącznie w: logach (`logger.info`), komunikatach błędów dla użytkownika, plikach `.md`
+
+---
+
 ## Co NIE robić
 
 - Nie używaj `print()` do debugowania — użyj `logging`

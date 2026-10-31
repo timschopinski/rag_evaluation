@@ -1,6 +1,7 @@
 # ── Core ──────────────────────────────────────────────────────────────────────
 python-dotenv>=1.0.0
 pydantic>=2.0.0
+requests>=2.32.0
 
 # ── Data ──────────────────────────────────────────────────────────────────────
 datasets>=2.20.0
@@ -11,6 +12,7 @@ tiktoken>=0.7.0
 langchain-text-splitters>=0.2.0
 langchain-experimental>=0.0.60
 langchain-openai>=0.1.0          # SemanticChunker needs embedding model
+langchain-google-vertexai>=1.0.0 # wymagane przez ragas 0.1.x (brakujący import)
 
 # ── Embeddings ────────────────────────────────────────────────────────────────
 openai>=1.35.0
@@ -28,7 +30,7 @@ rank-bm25>=0.2.2
 
 # ── Evaluation ────────────────────────────────────────────────────────────────
 ragas>=0.1.18
-deepeval>=0.21.0
+# deepeval>=0.21.0  # odkomentuj przed RQ1 — ciężka zależność, na razie RAGAS wystarczy
 
 # ── Experiment Tracking ───────────────────────────────────────────────────────
 mlflow>=2.14.0

@@ -34,6 +34,10 @@ class Config:
     default_chunk_overlap: float = 0.1
     default_top_k: int = 5
 
+    # Propositional chunking — an index-building cost, so it belongs to the chunking strategy
+    chunking_llm_model: str = "gpt-4o-mini"
+    chunking_max_workers: int = 8
+
     # RAGAS judge — kept fixed across all RQs so that scores stay comparable
     # even when the system's own LLM / embedding model is the variable under test
     eval_llm_model: str = "gpt-4o-mini"
@@ -58,6 +62,8 @@ class Config:
             default_chunk_size=int(os.getenv("DEFAULT_CHUNK_SIZE", "512")),
             default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.1")),
             default_top_k=int(os.getenv("DEFAULT_TOP_K", "5")),
+            chunking_llm_model=os.getenv("CHUNKING_LLM_MODEL", "gpt-4o-mini"),
+            chunking_max_workers=int(os.getenv("CHUNKING_MAX_WORKERS", "8")),
             eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
             eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )

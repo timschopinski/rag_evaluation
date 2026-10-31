@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 import mlflow
 
-from shared.chunkers import chunk as do_chunk
+from shared.chunkers import chunk_with_cost
 from shared.config import Config
 from shared.document_loader import load_documents
 from shared.embedders import get_embedder
@@ -91,10 +91,10 @@ def load_qa(path: Path, n: int) -> list[dict]:
     return pairs[:n]
 
 
-def build_chunks(docs, params: dict, config: Config) -> list[Chunk]:
+def build_chunks(docs, params: dict, config: Config) -> tuple[list[Chunk], float]:
     strategy = params["strategy"]
     kwargs = {k: v for k, v in params.items() if k != "strategy"}
-    return do_chunk(docs, strategy=strategy, config=config, **kwargs)
+    return chunk_with_cost(docs, strategy=strategy, config=config, **kwargs)
 
 
 def index_chunks(
@@ -120,6 +120,7 @@ def evaluate_config(
     config: Config,
     coll: str,
     generate: bool = True,
+    chunking_cost: float = 0.0,
 ) -> dict:
     embedder = get_embedder(config.default_embedding_model, config)
     store = VectorStore(config.qdrant_host, config.qdrant_port)
@@ -197,7 +198,8 @@ def evaluate_config(
         # System tokens only (answer generation); judge tokens are tracked as eval_*
         "token_count_input": tokens_in,
         "token_count_output": tokens_out,
-        "cost_usd": indexing_cost + serving_cost + eval_cost,
+        "cost_usd": chunking_cost + indexing_cost + serving_cost + eval_cost,
+        "cost_chunking_usd": chunking_cost,
         "cost_indexing_usd": indexing_cost,
         "cost_query_embedding_usd": query_embedding_cost,
         "cost_generation_usd": generation_cost,
@@ -257,10 +259,13 @@ def main() -> None:
             continue
 
         try:
-            chunks = build_chunks(docs, params, config)
+            chunks, chunking_cost = build_chunks(docs, params, config)
             logger.info(f"  Chunks: {len(chunks)}, avg tokens: {avg_chunk_tokens(chunks):.0f}")
 
-            metrics = evaluate_config(params, chunks, qa_pairs, config, coll, generate=not args.no_generate)
+            metrics = evaluate_config(
+                params, chunks, qa_pairs, config, coll,
+                generate=not args.no_generate, chunking_cost=chunking_cost,
+            )
 
             logged_params = {
                 "strategy": params["strategy"],
@@ -270,6 +275,7 @@ def main() -> None:
                 "llm_model": config.default_llm_model,
                 "top_k": config.default_top_k,
                 "eval_sample": args.eval_sample,
+                "chunking_llm_model": config.chunking_llm_model if params["strategy"] == "propositional" else "n/a",
                 "generate": not args.no_generate,
                 "eval_llm_model": config.eval_llm_model if not args.no_generate else "n/a",
                 "eval_embedding_model": config.eval_embedding_model if not args.no_generate else "n/a",

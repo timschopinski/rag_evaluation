@@ -1,6 +1,11 @@
+import hashlib
+import json
 import logging
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from typing import Literal
 
 import tiktoken
@@ -37,25 +42,43 @@ def chunk(
     Główny entry point — zwraca listę Chunk dla wszystkich dokumentów.
     kwargs przekazywane są do konkretnej strategii.
     """
+    chunks, _ = chunk_with_cost(documents, strategy, config, **kwargs)
+    return chunks
+
+
+def chunk_with_cost(
+    documents: list[Document],
+    strategy: ChunkStrategy = "fixed",
+    config: Config | None = None,
+    **kwargs,
+) -> tuple[list[Chunk], float]:
+    """
+    Like chunk(), but also returns the API cost of building the chunks (USD).
+
+    For propositional chunking the cost is the cost of generating the propositions,
+    reported even when they are served from cache — it is a property of the
+    strategy, not of whether this particular run happened to pay for it.
+    """
     config = config or Config.load()
 
-    chunkers = {
+    per_doc_chunkers = {
         "fixed": _fixed_chunker,
         "semantic": _semantic_chunker,
-        "propositional": _propositional_chunker,
         "late": _late_chunker,
     }
 
-    if strategy not in chunkers:
-        raise ValueError(f"Nieznana strategia: {strategy}. Dostępne: {list(chunkers)}")
-
-    all_chunks: list[Chunk] = []
-    for doc in documents:
-        doc_chunks = chunkers[strategy](doc, config=config, **kwargs)
-        all_chunks.extend(doc_chunks)
+    if strategy == "propositional":
+        all_chunks, cost = _propositional_chunk_all(documents, config)
+    elif strategy in per_doc_chunkers:
+        all_chunks = []
+        for doc in documents:
+            all_chunks.extend(per_doc_chunkers[strategy](doc, config=config, **kwargs))
+        cost = 0.0
+    else:
+        raise ValueError(f"Nieznana strategia: {strategy}. Dostępne: {[*per_doc_chunkers, 'propositional']}")
 
     logger.info(f"Strategia '{strategy}': {len(all_chunks)} chunków z {len(documents)} dokumentów")
-    return all_chunks
+    return all_chunks, cost
 
 
 # ── Fixed-size ────────────────────────────────────────────────────────────────
@@ -107,32 +130,100 @@ def _semantic_chunker(doc: Document, config: Config | None = None, **_) -> list[
 
 # ── Propositional ─────────────────────────────────────────────────────────────
 
-def _propositional_chunker(doc: Document, config: Config | None = None, **_) -> list[Chunk]:
-    """
-    Rozbija dokument na atomowe zdania-fakty przez LLM.
-    Drogi i wolny (~200× vs fixed), ale najwyższa precision. Używaj na małych korpusach.
-    """
-    config = config or Config.load()
-    config.require_openai()
+_PROPOSITIONS_CACHE_DIR = Path("data/processed")
 
+
+def _propositional_chunk_all(documents: list[Document], config: Config) -> tuple[list[Chunk], float]:
+    """
+    Rozbija dokumenty na atomowe zdania-fakty przez LLM.
+
+    Results are cached per document in JSONL and appended as soon as each call
+    returns, so an interrupted run resumes instead of starting over. The cache key
+    includes the prompt and the text, so editing either invalidates stale entries.
+    """
+    config.require_openai()
     from openai import OpenAI
 
-    client = OpenAI(api_key=config.openai_api_key)
-    prompt = _PROPOSITIONAL_PROMPT.format(text=doc.text[:3000])  # limit żeby nie przekroczyć kontekstu
+    from shared.cost_calculator import llm_cost
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.0,
+    model = config.chunking_llm_model
+    cache_path = _PROPOSITIONS_CACHE_DIR / f"propositions_{model.replace('/', '_')}.jsonl"
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+
+    cache: dict[str, dict] = {}
+    if cache_path.exists():
+        with cache_path.open() as f:
+            for line in f:
+                if line.strip():
+                    entry = json.loads(line)
+                    cache[entry["key"]] = entry
+
+    keys = {doc.id: _proposition_cache_key(doc.text) for doc in documents}
+    missing = [doc for doc in documents if keys[doc.id] not in cache]
+    logger.info(
+        f"Propositional [{model}]: {len(documents) - len(missing)} z cache, "
+        f"{len(missing)} do wygenerowania ({config.chunking_max_workers} wątków)"
     )
 
-    raw = response.choices[0].message.content or ""
-    propositions = [line.strip() for line in raw.splitlines() if line.strip()]
+    if missing:
+        client = OpenAI(api_key=config.openai_api_key)
+        lock = threading.Lock()
 
-    return [
-        _make_chunk(doc, i, prop, {"strategy": "propositional"})
-        for i, prop in enumerate(propositions)
-    ]
+        def generate(doc: Document) -> dict:
+            response = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": _PROPOSITIONAL_PROMPT.format(text=doc.text)}],
+                temperature=0.0,
+            )
+            raw = response.choices[0].message.content or ""
+            return {
+                "key": keys[doc.id],
+                "doc_id": doc.id,
+                "propositions": [line.strip() for line in raw.splitlines() if line.strip()],
+                "input_tokens": response.usage.prompt_tokens,
+                "output_tokens": response.usage.completion_tokens,
+            }
+
+        t0 = time.perf_counter()
+        failed = 0
+        with cache_path.open("a") as f, ThreadPoolExecutor(max_workers=config.chunking_max_workers) as pool:
+            futures = {pool.submit(generate, doc): doc for doc in missing}
+            for done, future in enumerate(as_completed(futures), start=1):
+                try:
+                    entry = future.result()
+                except Exception as e:
+                    failed += 1
+                    logger.warning(f"Propositional: dokument {futures[future].id} nie powiódł się: {e}")
+                    continue
+                with lock:
+                    cache[entry["key"]] = entry
+                    f.write(json.dumps(entry) + "\n")
+                    f.flush()
+                if done % 50 == 0 or done == len(missing):
+                    logger.info(f"Propositional: {done}/{len(missing)} ({time.perf_counter() - t0:.0f}s)")
+
+        if failed:
+            # A partial index would make the strategy look worse than it is
+            raise RuntimeError(
+                f"Propositional: {failed} dokumentów bez propozycji — uruchom ponownie, gotowe wyniki są w cache"
+            )
+
+    chunks: list[Chunk] = []
+    cost = 0.0
+    for doc in documents:
+        entry = cache[keys[doc.id]]
+        cost += llm_cost(model, entry["input_tokens"], entry["output_tokens"])
+        chunks.extend(
+            _make_chunk(doc, i, prop, {"strategy": "propositional"})
+            for i, prop in enumerate(entry["propositions"])
+        )
+
+    logger.info(f"Propositional: koszt generowania propozycji ${cost:.4f}")
+    return chunks, cost
+
+
+def _proposition_cache_key(text: str) -> str:
+    return hashlib.sha256((_PROPOSITIONAL_PROMPT + "\x00" + text).encode()).hexdigest()
 
 
 # ── Late Chunking ─────────────────────────────────────────────────────────────

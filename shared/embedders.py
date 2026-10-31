@@ -47,6 +47,7 @@ class BaseEmbedder(ABC):
         """Embedduje listę tekstów w batchach, śledzi koszty i latency."""
         all_embeddings = []
         t0 = time.perf_counter()
+        cost_before = self.total_cost_usd
 
         for i in range(0, len(texts), batch_size):
             batch = texts[i : i + batch_size]
@@ -54,7 +55,12 @@ class BaseEmbedder(ABC):
 
         elapsed = (time.perf_counter() - t0) * 1000
         self.total_latency_ms += elapsed
-        logger.info(f"[{self.model}] Embeddingi: {len(texts)} tekstów w {elapsed:.0f}ms | koszt: ${self.total_cost_usd:.4f}")
+        call_cost = self.total_cost_usd - cost_before
+        log = logger.info if len(texts) > 1 else logger.debug  # single query embeds would flood INFO
+        log(
+            f"[{self.model}] Embeddingi: {len(texts)} tekstów w {elapsed:.0f}ms | "
+            f"koszt: ${call_cost:.6f} (łącznie: ${self.total_cost_usd:.4f})"
+        )
         return all_embeddings
 
     @property

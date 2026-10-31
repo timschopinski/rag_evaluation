@@ -209,7 +209,7 @@ Typy wykresów per RQ:
 docker run -p 6333:6333 -v $(pwd)/data/qdrant:/qdrant/storage qdrant/qdrant
 
 # MLflow UI
-mlflow ui --port 5000 --backend-store-uri ./results/mlflow
+mlflow ui --port 5000 --backend-store-uri sqlite:///results/mlflow.db
 
 # Streamlit
 streamlit run dashboard/app.py

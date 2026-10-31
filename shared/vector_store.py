@@ -83,12 +83,13 @@ class VectorStore:
                 must=[FieldCondition(key="doc_id", match=MatchValue(value=doc_id_filter))]
             )
 
-        results: list[ScoredPoint] = self._client.search(
+        # qdrant-client >= 1.13 removed .search(); query_points() is the replacement
+        results: list[ScoredPoint] = self._client.query_points(
             collection_name=collection_name,
-            query_vector=query_embedding,
+            query=query_embedding,
             limit=top_k,
             query_filter=query_filter,
-        )
+        ).points
 
         return [_scored_point_to_result(r, rank=i + 1) for i, r in enumerate(results)]
 

@@ -61,15 +61,53 @@ Najlepszy fixed-size (z E1.1+E1.2) vs. Semantic vs. **Propositional** vs. **Late
 
 ## Wyniki
 
-> Uzupełnić po przeprowadzeniu eksperymentów.
+Próba: 300 pytań QA (`in_scope_qa.jsonl`), top-k=5, `gpt-4o-mini` (generacja i sędzia RAGAS).
+Configi fixed-512, fixed-1024 i fixed-512+10% uruchomiono ponownie 2026-11-11 z zapisem wyników per pytanie
+(`results/rq1_chunking/per_query/`); pozostałe pochodzą z runu 2026-11-01.
 
-| Konfiguracja | Context Precision | Context Recall | Faithfulness | Latency (ms) | Cost ($) |
-|---|---|---|---|---|---|
-| fixed-256-overlap0 | — | — | — | — | — |
-| fixed-512-overlap0 | — | — | — | — | — |
-| fixed-1024-overlap0 | — | — | — | — | — |
-| fixed-512-overlap10 | — | — | — | — | — |
-| fixed-512-overlap20 | — | — | — | — | — |
-| semantic | — | — | — | — | — |
-| propositional | — | — | — | — | — |
-| late-chunking | — | — | — | — | — |
+| Konfiguracja | Embedding | Context Precision | Context Recall | Answer Relevance | Faithfulness | Koszt / zapytanie ($) | Koszt runu ($) |
+|---|---|---|---|---|---|---|---|
+| fixed-256, 0% | text-embedding-3-small | 0.817 | 0.930 | 0.936 | 0.928 | 0.00019 | 0.68 |
+| **fixed-512, 0%** | text-embedding-3-small | 0.879 | 0.957 | **0.950** | 0.940 | 0.00029 | 0.80 |
+| fixed-1024, 0% | text-embedding-3-small | **0.897** | 0.960 | 0.944 | **0.946** | 0.00040 | 0.93 |
+| fixed-512, 10% | text-embedding-3-small | 0.860 | **0.967** | 0.948 | 0.933 | 0.00030 | 0.81 |
+| fixed-512, 20% | text-embedding-3-small | 0.854 | 0.940 | 0.934 | 0.932 | 0.00028 | 0.79 |
+| semantic | text-embedding-3-small | 0.837 | 0.957 | 0.939 | 0.938 | 0.00025 | 0.74 |
+| propositional | text-embedding-3-small | 0.624 | 0.713 | 0.699 | 0.821 | 0.00004 | 0.78 |
+| sentence-512 (kontrola) | jina-embeddings-v3 | 0.907 | 0.977 | 0.954 | 0.954 | 0.00030 | 0.81 |
+| late-512 | jina-embeddings-v3 | 0.882 | 0.953 | 0.947 | 0.943 | 0.00028 | 0.79 |
+
+Koszt runu obejmuje chunking, indeksowanie, generację i ocenę RAGAS. Latencji nie porównujemy między dniami
+(~950 ms 2026-11-01 vs ~1225 ms 2026-11-11 przy tych samych configach), bo dominuje ją czas odpowiedzi API.
+
+### Istotność statystyczna
+
+Różnica B − A na tych samych 300 pytaniach, 95% bootstrapowy przedział ufności (10 000 próbek), test Wilcoxona
+(`shared/stats.py`). ns = przedział obejmuje 0.
+
+| B vs A | Context Precision | Context Recall | Answer Relevance | Faithfulness |
+|---|---|---|---|---|
+| 1024 vs 512 | +0.018 [+0.003, +0.034], p=0.027 | ns | ns | ns |
+| 512+10% vs 512 | −0.019 [−0.036, −0.003], p=0.024 | ns | ns | ns |
+| 1024 vs 512+10% | +0.037 [+0.019, +0.056], p=0.0002 | ns | ns | ns |
+
+Przy 18 testach po korekcie Holma istotna zostaje tylko różnica 1024 vs 512+10% w context precision.
+Dla porównania: ten sam config fixed-512 w dwóch runach dał faithfulness 0.949 i 0.940 — różnice rzędu 1 pp
+są na poziomie szumu pomiaru (niedeterminizm generacji i sędziego).
+
+### Wnioski
+
+- **Rozmiar chunka:** 256 wyraźnie najgorszy. 512 vs 1024 — jakość odpowiedzi (faithfulness, answer relevance)
+  bez istotnej różnicy; 1024 daje marginalnie lepszy context precision kosztem +39% tokenów wejściowych (+37% kosztu zapytania).
+- **Overlap:** nie poprawia żadnej metryki; 10% obniża context precision, 20% jest gorszy we wszystkich metrykach.
+- **Semantic:** brak przewagi nad fixed-512.
+- **Propositional:** zdecydowanie najgorszy — propozycje gubią kontekst produktu, a chunking wymaga wywołań LLM.
+- **Late chunking:** na jina-embeddings-v3 nie poprawił wyników względem naiwnego chunkingu po zdaniach
+  (0.882 vs 0.907 context precision). Hipoteza niepotwierdzona; brak wyników per pytanie dla tej pary,
+  więc istotności nie zbadano.
+
+### Konfiguracja przekazana do RQ2
+
+**fixed-size, 512 tokenów, overlap 0%** (`shared/config.py`: `default_chunk_size`, `default_chunk_overlap`).
+Ta sama jakość odpowiedzi co 1024 przy niższym koszcie zapytania; jedyna przewaga 1024 (context precision)
+jest na granicy istotności i nie przekłada się na jakość odpowiedzi.

@@ -14,7 +14,7 @@ Fixed (controlled):
   RAGAS judge     = config.eval_llm_model / config.eval_embedding_model
 
 Run all:   python experiments/rq1_chunking/run_experiment.py
-Run one:   python experiments/rq1_chunking/run_experiment.py --config fixed-512-overlap0.0
+Run some:  python experiments/rq1_chunking/run_experiment.py --config rq1-fixed-512-overlap0pct rq1-fixed-1024-overlap0pct
 Skip gen:  python experiments/rq1_chunking/run_experiment.py --no-generate
 """
 
@@ -131,7 +131,7 @@ def evaluate_config(
     coll: str,
     generate: bool = True,
     chunking_cost: float = 0.0,
-) -> dict:
+) -> tuple[dict, list[dict]]:
     embedder = get_embedder(embedding_model_for(params, config), config)
     store = VectorStore(config.qdrant_host, config.qdrant_port)
     index_chunks(chunks, embedder, store, coll, recreate=True)
@@ -160,7 +160,8 @@ def evaluate_config(
         retrieved_doc_ids = [r.chunk.doc_id for r in results]
         relevant_ids = [source_id] if source_id else []
 
-        row = evaluate_retrieval_only(
+        row = {"question_id": qa["question_id"]}
+        row |= evaluate_retrieval_only(
             question=question,
             retrieved_chunks=contexts,
             relevant_chunk_ids=relevant_ids,
@@ -187,6 +188,10 @@ def evaluate_config(
     query_embedding_cost = embedder.total_cost_usd - indexing_cost
 
     ragas = evaluate_ragas_batch(ragas_samples, config) if ragas_samples else None
+    if ragas:
+        # ragas_samples is appended in lockstep with per_query, so order matches
+        for row, sample_scores in zip(per_query, ragas.per_sample, strict=True):
+            row.update(sample_scores)
 
     n = len(per_query)
     k = config.default_top_k
@@ -224,7 +229,7 @@ def evaluate_config(
         metrics["eval_token_count_input"] = ragas.input_tokens
         metrics["eval_token_count_output"] = ragas.output_tokens
         metrics["ragas_failed_samples"] = max(ragas.failed_counts.values())
-    return metrics
+    return metrics, per_query
 
 
 def avg_chunk_tokens(chunks: list[Chunk]) -> float:
@@ -236,7 +241,7 @@ def avg_chunk_tokens(chunks: list[Chunk]) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default=None, help="Run single config by run name")
+    parser.add_argument("--config", nargs="+", default=None, help="Run only these configs (run names)")
     parser.add_argument("--no-generate", action="store_true", help="Skip LLM generation, retrieval metrics only")
     parser.add_argument("--eval-sample", type=int, default=EVAL_SAMPLE)
     args = parser.parse_args()
@@ -254,10 +259,11 @@ def main() -> None:
 
     configs_to_run = CONFIGS
     if args.config:
-        configs_to_run = [p for p in CONFIGS if run_name(p) == args.config]
-        if not configs_to_run:
-            logger.error(f"Config '{args.config}' not found. Available: {[run_name(p) for p in CONFIGS]}")
+        unknown = set(args.config) - {run_name(p) for p in CONFIGS}
+        if unknown:
+            logger.error(f"Nieznane configi: {sorted(unknown)}. Dostępne: {[run_name(p) for p in CONFIGS]}")
             sys.exit(1)
+        configs_to_run = [p for p in CONFIGS if run_name(p) in args.config]
 
     for params in configs_to_run:
         rname = run_name(params)
@@ -272,7 +278,7 @@ def main() -> None:
             chunks, chunking_cost = build_chunks(docs, params, config)
             logger.info(f"  Chunks: {len(chunks)}, avg tokens: {avg_chunk_tokens(chunks):.0f}")
 
-            metrics = evaluate_config(
+            metrics, per_query = evaluate_config(
                 params, chunks, qa_pairs, config, coll,
                 generate=not args.no_generate, chunking_cost=chunking_cost,
             )
@@ -294,6 +300,8 @@ def main() -> None:
             with mlflow.start_run(run_name=rname):
                 mlflow.log_params(logged_params)
                 mlflow.log_metrics(metrics)
+                per_query_path = runner.save_per_query(rname, per_query)
+                mlflow.log_artifact(str(per_query_path), artifact_path="per_query")
 
             runner.save_to_csv(rname, logged_params, metrics)
             k = config.default_top_k

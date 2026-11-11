@@ -57,6 +57,24 @@ class ExperimentRunner:
             writer.writeheader()
             writer.writerows(rows)
 
+    def save_per_query(self, run_name: str, rows: list[dict]) -> Path:
+        """
+        Per-question scores are what makes paired significance tests possible (shared/stats.py).
+        One file per run name, overwritten on rerun, so it always matches the latest
+        results.csv row; the copy logged to MLflow keeps the history.
+        """
+        out_dir = self.results_dir / "per_query"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        path = out_dir / f"{run_name}.csv"
+        fieldnames: list[str] = []
+        for row in rows:
+            fieldnames += [k for k in row if k not in fieldnames]
+        with path.open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames, restval="")
+            writer.writeheader()
+            writer.writerows(rows)
+        return path
+
     def log_run(self, params: dict, metrics: dict, artifacts: dict | None = None) -> str:
         """Loguje pojedynczy run do MLflow i CSV. Zwraca run_id."""
         run_name = self.build_run_name(params)

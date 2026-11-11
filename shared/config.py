@@ -30,8 +30,10 @@ class Config:
     # Experiment defaults — NIE ZMIENIAĆ między RQ (patrz CLAUDE.md)
     default_embedding_model: str = "text-embedding-3-small"
     default_llm_model: str = "gpt-4o-mini"
+    # Fixed by RQ1: 1024 had marginally better context precision but equal answer
+    # quality at +37% per-query cost; overlap did not help (docs/RQ1_chunking.md)
     default_chunk_size: int = 512
-    default_chunk_overlap: float = 0.1
+    default_chunk_overlap: float = 0.0
     default_top_k: int = 5
 
     # Propositional chunking — an index-building cost, so it belongs to the chunking strategy
@@ -64,7 +66,7 @@ class Config:
             default_embedding_model=os.getenv("DEFAULT_EMBEDDING_MODEL", "text-embedding-3-small"),
             default_llm_model=os.getenv("DEFAULT_LLM_MODEL", "gpt-4o-mini"),
             default_chunk_size=int(os.getenv("DEFAULT_CHUNK_SIZE", "512")),
-            default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.1")),
+            default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.0")),
             default_top_k=int(os.getenv("DEFAULT_TOP_K", "5")),
             chunking_llm_model=os.getenv("CHUNKING_LLM_MODEL", "gpt-4o-mini"),
             chunking_max_workers=int(os.getenv("CHUNKING_MAX_WORKERS", "8")),

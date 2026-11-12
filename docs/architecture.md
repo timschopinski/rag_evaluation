@@ -50,7 +50,7 @@ class Config:
     qdrant_port: int = 6333
 
     # MLflow
-    mlflow_tracking_uri: str = "./results/mlflow"
+    mlflow_tracking_uri: str = "sqlite:///results/mlflow.db"
 
     # Experiment defaults
     default_chunk_size: int = 512
@@ -113,7 +113,7 @@ docker run -p 6333:6333 -p 6334:6334 \
 
 # MLflow Tracking Server
 mlflow server \
-  --backend-store-uri ./results/mlflow \
+  --backend-store-uri sqlite:///results/mlflow.db \
   --default-artifact-root ./results/mlflow/artifacts \
   --port 5000
 

@@ -19,8 +19,9 @@ class Config:
     qdrant_port: int = 6333
     qdrant_collection: str = "rag_evaluation"
 
-    # MLflow
-    mlflow_tracking_uri: str = "./results/mlflow"
+    # MLflow — file store is refused by MLflow 3.x, hence SQLite
+    mlflow_tracking_uri: str = "sqlite:///results/mlflow.db"
+    mlflow_artifact_root: str = "results/mlflow/artifacts"
 
     # Paths
     data_dir: Path = Path("data")
@@ -29,9 +30,24 @@ class Config:
     # Experiment defaults — NIE ZMIENIAĆ między RQ (patrz CLAUDE.md)
     default_embedding_model: str = "text-embedding-3-small"
     default_llm_model: str = "gpt-4o-mini"
+    # Fixed by RQ1: 1024 had marginally better context precision but equal answer
+    # quality at +37% per-query cost; overlap did not help (docs/RQ1_chunking.md)
     default_chunk_size: int = 512
-    default_chunk_overlap: float = 0.1
+    default_chunk_overlap: float = 0.0
     default_top_k: int = 5
+
+    # Propositional chunking — an index-building cost, so it belongs to the chunking strategy
+    chunking_llm_model: str = "gpt-4o-mini"
+    chunking_max_workers: int = 8
+    # Late chunking needs a long-context embedder; RQ1 compares it against naive
+    # chunking on this same model so that only the chunking method differs
+    late_chunking_embedding_model: str = "jina-embeddings-v3"
+    jina_max_workers: int = 2  # Jina rate-limits hard (429 already at 5 parallel requests)
+
+    # RAGAS judge — kept fixed across all RQs so that scores stay comparable
+    # even when the system's own LLM / embedding model is the variable under test
+    eval_llm_model: str = "gpt-4o-mini"
+    eval_embedding_model: str = "text-embedding-3-small"
 
     @classmethod
     def load(cls) -> "Config":
@@ -45,12 +61,19 @@ class Config:
             qdrant_host=os.getenv("QDRANT_HOST", "localhost"),
             qdrant_port=int(os.getenv("QDRANT_PORT", "6333")),
             qdrant_collection=os.getenv("QDRANT_COLLECTION", "rag_evaluation"),
-            mlflow_tracking_uri=os.getenv("MLFLOW_TRACKING_URI", "./results/mlflow"),
+            mlflow_tracking_uri=os.getenv("MLFLOW_TRACKING_URI", "sqlite:///results/mlflow.db"),
+            mlflow_artifact_root=os.getenv("MLFLOW_ARTIFACT_ROOT", "results/mlflow/artifacts"),
             default_embedding_model=os.getenv("DEFAULT_EMBEDDING_MODEL", "text-embedding-3-small"),
             default_llm_model=os.getenv("DEFAULT_LLM_MODEL", "gpt-4o-mini"),
             default_chunk_size=int(os.getenv("DEFAULT_CHUNK_SIZE", "512")),
-            default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.1")),
+            default_chunk_overlap=float(os.getenv("DEFAULT_CHUNK_OVERLAP", "0.0")),
             default_top_k=int(os.getenv("DEFAULT_TOP_K", "5")),
+            chunking_llm_model=os.getenv("CHUNKING_LLM_MODEL", "gpt-4o-mini"),
+            chunking_max_workers=int(os.getenv("CHUNKING_MAX_WORKERS", "8")),
+            late_chunking_embedding_model=os.getenv("LATE_CHUNKING_EMBEDDING_MODEL", "jina-embeddings-v3"),
+            jina_max_workers=int(os.getenv("JINA_MAX_WORKERS", "2")),
+            eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
+            eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )
 
     def require_openai(self) -> None:

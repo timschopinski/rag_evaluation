@@ -23,6 +23,7 @@ langchain-google-vertexai>=2,<3     # wymagane przez import w ragas
 openai>=1.35.0,<2   # langchain-openai 0.3.x wymaga openai 1.x
 anthropic>=0.30.0
 sentence-transformers>=3.0.0
+einops>=0.8          # nomic-embed-text-v1.5 custom modelling code
 torch>=2.3.0
 cohere>=5.5.0
 voyageai>=0.2.3

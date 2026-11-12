@@ -13,7 +13,7 @@ Nowsze, większe modele embeddingowe osiągają wyższe wyniki retrieval (precis
 | Typ | Zmienna | Wartości |
 |-----|---------|---------|
 | **Niezależna** | Model embeddingowy | patrz tabela modeli |
-| **Kontrolowana** | Strategia chunkingu | Najlepsza z RQ1 |
+| **Kontrolowana** | Strategia chunkingu | Najlepsza z RQ1: fixed-size, 512 tokenów, overlap 0% |
 | **Kontrolowana** | Strategia retrieval | Vector Search, top-k=5 |
 | **Kontrolowana** | Model LLM | `gpt-4o-mini` |
 | **Zależna** | Metryki jakości | patrz niżej |
@@ -27,8 +27,20 @@ Nowsze, większe modele embeddingowe osiągają wyższe wyniki retrieval (precis
 | `voyage-3` | Voyage AI | 1024 | 32K | API | ✅ (długi kontekst) |
 | `jina-embeddings-v3` | Jina AI | 1024 | 8K | API | ✅ |
 | `BAAI/bge-m3` | BAAI | 1024 | 8K | Local | ✅ (multilingual, free) |
-| `nomic-embed-text-v1.5` | Nomic | 768 | 8K | Local | ✅ (Matryoshka) |
-| `Qwen/Qwen3-Embedding` | Alibaba | 1024 | 32K | Local | ⭐ MTEB #1 2026 |
+| `nomic-ai/nomic-embed-text-v1.5` | Nomic | 768 | 8K | Local | ✅ (Matryoshka) |
+| `Qwen/Qwen3-Embedding-0.6B` | Alibaba | 1024 | 32K | Local | ⭐ (wariant 0.6B — 4B/8B zbyt wolne na M1 16 GB) |
+
+### Uczciwość porównania
+
+- **Tryb zapytanie/dokument:** modele asymetryczne dostają swój tryb zapytania — Jina (`retrieval.query` / `retrieval.passage`),
+  Voyage (`input_type`), nomic (`search_query: ` / `search_document: `), Qwen3 (instrukcja tylko dla zapytań, wg model card).
+  Bez tego modele lokalne byłyby sztucznie gorsze od API (`shared/embedders.py: LOCAL_PROMPTS`).
+- **Dataset QA** został wygenerowany bezpośrednio przez `gpt-4o-mini` z opisów produktów, bez żadnego modelu embeddingowego,
+  więc nie faworyzuje embeddingów OpenAI.
+- **Sędzia RAGAS** (`config.eval_*`) jest stały i niezależny od testowanego modelu.
+- **Latencja retrievalu** obejmuje embedding zapytania — dla modeli API zawiera round-trip sieciowy, dla lokalnych czas na MPS.
+- **Rozmiar indeksu** = liczba wektorów × wymiar × 4 B (float32), bez grafu HNSW.
+- **MRR** liczony do k (`mrr@k`), żeby nie zależał od liczby pobranych wyników; `mrr` bez sufiksu = MRR@5 (jak w RQ1).
 
 ### Pod-eksperyment: Matryoshka Truncation (nomic-embed-text-v1.5)
 Testowanie `nomic` z wymiarami: 768 → 512 → 256 → 128. Analiza quality vs. memory trade-off.
@@ -61,6 +73,9 @@ Pełny pipeline z LLM — czy lepsza retrieval jakość przekłada się na lepsz
 ## Kod
 
 - Implementacja: `experiments/rq2_embeddings/run_experiment.py`
+  - E2.1 + E2.3 (bez LLM): `--no-generate` → `results/rq2_embeddings/retrieval/`
+  - E2.2 (z LLM + RAGAS): `--config <run names>` → `results/rq2_embeddings/end_to_end/`
+- Wspólny pipeline (indeksowanie → retrieval → generacja → RAGAS): `shared/rag_pipeline.py`
 - Analiza: `experiments/rq2_embeddings/analysis.ipynb`
 - Embedders: `shared/embedders.py`
 

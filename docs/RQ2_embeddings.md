@@ -27,13 +27,15 @@ Nowsze, większe modele embeddingowe osiągają wyższe wyniki retrieval (precis
 | `voyage-3` | Voyage AI | 1024 | 32K | API | ✅ (długi kontekst) |
 | `jina-embeddings-v3` | Jina AI | 1024 | 8K | API | ✅ |
 | `BAAI/bge-m3` | BAAI | 1024 | 8K | Local | ✅ (multilingual, free) |
-| `nomic-ai/nomic-embed-text-v1.5` | Nomic | 768 | 8K | Local | ✅ (Matryoshka) |
-| `Qwen/Qwen3-Embedding-0.6B` | Alibaba | 1024 | 32K | Local | ⭐ (wariant 0.6B — 4B/8B zbyt wolne na M1 16 GB) |
+| ~~`nomic-ai/nomic-embed-text-v1.5`~~ | Nomic | 768 | 8K | Local | ❌ odrzucony — patrz niżej |
+| `Qwen/Qwen3-Embedding-0.6B` | Alibaba | 1024 | 32K | Local | ⭐ (wariant 0.6B — 4B/8B zbyt wolne na M1 16 GB; Matryoshka) |
+
+**Dlaczego bez nomic:** `nomic-embed-text-v1.5` wymaga własnego kodu modelu z HuggingFace (`trust_remote_code`), który jest niezgodny z `transformers` 5.x (`get_extended_attention_mask` usunięte). Obniżenie `transformers` zmieniłoby środowisko, w którym policzono RQ1, więc Matryoshkę badamy na Qwen3-Embedding, trenowanym z MRL. Modele lokalne liczone na CPU (`LOCAL_EMBEDDING_DEVICE`): MPS w torch 2.15 przerywa proces na macOS 14.
 
 ### Uczciwość porównania
 
 - **Tryb zapytanie/dokument:** modele asymetryczne dostają swój tryb zapytania — Jina (`retrieval.query` / `retrieval.passage`),
-  Voyage (`input_type`), nomic (`search_query: ` / `search_document: `), Qwen3 (instrukcja tylko dla zapytań, wg model card).
+  Voyage (`input_type`), Qwen3 (instrukcja tylko dla zapytań, wg model card); bge-m3 jest symetryczny.
   Bez tego modele lokalne byłyby sztucznie gorsze od API (`shared/embedders.py: LOCAL_PROMPTS`).
 - **Dataset QA** został wygenerowany bezpośrednio przez `gpt-4o-mini` z opisów produktów, bez żadnego modelu embeddingowego,
   więc nie faworyzuje embeddingów OpenAI.
@@ -42,8 +44,9 @@ Nowsze, większe modele embeddingowe osiągają wyższe wyniki retrieval (precis
 - **Rozmiar indeksu** = liczba wektorów × wymiar × 4 B (float32), bez grafu HNSW.
 - **MRR** liczony do k (`mrr@k`), żeby nie zależał od liczby pobranych wyników; `mrr` bez sufiksu = MRR@5 (jak w RQ1).
 
-### Pod-eksperyment: Matryoshka Truncation (nomic-embed-text-v1.5)
-Testowanie `nomic` z wymiarami: 768 → 512 → 256 → 128. Analiza quality vs. memory trade-off.
+### Pod-eksperyment: Matryoshka Truncation (Qwen3-Embedding-0.6B)
+Testowanie Qwen3-Embedding z wymiarami: 1024 → 512 → 256 → 128 (wektory normalizowane po obcięciu).
+Analiza quality vs. memory trade-off.
 
 ## Eksperymenty
 
@@ -54,7 +57,7 @@ Indeksowanie korpusu każdym modelem, retrieval z top-k=5, pomiar precision@k i 
 Pełny pipeline z LLM — czy lepsza retrieval jakość przekłada się na lepszą faithfulness?
 
 ### Experiment 2.3 — Matryoshka: jakość vs. zasoby
-`nomic-embed-text-v1.5` z różnymi wymiarami, pomiar jakości + rozmiaru indeksu + szybkości wyszukiwania.
+`Qwen3-Embedding-0.6B` z różnymi wymiarami, pomiar jakości + rozmiaru indeksu + szybkości wyszukiwania.
 
 ## Metryki
 

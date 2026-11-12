@@ -175,22 +175,19 @@ def jina_embed_request(
 # against API models, which apply their query mode server-side. Values follow each
 # model card verbatim. (query_prefix, document_prefix)
 LOCAL_PROMPTS: dict[str, tuple[str, str]] = {
-    "nomic-ai/nomic-embed-text-v1.5": ("search_query: ", "search_document: "),
     "Qwen/Qwen3-Embedding-0.6B": (
         "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
         "",
     ),
 }
 
-# Models whose sentence-transformers wrapper ships custom modelling code
-_TRUST_REMOTE_CODE = {"nomic-ai/nomic-embed-text-v1.5"}
-
-
 class LocalEmbedder(BaseEmbedder):
     def __init__(self, model: str, truncate_dim: int | None = None, device: str = "cpu"):
         super().__init__(model)
         from sentence_transformers import SentenceTransformer
-        kwargs: dict = {"trust_remote_code": model in _TRUST_REMOTE_CODE, "device": device}
+        # trust_remote_code stays off: models that need their own modelling code break
+        # across transformers releases (nomic-embed-text-v1.5 fails on transformers 5.x)
+        kwargs: dict = {"device": device}
         if truncate_dim:
             kwargs["truncate_dim"] = truncate_dim
         self._model = SentenceTransformer(model, **kwargs)

@@ -4,7 +4,7 @@ RQ2: Impact of the embedding model on retrieval and end-to-end RAG quality.
 Experiments:
   E2.1 — Model comparison, retrieval only (precision/recall/nDCG/MRR @ 1,3,5,10)
   E2.2 — Same models end-to-end with generation + RAGAS
-  E2.3 — Matryoshka truncation of nomic-embed-text-v1.5: 768 / 512 / 256 / 128 dims
+  E2.3 — Matryoshka truncation of Qwen3-Embedding-0.6B: 1024 / 512 / 256 / 128 dims
 
 Fixed (controlled, from RQ1):
   chunking  = fixed-size, config.default_chunk_size tokens, config.default_chunk_overlap
@@ -53,12 +53,13 @@ CONFIGS = [
     {"model": "jina-embeddings-v3"},
     # E2.1 / E2.2 — local models
     {"model": "BAAI/bge-m3"},
-    {"model": "nomic-ai/nomic-embed-text-v1.5"},
     {"model": "Qwen/Qwen3-Embedding-0.6B"},
-    # E2.3 — Matryoshka (full 768-dim nomic is the config above)
-    {"model": "nomic-ai/nomic-embed-text-v1.5", "truncate_dim": 512},
-    {"model": "nomic-ai/nomic-embed-text-v1.5", "truncate_dim": 256},
-    {"model": "nomic-ai/nomic-embed-text-v1.5", "truncate_dim": 128},
+    # E2.3 — Matryoshka (full 1024-dim Qwen3 is the config above). Qwen3 is trained
+    # with MRL; nomic-embed-text-v1.5 was the original pick but its remote modelling
+    # code is incompatible with transformers 5.x (docs/RQ2_embeddings.md)
+    {"model": "Qwen/Qwen3-Embedding-0.6B", "truncate_dim": 512},
+    {"model": "Qwen/Qwen3-Embedding-0.6B", "truncate_dim": 256},
+    {"model": "Qwen/Qwen3-Embedding-0.6B", "truncate_dim": 128},
 ]
 
 

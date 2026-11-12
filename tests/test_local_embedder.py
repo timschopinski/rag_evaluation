@@ -19,18 +19,16 @@ class _FakeSentenceTransformer:
         return 4
 
 
-def _make(monkeypatch, model: str) -> embedders.LocalEmbedder:
+def _make(monkeypatch, model: str, truncate_dim: int | None = None) -> embedders.LocalEmbedder:
     fake_module = types.SimpleNamespace(SentenceTransformer=_FakeSentenceTransformer)
     monkeypatch.setitem(sys.modules, "sentence_transformers", fake_module)
-    return embedders.LocalEmbedder(model)
+    return embedders.LocalEmbedder(model, truncate_dim=truncate_dim)
 
 
-def test_nomic_gets_query_and_document_prefixes(monkeypatch):
-    emb = _make(monkeypatch, "nomic-ai/nomic-embed-text-v1.5")
-    emb.embed(["a battery"])
-    emb.embed_query("how long does it last?")
-    assert emb._model.seen == ["search_document: a battery", "search_query: how long does it last?"]
-    assert emb._model.kwargs["trust_remote_code"] is True
+def test_matryoshka_dim_passed_and_no_remote_code(monkeypatch):
+    emb = _make(monkeypatch, "Qwen/Qwen3-Embedding-0.6B", truncate_dim=128)
+    assert emb._model.kwargs["truncate_dim"] == 128
+    assert "trust_remote_code" not in emb._model.kwargs
 
 
 def test_qwen_instructs_only_queries(monkeypatch):
@@ -47,5 +45,4 @@ def test_symmetric_model_is_unchanged(monkeypatch):
     emb.embed(["doc"])
     emb.embed_query("q")
     assert emb._model.seen == ["doc", "q"]
-    assert emb._model.kwargs["trust_remote_code"] is False
     assert emb._model.kwargs["device"] == "cpu"

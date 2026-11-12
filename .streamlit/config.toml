@@ -1,0 +1,3 @@
+[theme]
+# Chart ink/grid colours in dashboard/theme.py are tuned for a light surface
+base = "light"

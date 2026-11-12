@@ -48,3 +48,4 @@ def test_symmetric_model_is_unchanged(monkeypatch):
     emb.embed_query("q")
     assert emb._model.seen == ["doc", "q"]
     assert emb._model.kwargs["trust_remote_code"] is False
+    assert emb._model.kwargs["device"] == "cpu"

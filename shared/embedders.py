@@ -187,10 +187,10 @@ _TRUST_REMOTE_CODE = {"nomic-ai/nomic-embed-text-v1.5"}
 
 
 class LocalEmbedder(BaseEmbedder):
-    def __init__(self, model: str, truncate_dim: int | None = None):
+    def __init__(self, model: str, truncate_dim: int | None = None, device: str = "cpu"):
         super().__init__(model)
         from sentence_transformers import SentenceTransformer
-        kwargs: dict = {"trust_remote_code": model in _TRUST_REMOTE_CODE}
+        kwargs: dict = {"trust_remote_code": model in _TRUST_REMOTE_CODE, "device": device}
         if truncate_dim:
             kwargs["truncate_dim"] = truncate_dim
         self._model = SentenceTransformer(model, **kwargs)
@@ -228,4 +228,4 @@ def get_embedder(model: str, config: Config, truncate_dim: int | None = None) ->
     if model.startswith("jina-"):
         return JinaEmbedder(model, config)
     # Wszystkie inne traktujemy jako sentence-transformers (lokalne)
-    return LocalEmbedder(model, truncate_dim=truncate_dim)
+    return LocalEmbedder(model, truncate_dim=truncate_dim, device=config.local_embedding_device)

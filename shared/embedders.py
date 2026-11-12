@@ -188,6 +188,11 @@ class LocalEmbedder(BaseEmbedder):
         # trust_remote_code stays off: models that need their own modelling code break
         # across transformers releases (nomic-embed-text-v1.5 fails on transformers 5.x)
         kwargs: dict = {"device": device}
+        if device == "cpu":
+            # Qwen3 ships bfloat16 weights; Apple-silicon CPUs have no bf16 kernels, so
+            # bf16 there is several times slower and numerically coarser than float32
+            import torch
+            kwargs["model_kwargs"] = {"dtype": torch.float32}
         if truncate_dim:
             kwargs["truncate_dim"] = truncate_dim
         self._model = SentenceTransformer(model, **kwargs)

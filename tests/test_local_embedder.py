@@ -31,6 +31,12 @@ def test_matryoshka_dim_passed_and_no_remote_code(monkeypatch):
     assert "trust_remote_code" not in emb._model.kwargs
 
 
+def test_cpu_forces_float32(monkeypatch):
+    import torch
+    emb = _make(monkeypatch, "Qwen/Qwen3-Embedding-0.6B")
+    assert emb._model.kwargs["model_kwargs"] == {"dtype": torch.float32}
+
+
 def test_qwen_instructs_only_queries(monkeypatch):
     emb = _make(monkeypatch, "Qwen/Qwen3-Embedding-0.6B")
     emb.embed(["doc"])

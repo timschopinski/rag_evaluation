@@ -68,7 +68,7 @@ CONFIGS = [
 def embedding_model_for(params: dict, config: Config) -> str:
     if params.get("embedding") == "late_chunking":
         return config.late_chunking_embedding_model
-    return config.default_embedding_model
+    return config.rq1_embedding_model
 
 
 def collection_name(params: dict) -> str:

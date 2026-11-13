@@ -14,7 +14,7 @@ st.set_page_config(page_title="RAG Evaluation", layout="wide")
 # (code, research question, results subdir, page file)
 RESEARCH_QUESTIONS = [
     ("RQ1", "Strategie chunkingu", "rq1_chunking", "pages/2_RQ1_Chunking.py"),
-    ("RQ2", "Modele embeddingowe", "rq2_embeddings", None),
+    ("RQ2", "Modele embeddingowe", "rq2_embeddings/retrieval", "pages/3_RQ2_Embeddings.py"),
     ("RQ3", "Strategie wyszukiwania", "rq3_search", None),
     ("RQ4", "Top-k i porównanie LLM", "rq4_topk_llm", None),
     ("RQ5", "Odporność na pytania OOD", "rq5_robustness", None),

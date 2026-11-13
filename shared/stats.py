@@ -9,6 +9,7 @@ and cannot tell a real 2 pp difference from judge noise.
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
 from scipy.stats import wilcoxon
 
 
@@ -77,3 +78,53 @@ def compare_paired(
         ci_high=ci_high,
         p_value=p_value,
     )
+
+
+def holm_adjust(p_values: np.ndarray) -> np.ndarray:
+    """
+    Holm–Bonferroni adjusted p-values (family-wise error control).
+
+    One RQ runs dozens of paired tests; at alpha=0.05 a few would come out
+    "significant" by chance alone. NaN p-values (all differences zero) stay NaN
+    and do not count towards the family size.
+    """
+    p = np.asarray(p_values, dtype=float)
+    out = np.full_like(p, np.nan)
+    valid = np.flatnonzero(~np.isnan(p))
+    m = valid.size
+    running_max = 0.0
+    for rank, i in enumerate(valid[np.argsort(p[valid], kind="stable")]):
+        running_max = max(running_max, (m - rank) * p[i])
+        out[i] = min(1.0, running_max)
+    return out
+
+
+def significance_table(
+    per_query: dict[str, pd.DataFrame],
+    pairs: list[tuple[str, str]],
+    metrics: list[str],
+) -> pd.DataFrame:
+    """
+    Paired tests for (A, B) run pairs × metrics, Holm-adjusted over the whole table.
+
+    The table is the family: callers pass one experiment's planned comparisons at a
+    time, so the correction matches the claims made from it. per_query frames are
+    indexed by question_id; only questions present in both runs are compared.
+    """
+    rows = []
+    for a_name, b_name in pairs:
+        a, b = per_query[a_name], per_query[b_name]
+        common = a.index.intersection(b.index)
+        for m in metrics:
+            if m not in a.columns or m not in b.columns:
+                continue
+            r = compare_paired(a.loc[common, m].to_numpy(), b.loc[common, m].to_numpy())
+            rows.append({"A": a_name, "B": b_name, "metric": m, "n": r.n, "mean_A": r.mean_a,
+                         "mean_B": r.mean_b, "diff": r.diff, "ci_low": r.ci_low, "ci_high": r.ci_high,
+                         "p": r.p_value, "ci_excludes_0": r.significant})
+    table = pd.DataFrame(rows)
+    if table.empty:
+        return table
+    table["p_holm"] = holm_adjust(table["p"].to_numpy())
+    table["significant_holm"] = table["p_holm"] < 0.05
+    return table

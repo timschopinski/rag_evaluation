@@ -9,7 +9,7 @@ which is why every chart here keeps a legend and the page has a table view.
 
 import plotly.graph_objects as go
 
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]
 
 RAGAS_METRICS = ["context_precision", "context_recall", "answer_relevance", "faithfulness"]
 METRIC_LABELS = {
@@ -20,9 +20,26 @@ METRIC_LABELS = {
     "precision@5": "Precision@5",
     "recall@5": "Recall@5",
     "mrr": "MRR",
+    "recall@1": "Recall@1",
+    "recall@10": "Recall@10",
+    "mrr@10": "MRR@10",
+    "ndcg@10": "nDCG@10",
 }
 # Fixed by entity, never by rank — filtering metrics must not repaint the others
 METRIC_COLORS = dict(zip(RAGAS_METRICS, SERIES))
+RETRIEVAL_METRICS = ["recall@5", "mrr@10", "ndcg@10"]
+RETRIEVAL_METRIC_COLORS = dict(zip(RETRIEVAL_METRICS, SERIES))
+
+# Embedding models, RQ2 onwards. Five slots pass the CVD validator (worst adjacent
+# protan ΔE 9.1); slots 3–5 are below 3:1 on white, so the legend and table stay
+EMBEDDING_MODELS = [
+    "text-embedding-3-small",
+    "text-embedding-3-large",
+    "jina-embeddings-v3",
+    "BAAI/bge-m3",
+    "Qwen/Qwen3-Embedding-0.6B",
+]
+MODEL_COLORS = dict(zip(EMBEDDING_MODELS, SERIES))
 
 SIGNIFICANT_COLOR = "#2a78d6"
 NOT_SIGNIFICANT_COLOR = "#898781"

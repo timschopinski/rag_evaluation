@@ -170,18 +170,49 @@ def jina_embed_request(
 
 # ── Sentence Transformers (lokalne) ───────────────────────────────────────────
 
+# Asymmetric local models were trained with these prefixes; without them query and
+# document vectors land in different regions and the model is unfairly penalised
+# against API models, which apply their query mode server-side. Values follow each
+# model card verbatim. (query_prefix, document_prefix)
+LOCAL_PROMPTS: dict[str, tuple[str, str]] = {
+    "Qwen/Qwen3-Embedding-0.6B": (
+        "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "",
+    ),
+}
+
 class LocalEmbedder(BaseEmbedder):
-    def __init__(self, model: str, truncate_dim: int | None = None):
+    def __init__(self, model: str, truncate_dim: int | None = None, device: str = "cpu"):
         super().__init__(model)
         from sentence_transformers import SentenceTransformer
-        kwargs = {}
+        # trust_remote_code stays off: models that need their own modelling code break
+        # across transformers releases (nomic-embed-text-v1.5 fails on transformers 5.x)
+        kwargs: dict = {"device": device}
+        if device == "cpu":
+            # Qwen3 ships bfloat16 weights; Apple-silicon CPUs have no bf16 kernels, so
+            # bf16 there is several times slower and numerically coarser than float32
+            import torch
+            kwargs["model_kwargs"] = {"dtype": torch.float32}
         if truncate_dim:
             kwargs["truncate_dim"] = truncate_dim
         self._model = SentenceTransformer(model, **kwargs)
+        self._query_prefix, self._document_prefix = LOCAL_PROMPTS.get(model, ("", ""))
+
+    def _encode(self, texts: list[str]) -> list[list[float]]:
+        # Normalised after truncation: a cut Matryoshka vector is no longer unit length
+        embeddings = self._model.encode(
+            texts, convert_to_numpy=True, normalize_embeddings=True, show_progress_bar=False
+        )
+        return embeddings.tolist()
 
     def _embed_batch(self, texts: list[str]) -> list[list[float]]:
-        embeddings = self._model.encode(texts, convert_to_numpy=True, show_progress_bar=False)
-        return embeddings.tolist()
+        return self._encode([self._document_prefix + t for t in texts])
+
+    def embed_query(self, query: str) -> list[float]:
+        t0 = time.perf_counter()
+        vector = self._encode([self._query_prefix + query])[0]
+        self.total_latency_ms += (time.perf_counter() - t0) * 1000
+        return vector
 
     @property
     def dims(self) -> int:
@@ -199,4 +230,4 @@ def get_embedder(model: str, config: Config, truncate_dim: int | None = None) ->
     if model.startswith("jina-"):
         return JinaEmbedder(model, config)
     # Wszystkie inne traktujemy jako sentence-transformers (lokalne)
-    return LocalEmbedder(model, truncate_dim=truncate_dim)
+    return LocalEmbedder(model, truncate_dim=truncate_dim, device=config.local_embedding_device)

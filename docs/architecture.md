@@ -56,7 +56,7 @@ class Config:
     default_chunk_size: int = 512
     default_chunk_overlap: float = 0.1
     default_top_k: int = 5
-    default_embedding_model: str = "text-embedding-3-small"
+    default_embedding_model: str = "BAAI/bge-m3"   # z RQ2; RQ1: rq1_embedding_model
     default_llm_model: str = "gpt-4o-mini"
 ```
 

@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from shared.config import Config
@@ -74,6 +75,19 @@ def evaluate_retrieval_only(
         "mrr": mrr,
         f"ndcg@{k}": ndcg,
     }
+
+
+def retrieval_metrics_at_ks(
+    retrieved_ids: list[str], relevant_ids: list[str], ks: Sequence[int]
+) -> dict[str, float]:
+    """MRR is cut at k as well; an uncut MRR would depend on how many results were fetched."""
+    out: dict[str, float] = {}
+    for k in ks:
+        out[f"precision@{k}"] = _precision_at_k(retrieved_ids, relevant_ids, k)
+        out[f"recall@{k}"] = _recall_at_k(retrieved_ids, relevant_ids, k)
+        out[f"ndcg@{k}"] = _ndcg_at_k(retrieved_ids, relevant_ids, k)
+        out[f"mrr@{k}"] = _mean_reciprocal_rank(retrieved_ids[:k], relevant_ids)
+    return out
 
 
 # ── RAGAS ─────────────────────────────────────────────────────────────────────

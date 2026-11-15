@@ -75,8 +75,8 @@ Interfejs: `retrieve(query: str, strategy: str, top_k: int, **kwargs) -> List[Ch
 Strategie:
 - `vector` — Qdrant dense search
 - `bm25` — rank_bm25 over chunk texts
-- `hybrid` — Qdrant hybrid (dense + sparse), parametr `alpha`
-- `hybrid_rerank` — hybrid + cross-encoder reranker
+- `hybrid` — dense (Qdrant) + BM25, fuzja liniowa na znormalizowanych wynikach (`alpha`) albo RRF
+- `hybrid_rerank` — hybrid + reranker (`shared/rerankers.py`: Cohere, Jina, lokalne cross-encodery)
 - `hyde` — LLM hypothetical doc → embed → vector search
 
 ### shared/metrics.py

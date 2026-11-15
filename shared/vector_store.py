@@ -99,6 +99,10 @@ class VectorStore:
     def count(self, collection_name: str) -> int:
         return self._client.count(collection_name=collection_name).count
 
+    def vector_size(self, collection_name: str) -> int:
+        vectors = self._client.get_collection(collection_name).config.params.vectors
+        return vectors.size
+
 
 def _scored_point_to_result(point: ScoredPoint, rank: int) -> RetrievalResult:
     payload = point.payload or {}

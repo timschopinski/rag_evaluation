@@ -23,17 +23,18 @@ _EMBEDDING_COSTS: dict[str, float] = {
     "BAAI/bge-m3": 0.0,
     "nomic-embed-text-v1.5": 0.0,
     "Qwen/Qwen3-Embedding": 0.0,
-    "cross-encoder/ms-marco-MiniLM-L-12-v2": 0.0,
 }
 
-# Cennik rerankerów per 1K zapytań
-_RERANKER_COSTS: dict[str, float] = {
+# Rerankers are billed in different units, so each provider has its own table.
+# Cohere: per 1K "search units" (one query with up to 100 documents of <= 500 tokens)
+_RERANKER_SEARCH_COSTS: dict[str, float] = {
     "cohere-rerank-3.5": 2.000,
-    "jina-reranker-v2-base-multilingual": 0.140,
-    # Cross-encodery lokalne
-    "cross-encoder/ms-marco-MiniLM-L-12-v2": 0.0,
-    "BAAI/bge-reranker-v2-m3": 0.0,
 }
+# Jina: per 1M tokens (query + documents), drawn from the same token pool as embeddings
+_RERANKER_TOKEN_COSTS: dict[str, float] = {
+    "jina-reranker-v2-base-multilingual": 0.020,
+}
+# Local cross-encoders (cross-encoder/ms-marco-MiniLM-L-12-v2, BAAI/bge-reranker-v2-m3) cost $0
 
 
 def llm_cost(model: str, input_tokens: int, output_tokens: int) -> float:
@@ -48,6 +49,8 @@ def embedding_cost(model: str, token_count: int) -> float:
     return token_count * cost_per_million / 1_000_000
 
 
-def reranker_cost(model: str, query_count: int = 1) -> float:
-    cost_per_thousand = _RERANKER_COSTS.get(model, 0.0)
-    return query_count * cost_per_thousand / 1_000
+def reranker_cost(model: str, search_units: int = 0, tokens: int = 0) -> float:
+    return (
+        search_units * _RERANKER_SEARCH_COSTS.get(model, 0.0) / 1_000
+        + tokens * _RERANKER_TOKEN_COSTS.get(model, 0.0) / 1_000_000
+    )

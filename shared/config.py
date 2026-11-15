@@ -51,6 +51,15 @@ class Config:
     # CPU is slower but identical numerically, and keeps latency comparable across machines
     local_embedding_device: str = "cpu"
 
+    # RQ3 — retrieval strategies. Candidate depth is shared by every fusion variant so
+    # that alpha / fusion method is the only thing that differs between them
+    hybrid_candidate_k: int = 50
+    rrf_k: int = 60  # Cormack et al. 2009; the value used by Elasticsearch / Qdrant RRF
+    # E3.3 reranks the hybrid list; alpha follows the doc default until E3.2 picks one
+    rerank_base_alpha: float = 0.5
+    rerank_candidate_k: int = 20
+    hyde_llm_model: str = "gpt-4o-mini"
+
     # RAGAS judge — kept fixed across all RQs so that scores stay comparable
     # even when the system's own LLM / embedding model is the variable under test
     eval_llm_model: str = "gpt-4o-mini"
@@ -81,6 +90,11 @@ class Config:
             late_chunking_embedding_model=os.getenv("LATE_CHUNKING_EMBEDDING_MODEL", "jina-embeddings-v3"),
             jina_max_workers=int(os.getenv("JINA_MAX_WORKERS", "2")),
             local_embedding_device=os.getenv("LOCAL_EMBEDDING_DEVICE", "cpu"),
+            hybrid_candidate_k=int(os.getenv("HYBRID_CANDIDATE_K", "50")),
+            rrf_k=int(os.getenv("RRF_K", "60")),
+            rerank_base_alpha=float(os.getenv("RERANK_BASE_ALPHA", "0.5")),
+            rerank_candidate_k=int(os.getenv("RERANK_CANDIDATE_K", "20")),
+            hyde_llm_model=os.getenv("HYDE_LLM_MODEL", "gpt-4o-mini"),
             eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
             eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )
@@ -96,6 +110,10 @@ class Config:
     def require_cohere(self) -> None:
         if not self.cohere_api_key:
             raise ValueError("COHERE_API_KEY not set in .env")
+
+    def require_jina(self) -> None:
+        if not self.jina_api_key:
+            raise ValueError("JINA_API_KEY not set in .env")
 
     def require_voyage(self) -> None:
         if not self.voyage_api_key:

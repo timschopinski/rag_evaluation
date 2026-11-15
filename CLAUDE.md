@@ -108,6 +108,8 @@ if __name__ == "__main__":
 | `embedders.py` | Jednolity interfejs dla wszystkich modeli embeddingowych |
 | `vector_store.py` | Qdrant wrapper — indeksowanie, wyszukiwanie |
 | `retrievers.py` | Vector, BM25, Hybrid, Hybrid+Reranking, HyDE |
+| `rerankers.py` | Cohere, Jina, lokalne cross-encodery — jeden interfejs `score(query, docs)` |
+| `rag_pipeline.py` | Indeksowanie → retrieval → generacja → RAGAS dla jednej konfiguracji |
 | `llm_client.py` | Wrapper OpenAI/Anthropic z licznikiem tokenów i kosztów |
 | `metrics.py` | RAGAS metrics, custom metrics (hallucination rate, refusal rate) |
 | `experiment_runner.py` | MLflow setup, logowanie, zapis do CSV |

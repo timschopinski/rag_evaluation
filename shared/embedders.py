@@ -141,15 +141,21 @@ def jina_embed_request(
     late_chunking: bool = False,
     retries: int = 8,
 ) -> dict:
+    payload = {"model": model, "input": texts, "task": task, "late_chunking": late_chunking}
+    return jina_post(api_key, "embeddings", payload, retries=retries)
+
+
+def jina_post(api_key: str, endpoint: str, payload: dict, retries: int = 8) -> dict:
+    """Shared by embeddings and the reranker: both hit the same rate limiter."""
     import requests
 
     for attempt in range(retries):
         response = None
         try:
             response = requests.post(
-                "https://api.jina.ai/v1/embeddings",
+                f"https://api.jina.ai/v1/{endpoint}",
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                json={"model": model, "input": texts, "task": task, "late_chunking": late_chunking},
+                json=payload,
                 timeout=120,
             )
             response.raise_for_status()

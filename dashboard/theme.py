@@ -24,6 +24,8 @@ METRIC_LABELS = {
     "recall@10": "Recall@10",
     "mrr@10": "MRR@10",
     "ndcg@10": "nDCG@10",
+    "recall@3": "Recall@3",
+    "mrr@5": "MRR@5",
 }
 # Fixed by entity, never by rank — filtering metrics must not repaint the others
 METRIC_COLORS = dict(zip(RAGAS_METRICS, SERIES))
@@ -61,3 +63,8 @@ def style(fig: go.Figure, height: int = 420) -> go.Figure:
     fig.update_xaxes(gridcolor=GRID, zerolinecolor=BASELINE, linecolor=BASELINE)
     fig.update_yaxes(gridcolor=GRID, zerolinecolor=BASELINE, linecolor=BASELINE)
     return fig
+
+# Retrieval strategy families, RQ3 onwards. Same five validated slots as the models;
+# variants within a family (alpha values, rerankers) are told apart by label, not hue
+STRATEGY_FAMILIES = ["Vector", "BM25", "Hybrid", "Hybrid + reranking", "HyDE"]
+STRATEGY_COLORS = dict(zip(STRATEGY_FAMILIES, SERIES))

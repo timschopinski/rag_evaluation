@@ -11,9 +11,19 @@ logger = logging.getLogger(__name__)
 LLMModel = Literal[
     "gpt-4o-mini",
     "gpt-4o",
-    "claude-3-5-haiku-20241022",
-    "claude-3-5-sonnet-20241022",
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
 ]
+
+# Request that turns thinking off, per model. RQ4 compares models on one short grounded
+# answer; OpenAI's gpt-4o family does not reason before answering, so leaving thinking on
+# would compare reasoning vs. non-reasoning models, not model families. Haiku 5.5 accepts
+# "disabled" (effort high or below, default medium); Sonnet 5.5 rejects "disabled" and turns
+# thinking off with "between_tools" instead (no tools here, so it never thinks)
+_THINKING_OFF: dict[str, dict] = {
+    "claude-haiku-5-5": {"type": "disabled"},
+    "claude-sonnet-5-5": {"type": "between_tools"},
+}
 
 
 class LLMClient:
@@ -69,16 +79,28 @@ class LLMClient:
         )
 
     def _generate_anthropic(self, system_prompt: str, user_prompt: str, temperature: float) -> LLMResponse:
+        # temperature is not sent: API version 2026-10-21 (anthropic SDK >= 2.x) rejects
+        # sampling parameters on every model. Determinism therefore differs from the
+        # OpenAI path (temperature 0), which docs/RQ4_topk_llm.md reports
+        kwargs: dict = {}
+        if self._config.claude_thinking == "off" and self.model in _THINKING_OFF:
+            kwargs["thinking"] = _THINKING_OFF[self.model]
+        # No server-side refusal fallback: a fallback would answer with a different
+        # model and silently mix two models into one run; refusals are counted instead
         message = self._client.messages.create(
             model=self.model,
             max_tokens=1024,
-            temperature=temperature,
             system=system_prompt,
             messages=[{"role": "user", "content": user_prompt}],
+            **kwargs,
         )
+        if message.stop_reason == "refusal":
+            category = getattr(getattr(message, "stop_details", None), "category", None)
+            logger.warning(f"[{self.model}] odmowa (stop_reason=refusal, kategoria={category})")
         input_tokens = message.usage.input_tokens
         output_tokens = message.usage.output_tokens
-        text = message.content[0].text if message.content else ""
+        # With thinking on, the first block is a thinking block, not the answer
+        text = "".join(b.text for b in message.content if b.type == "text")
         return LLMResponse(
             text=text,
             input_tokens=input_tokens,
@@ -86,8 +108,8 @@ class LLMClient:
             cost_usd=llm_cost(self.model, input_tokens, output_tokens),
             latency_ms=0.0,
             model=self.model,
+            refused=message.stop_reason == "refusal",
         )
-
 
 RAG_SYSTEM_PROMPT = """You are a helpful product information assistant.
 Answer the user's question based ONLY on the provided product information context.

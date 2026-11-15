@@ -34,6 +34,7 @@ class LLMResponse:
     cost_usd: float
     latency_ms: float
     model: str
+    refused: bool = False  # provider-side safety refusal (Claude stop_reason == "refusal")
 
 
 @dataclass

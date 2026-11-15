@@ -59,6 +59,16 @@ class Config:
     rerank_base_alpha: float = 0.5
     rerank_candidate_k: int = 20
     hyde_llm_model: str = "gpt-4o-mini"
+    # Fixed by RQ3: no hybrid, reranker or HyDE variant beat plain vector search after
+    # Holm correction (docs/RQ3_search_strategies.md)
+    default_retrieval_strategy: str = "vector"
+
+    # RQ4 — E4.3 compares LLMs at one top-k; doc default until E4.1 picks the best k
+    rq4_llm_top_k: int = 5
+    # "off": thinking disabled on Claude models that allow it (see shared/llm_client.py);
+    # "default": each model's own default (adaptive thinking on Claude 5.5)
+    claude_thinking: str = "off"
+    answer_judge_max_workers: int = 8
 
     # RAGAS judge — kept fixed across all RQs so that scores stay comparable
     # even when the system's own LLM / embedding model is the variable under test
@@ -95,6 +105,10 @@ class Config:
             rerank_base_alpha=float(os.getenv("RERANK_BASE_ALPHA", "0.5")),
             rerank_candidate_k=int(os.getenv("RERANK_CANDIDATE_K", "20")),
             hyde_llm_model=os.getenv("HYDE_LLM_MODEL", "gpt-4o-mini"),
+            default_retrieval_strategy=os.getenv("DEFAULT_RETRIEVAL_STRATEGY", "vector"),
+            rq4_llm_top_k=int(os.getenv("RQ4_LLM_TOP_K", "5")),
+            claude_thinking=os.getenv("CLAUDE_THINKING", "off"),
+            answer_judge_max_workers=int(os.getenv("ANSWER_JUDGE_MAX_WORKERS", "8")),
             eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
             eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )

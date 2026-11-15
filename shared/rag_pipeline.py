@@ -175,7 +175,8 @@ def evaluate_queries(
 
         t0 = time.perf_counter()
         results = retriever.retrieve(question, top_k=retrieve_k)
-        retrieval_ms = (time.perf_counter() - t0) * 1000
+        # Rate-limit backoff is a property of the API key, not of the strategy
+        retrieval_ms = (time.perf_counter() - t0) * 1000 - retriever.last_timings.get("rerank_backoff_ms", 0.0)
 
         retrieved_doc_ids = [r.chunk.doc_id for r in results]
         relevant_ids = [source_id] if source_id else []

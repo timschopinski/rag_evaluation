@@ -113,8 +113,29 @@ def test_reranker_reorders_and_cost_is_aggregated():
     assert [r.chunk.id for r in out] == ["c", "b"]
     assert [r.rank for r in out] == [1, 2]
     assert rr.cost_usd == pytest.approx(0.012)
-    assert set(rr.last_timings) == {"static_ms", "rerank_ms"}
+    assert set(rr.last_timings) == {"static_ms", "rerank_ms", "rerank_backoff_ms"}
 
+
+
+class _ThrottledReranker(BaseReranker):
+    """Sleeps like a rate-limit backoff and reports it, as CohereReranker does."""
+
+    def __init__(self):
+        super().__init__("fake")
+
+    def score(self, query: str, documents: list[str]) -> list[float]:
+        import time
+        time.sleep(0.2)
+        self.last_backoff_ms = 200.0
+        return [0.0] * len(documents)
+
+
+def test_rate_limit_backoff_is_not_counted_as_rerank_latency():
+    base = _Static(_results(("a", 3), ("b", 2)))
+    rr = RerankingRetriever(base, _ThrottledReranker(), candidate_k=2)
+    rr.retrieve("q", top_k=2)
+    assert rr.last_timings["rerank_backoff_ms"] == 200.0
+    assert rr.last_timings["rerank_ms"] < 100
 
 def test_reranker_cost_units():
     assert reranker_cost("cohere-rerank-3.5", search_units=1000) == pytest.approx(2.0)

@@ -24,6 +24,9 @@ class BaseReranker(ABC):
         self.model = model
         self.total_cost_usd = 0.0
         self.total_tokens = 0
+        # Time lost to rate-limit backoff in the last score() call; excluded from rerank latency
+        # so a trial-key throttle does not pose as model latency
+        self.last_backoff_ms = 0.0
 
     @abstractmethod
     def score(self, query: str, documents: list[str]) -> list[float]:
@@ -50,11 +53,18 @@ class CohereReranker(BaseReranker):
         return scores
 
     def _call_with_retry(self, query: str, documents: list[str]):
+        t_start = time.perf_counter()
+        self.last_backoff_ms = 0.0
         for attempt in range(self._retries):
+            t_attempt = time.perf_counter()
             try:
-                return self._client.rerank(
-                    model=self._api_model, query=query, documents=documents, top_n=len(documents)
+                # SDK-internal retries disabled: they would hide backoff inside a "successful" call
+                response = self._client.rerank(
+                    model=self._api_model, query=query, documents=documents, top_n=len(documents),
+                    request_options={"max_retries": 0},
                 )
+                self.last_backoff_ms = (t_attempt - t_start) * 1000
+                return response
             except Exception as e:
                 # Trial keys allow 10 rerank calls per minute; anything but 429/5xx is final
                 status = getattr(e, "status_code", None)

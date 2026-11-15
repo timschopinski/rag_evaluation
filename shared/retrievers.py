@@ -187,7 +187,8 @@ class RerankingRetriever(BaseRetriever):
 
         t0 = time.perf_counter()
         scores = self.reranker.score(query, [r.chunk.text for r in candidates])
-        timings["rerank_ms"] = (time.perf_counter() - t0) * 1000
+        timings["rerank_ms"] = (time.perf_counter() - t0) * 1000 - self.reranker.last_backoff_ms
+        timings["rerank_backoff_ms"] = self.reranker.last_backoff_ms
         self.last_timings = timings
 
         # Ties keep the base order, so a reranker that scores everything equally is a no-op

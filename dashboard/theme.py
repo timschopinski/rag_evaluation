@@ -26,9 +26,12 @@ METRIC_LABELS = {
     "ndcg@10": "nDCG@10",
     "recall@3": "Recall@3",
     "mrr@5": "MRR@5",
+    "answer_correctness": "Answer correctness",
+    "refusal_rate": "Refusal rate",
 }
-# Fixed by entity, never by rank — filtering metrics must not repaint the others
-METRIC_COLORS = dict(zip(RAGAS_METRICS, SERIES))
+# Fixed by entity, never by rank — filtering metrics must not repaint the others.
+# answer_correctness (RQ4 onwards) takes the fifth slot, after the four RAGAS metrics
+METRIC_COLORS = dict(zip([*RAGAS_METRICS, "answer_correctness"], SERIES))
 RETRIEVAL_METRICS = ["recall@5", "mrr@10", "ndcg@10"]
 RETRIEVAL_METRIC_COLORS = dict(zip(RETRIEVAL_METRICS, SERIES))
 
@@ -68,3 +71,7 @@ def style(fig: go.Figure, height: int = 420) -> go.Figure:
 # variants within a family (alpha values, rerankers) are told apart by label, not hue
 STRATEGY_FAMILIES = ["Vector", "BM25", "Hybrid", "Hybrid + reranking", "HyDE"]
 STRATEGY_COLORS = dict(zip(STRATEGY_FAMILIES, SERIES))
+
+# Generation LLMs, RQ4 onwards: OpenAI blue/orange, Anthropic green/amber
+LLM_MODELS = ["gpt-4o-mini", "gpt-4o", "claude-haiku-5-5", "claude-sonnet-5-5"]
+LLM_COLORS = dict(zip(LLM_MODELS, SERIES))

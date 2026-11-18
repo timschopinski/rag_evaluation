@@ -9,6 +9,11 @@ _LLM_COSTS: dict[str, dict[str, float]] = {
     "claude-3-5-haiku-20241022": {"input": 0.800, "output": 4.000},
     "claude-3-5-sonnet-20241022": {"input": 3.000, "output": 15.000},
     "claude-3-opus-20240229": {"input": 15.000, "output": 75.000},
+    # Current Claude models (Anthropic pricing, 2026-11). Haiku 5.5 doubles to $0.50/$2.50
+    # above 100K prompt tokens; RQ4 prompts stay far below that (<= ~5K tokens)
+    "claude-haiku-5-5": {"input": 0.100, "output": 0.500},
+    "claude-sonnet-5-5": {"input": 2.000, "output": 10.000},
+    "claude-opus-5-5": {"input": 4.000, "output": 20.000},
 }
 
 # Cennik embeddingów per 1M tokenów

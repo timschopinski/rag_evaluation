@@ -120,7 +120,11 @@ class RagasBatchResult:
     cost_usd: float
 
 
-def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBatchResult:
+def evaluate_ragas_batch(
+    samples: list[RagasSample],
+    config: Config,
+    metric_names: Sequence[str] | None = None,
+) -> RagasBatchResult:
     """
     One evaluate() call for the whole batch — RAGAS parallelises internally, so
     per-sample calls would be several times slower.
@@ -129,6 +133,10 @@ def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBat
     under test; otherwise RQ2/RQ4 would change the ruler together with the object.
     Judge cost covers LLM calls only; answer_relevancy also embeds a few short
     generated questions per sample, which is negligible and not counted.
+
+    metric_names selects a subset (our names). RQ4's Lost-in-the-Middle runs skip the
+    context metrics: their contexts are arranged by hand, so context precision would
+    measure the arrangement, not the system.
     """
     import math
 
@@ -146,10 +154,14 @@ def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBat
 
     from shared.cost_calculator import llm_cost
 
+    names = list(metric_names) if metric_names is not None else RAGAS_METRIC_NAMES
+    unknown = set(names) - set(RAGAS_METRIC_NAMES)
+    if unknown:
+        raise ValueError(f"Nieznane metryki RAGAS: {sorted(unknown)}")
     config.require_openai()
     if not samples:
         nan = float("nan")
-        return RagasBatchResult([], {m: nan for m in RAGAS_METRIC_NAMES}, {m: 0 for m in RAGAS_METRIC_NAMES}, 0, 0, 0.0)
+        return RagasBatchResult([], {m: nan for m in names}, {m: 0 for m in names}, 0, 0, 0.0)
 
     # bypass_n: langchain-openai drops the n= parameter RAGAS sets, so answer_relevancy
     # silently got 1 generated question instead of 3; separate calls restore that
@@ -171,9 +183,15 @@ def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBat
         for s in samples
     ])
 
+    factories = {
+        "context_precision": LLMContextPrecisionWithReference,
+        "context_recall": LLMContextRecall,
+        "answer_relevance": ResponseRelevancy,
+        "faithfulness": Faithfulness,
+    }
     result = evaluate(
         dataset,
-        metrics=[LLMContextPrecisionWithReference(), LLMContextRecall(), ResponseRelevancy(), Faithfulness()],
+        metrics=[factories[n]() for n in names],
         llm=llm,
         embeddings=embeddings,
         token_usage_parser=get_token_usage_for_openai,
@@ -186,11 +204,12 @@ def evaluate_ragas_batch(samples: list[RagasSample], config: Config) -> RagasBat
         per_sample.append({
             ours: float(row[theirs]) if theirs in df.columns and row[theirs] is not None else float("nan")
             for theirs, ours in _RAGAS_NAME_MAP.items()
+            if ours in names
         })
 
     means: dict[str, float] = {}
     failed_counts: dict[str, int] = {}
-    for name in RAGAS_METRIC_NAMES:
+    for name in names:
         values = [r[name] for r in per_sample if not math.isnan(r[name])]
         failed_counts[name] = len(per_sample) - len(values)
         means[name] = sum(values) / len(values) if values else float("nan")
@@ -229,6 +248,83 @@ def _run_ragas(
 
 
 # ── Custom metrics ────────────────────────────────────────────────────────────
+
+_CORRECTNESS_JUDGE_PROMPT = """Compare a system answer with a reference answer to the same question.
+
+Question: {question}
+
+Reference answer: {reference}
+
+System answer: {answer}
+
+The system answer is CORRECT if it states the key facts of the reference answer and does not
+contradict them. Extra correct detail is fine. A refusal, a hedge that does not commit to the
+reference's facts, or facts about a different product is INCORRECT.
+Respond with ONLY "correct" or "incorrect"."""
+
+
+@dataclass
+class CorrectnessResult:
+    per_sample: list[float]  # 1.0 correct, 0.0 incorrect, NaN when the judge call failed
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+
+
+def judge_answer_correctness(
+    questions: Sequence[str],
+    answers: Sequence[str],
+    references: Sequence[str],
+    config: Config,
+) -> CorrectnessResult:
+    """
+    Binary LLM-as-judge against the QA reference answer.
+
+    RAGAS faithfulness only asks whether the answer follows from the retrieved context, so
+    an answer copied from a distractor chunk about another product scores as faithful.
+    RQ4 varies how much (and which) context the model sees, so it needs a metric of
+    whether the answer is right. Same judge model as RAGAS (config.eval_llm_model) so the
+    ruler does not change with the system under test.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    from shared.llm_client import LLMClient
+
+    if not (len(questions) == len(answers) == len(references)):
+        raise ValueError("questions, answers i references muszą mieć tę samą długość")
+    llm = LLMClient(config.eval_llm_model, config)
+
+    def one(i: int) -> tuple[float, int, int, float]:
+        prompt = _CORRECTNESS_JUDGE_PROMPT.format(
+            question=questions[i], reference=references[i], answer=answers[i] or "(empty)"
+        )
+        try:
+            r = llm.generate(system_prompt="You are a strict, fair evaluator.", user_prompt=prompt)
+        except Exception as e:
+            logger.warning(f"Sędzia poprawności: błąd dla próbki {i}: {e}")
+            return float("nan"), 0, 0, 0.0
+        verdict = r.text.strip().lower()
+        # "incorrect" contains "correct", so test the negative first
+        score = 0.0 if verdict.startswith("incorrect") else 1.0 if verdict.startswith("correct") else float("nan")
+        return score, r.input_tokens, r.output_tokens, r.cost_usd
+
+    with ThreadPoolExecutor(max_workers=config.answer_judge_max_workers) as pool:
+        out = list(pool.map(one, range(len(questions))))
+    failed = sum(1 for o in out if o[0] != o[0])
+    if failed:
+        logger.warning(f"Sędzia poprawności: {failed}/{len(out)} próbek bez werdyktu")
+    return CorrectnessResult(
+        per_sample=[o[0] for o in out],
+        input_tokens=sum(o[1] for o in out),
+        output_tokens=sum(o[2] for o in out),
+        cost_usd=sum(o[3] for o in out),
+    )
+
+
+def is_refusal(answer: str) -> bool:
+    """Public alias: RQ4 reports refusal rate, RQ5 correct-refusal rate on the same rule."""
+    return _is_refusal(answer)
+
 
 def _check_hallucination(answer: str, contexts: list[str], config: Config, llm_model: str) -> bool:
     """LLM-as-judge: czy odpowiedź zawiera fakty spoza kontekstu."""

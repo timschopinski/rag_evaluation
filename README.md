@@ -105,8 +105,8 @@ Dokument → Chunking (RQ1) → Embedding (RQ2) → Retrieval (RQ3) → Top-k/LL
 |-------|----------|---------|
 | `gpt-4o-mini` | OpenAI | Mały / tani |
 | `gpt-4o` | OpenAI | Duży |
-| `claude-3-5-haiku` | Anthropic | Mały / szybki |
-| `claude-3-5-sonnet` | Anthropic | Średni |
+| `claude-haiku-5-5` | Anthropic | Mały / szybki |
+| `claude-sonnet-5-5` | Anthropic | Średni |
 
 ---
 

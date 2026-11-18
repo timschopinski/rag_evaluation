@@ -24,6 +24,7 @@ import argparse
 import json
 import logging
 import sys
+from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
@@ -36,11 +37,11 @@ from shared.chunkers import chunk_with_cost
 from shared.config import Config
 from shared.cost_calculator import llm_cost
 from shared.document_loader import load_documents
-from shared.embedders import get_embedder
+from shared.embedders import BaseEmbedder, get_embedder
 from shared.experiment_runner import ExperimentRunner
 from shared.metrics import RAGAS_METRIC_NAMES
-from shared.rag_pipeline import ensure_index, evaluate_queries, index_fingerprint
-from shared.retrievers import get_retriever
+from shared.rag_pipeline import IndexInfo, ensure_index, evaluate_queries, index_fingerprint
+from shared.retrievers import BaseRetriever, get_retriever
 from shared.vector_store import VectorStore
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -121,6 +122,34 @@ def load_qa(path: Path, n: int) -> list[dict]:
         return [json.loads(line) for line in f][:n]
 
 
+@dataclass
+class Pipeline:
+    retriever: BaseRetriever
+    embedder: BaseEmbedder
+    index: IndexInfo
+    collection: str
+    chunking_cost: float
+
+
+def load_pipeline(config: Config, store: VectorStore) -> Pipeline:
+    """The fixed RQ1–RQ3 retrieval stack on the RQ3 index; shared with rescore_ragas.py."""
+    docs = load_documents()
+    chunks, chunking_cost = chunk_with_cost(
+        docs, strategy="fixed", config=config,
+        chunk_size=config.default_chunk_size, overlap=config.default_chunk_overlap,
+    )
+    embedding_model = config.default_embedding_model
+    embedder = get_embedder(embedding_model, config)
+    slug = embedding_model.split("/")[-1].lower().replace("-", "_").replace(".", "_")
+    coll = f"rq3_{slug}_{index_fingerprint(chunks, embedding_model)}"
+    index = ensure_index(chunks, embedder, store, coll, RQ3_INDEX_META)
+    retriever = get_retriever(config.default_retrieval_strategy, chunks, embedder, store, coll, config)
+    logger.info(f"Loaded {len(docs)} documents, {len(chunks)} chunks "
+                f"(avg {index.avg_chunk_tokens:.0f} tokens), index '{coll}', "
+                f"retrieval={config.default_retrieval_strategy}")
+    return Pipeline(retriever, embedder, index, coll, chunking_cost)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", nargs="+", default=None, help="Run only these configs (run names)")
@@ -173,22 +202,10 @@ def main() -> None:
                      "Uruchom: docker start <kontener-qdrant>")
         sys.exit(1)
 
-    docs = load_documents()
     qa_pairs = load_qa(QA_PATH, args.eval_sample)
-    chunks, chunking_cost = chunk_with_cost(
-        docs, strategy="fixed", config=config,
-        chunk_size=config.default_chunk_size, overlap=config.default_chunk_overlap,
-    )
-
-    embedding_model = config.default_embedding_model
-    embedder = get_embedder(embedding_model, config)
-    slug = embedding_model.split("/")[-1].lower().replace("-", "_").replace(".", "_")
-    coll = f"rq3_{slug}_{index_fingerprint(chunks, embedding_model)}"
-    index = ensure_index(chunks, embedder, store, coll, RQ3_INDEX_META)
-    retriever = get_retriever(config.default_retrieval_strategy, chunks, embedder, store, coll, config)
-    logger.info(f"Loaded {len(docs)} documents, {len(qa_pairs)} QA pairs, {len(chunks)} chunks "
-                f"(avg {index.avg_chunk_tokens:.0f} tokens), index '{coll}', "
-                f"retrieval={config.default_retrieval_strategy}")
+    pipe = load_pipeline(config, store)
+    retriever, embedder, index, coll = pipe.retriever, pipe.embedder, pipe.index, pipe.collection
+    chunking_cost, embedding_model = pipe.chunking_cost, config.default_embedding_model
 
     runners: dict[str, ExperimentRunner] = {}
     for params in runnable:

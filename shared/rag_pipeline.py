@@ -245,6 +245,8 @@ def evaluate_queries(
             row["output_tokens"] = response.output_tokens
             row["refusal"] = float(is_refusal(response.text))
             row["provider_refusal"] = float(response.refused)
+            # Kept so failed judge calls can be re-scored later without regenerating
+            row["answer"] = response.text
             ragas_samples.append(RagasSample(question, response.text, contexts, ground_truth))
 
         row["total_latency_ms"] = row["retrieval_latency_ms"] + row["generation_latency_ms"]

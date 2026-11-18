@@ -16,7 +16,7 @@ RESEARCH_QUESTIONS = [
     ("RQ1", "Strategie chunkingu", "rq1_chunking", "pages/2_RQ1_Chunking.py"),
     ("RQ2", "Modele embeddingowe", "rq2_embeddings/retrieval", "pages/3_RQ2_Embeddings.py"),
     ("RQ3", "Strategie wyszukiwania", "rq3_search/retrieval", "pages/4_RQ3_Search.py"),
-    ("RQ4", "Top-k i porównanie LLM", "rq4_topk_llm", None),
+    ("RQ4", "Top-k i porównanie LLM", "rq4_topk_llm/e4_1", "pages/5_RQ4_TopK_LLM.py"),
     ("RQ5", "Odporność na pytania OOD", "rq5_robustness", None),
     ("RQ6", "Koszt vs jakość (Pareto)", "rq6_cost_quality", None),
 ]

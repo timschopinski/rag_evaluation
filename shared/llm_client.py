@@ -111,9 +111,17 @@ class LLMClient:
             refused=message.stop_reason == "refusal",
         )
 
-RAG_SYSTEM_PROMPT = """You are a helpful product information assistant.
+RAG_REFUSAL_ANSWER = "I don't have enough information to answer this question."
+
+RAG_SYSTEM_PROMPT = f"""You are a helpful product information assistant.
 Answer the user's question based ONLY on the provided product information context.
-If the answer cannot be found in the context, respond with exactly: "I don't have enough information to answer this question."
+If the answer cannot be found in the context, respond with exactly: "{RAG_REFUSAL_ANSWER}"
+Be concise and factual."""
+
+# RQ5 E5.3: RAG_SYSTEM_PROMPT without its refusal sentence, so the refusal instruction is
+# the only difference between the two
+RAG_SYSTEM_PROMPT_NO_REFUSAL = """You are a helpful product information assistant.
+Answer the user's question based ONLY on the provided product information context.
 Be concise and factual."""
 
 

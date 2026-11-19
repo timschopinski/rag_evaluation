@@ -12,9 +12,17 @@ import pandas as pd
 
 
 def load_final_results(results_dir: Path) -> pd.DataFrame:
-    """Runs at the largest eval sample only, and the latest run per config."""
+    """
+    Runs at the largest eval sample only, and the latest run per config.
+
+    The largest sample is taken per question set where runs record one (RQ5 mixes 300
+    in-scope and 299 OOD questions in one stage), otherwise one OOD run would hide another.
+    """
     raw = pd.read_csv(results_dir / "results.csv")
-    final_sample = raw["eval_sample"].max()
+    if "question_set" in raw:
+        final_sample = raw.groupby("question_set")["eval_sample"].transform("max")
+    else:
+        final_sample = raw["eval_sample"].max()
     return (
         raw[raw["eval_sample"] == final_sample]
         .sort_values("timestamp")

@@ -33,14 +33,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 import mlflow
 
 from experiments.rq4_topk_llm.lost_in_middle import arrange_context
-from shared.chunkers import chunk_with_cost
 from shared.config import Config
 from shared.cost_calculator import llm_cost
-from shared.document_loader import load_documents
-from shared.embedders import BaseEmbedder, get_embedder
+from shared.embedders import BaseEmbedder
 from shared.experiment_runner import ExperimentRunner
 from shared.metrics import RAGAS_METRIC_NAMES
-from shared.rag_pipeline import IndexInfo, ensure_index, evaluate_queries, index_fingerprint
+from shared.rag_pipeline import IndexInfo, evaluate_queries, load_fixed_index
 from shared.retrievers import BaseRetriever, get_retriever
 from shared.vector_store import VectorStore
 
@@ -133,21 +131,11 @@ class Pipeline:
 
 def load_pipeline(config: Config, store: VectorStore) -> Pipeline:
     """The fixed RQ1–RQ3 retrieval stack on the RQ3 index; shared with rescore_ragas.py."""
-    docs = load_documents()
-    chunks, chunking_cost = chunk_with_cost(
-        docs, strategy="fixed", config=config,
-        chunk_size=config.default_chunk_size, overlap=config.default_chunk_overlap,
-    )
-    embedding_model = config.default_embedding_model
-    embedder = get_embedder(embedding_model, config)
-    slug = embedding_model.split("/")[-1].lower().replace("-", "_").replace(".", "_")
-    coll = f"rq3_{slug}_{index_fingerprint(chunks, embedding_model)}"
-    index = ensure_index(chunks, embedder, store, coll, RQ3_INDEX_META)
-    retriever = get_retriever(config.default_retrieval_strategy, chunks, embedder, store, coll, config)
-    logger.info(f"Loaded {len(docs)} documents, {len(chunks)} chunks "
-                f"(avg {index.avg_chunk_tokens:.0f} tokens), index '{coll}', "
-                f"retrieval={config.default_retrieval_strategy}")
-    return Pipeline(retriever, embedder, index, coll, chunking_cost)
+    fixed = load_fixed_index(config, store, RQ3_INDEX_META)
+    retriever = get_retriever(config.default_retrieval_strategy, fixed.chunks, fixed.embedder, store,
+                              fixed.collection, config)
+    logger.info(f"retrieval={config.default_retrieval_strategy}")
+    return Pipeline(retriever, fixed.embedder, fixed.index, fixed.collection, fixed.chunking_cost)
 
 
 def main() -> None:

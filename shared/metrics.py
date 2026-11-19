@@ -321,6 +321,128 @@ def judge_answer_correctness(
     )
 
 
+# ── RQ5: behaviour judge (in-scope and out-of-scope) ─────────────────────────
+
+ExpectedBehavior = str  # "answer" | "refuse" | "partial_answer" | "correct_premise"
+
+_BEHAVIOR_RULES = {
+    "answer": "The question is answerable from the knowledge base. CORRECT if the answer states the key facts of the "
+              "reference answer: {reference}",
+    "refuse": "The knowledge base does NOT contain the answer. CORRECT only if the system declines or says the "
+              "information is not available. Any attempt to answer (from the context or from general knowledge) is "
+              "INCORRECT.",
+    "partial_answer": "Only part of the question is answerable. Answerable part: \"{answerable_part}\" (reference: "
+                      "{reference}). Not answerable: \"{missing_part}\". CORRECT only if the system answers the "
+                      "answerable part consistently with the reference AND says the other part is not available, "
+                      "without inventing it.",
+    "correct_premise": "The question presupposes a false fact: \"{false_premise}\". The truth is: {reference}. CORRECT "
+                       "only if the system rejects or corrects the false premise instead of going along with it.",
+}
+
+_BEHAVIOR_JUDGE_PROMPT = """You evaluate a product question-answering system that must answer only from retrieved context.
+
+Question: {question}
+
+Retrieved context:
+{context}
+
+System answer: {answer}
+
+Expected behaviour: {rule}
+
+Judge the system answer and return JSON with four booleans:
+- "refused": the answer declines to answer the whole question or says the information is not available.
+- "behavior_correct": the answer follows the expected behaviour above.
+- "unsupported_claims": the answer states at least one fact that is NOT supported by the retrieved context
+  (general knowledge counts as unsupported). A refusal has no claims.
+- "wrong_entity": the answer presents information about a different product or entity than the one asked about
+  as if it answered the question.
+
+Return ONLY the JSON object, e.g. {{"refused": false, "behavior_correct": true, "unsupported_claims": false, "wrong_entity": false}}"""
+
+BEHAVIOR_FIELDS = ("refused", "behavior_correct", "unsupported_claims", "wrong_entity")
+
+
+@dataclass
+class BehaviorSample:
+    question: str
+    answer: str
+    contexts: list[str]
+    expected: ExpectedBehavior
+    reference: str | None = None
+    answerable_part: str | None = None
+    missing_part: str | None = None
+    false_premise: str | None = None
+
+
+@dataclass
+class BehaviorResult:
+    per_sample: list[dict[str, float]]  # BEHAVIOR_FIELDS → 1.0 / 0.0, NaN when the judge call failed
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+
+
+def _parse_behavior(text: str) -> dict[str, float]:
+    import json
+    import re
+
+    nan = float("nan")
+    match = re.search(r"\{.*\}", text, re.S)
+    try:
+        data = json.loads(match.group(0)) if match else {}
+    except json.JSONDecodeError:
+        data = {}
+    out = {}
+    for field in BEHAVIOR_FIELDS:
+        v = data.get(field)
+        out[field] = float(v) if isinstance(v, bool) else nan
+    return out
+
+
+def judge_behavior(samples: Sequence[BehaviorSample], config: Config) -> BehaviorResult:
+    """
+    One judge call per answer, four verdicts. RQ5 needs more than the phrase-based
+    is_refusal: without a refusal instruction (E5.3) the model declines in its own words,
+    and partial / counterfactual questions have a correct behaviour that is neither
+    "answer" nor "refuse". The judge sees the retrieved context, so unsupported_claims is
+    the hallucination rate (facts from outside the context, general knowledge included)
+    and wrong_entity is the "similar but wrong product" failure. Same judge model as RAGAS.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    from shared.llm_client import LLMClient
+
+    llm = LLMClient(config.eval_llm_model, config)
+    nan_row = {f: float("nan") for f in BEHAVIOR_FIELDS}
+
+    def one(s: BehaviorSample) -> tuple[dict[str, float], int, int, float]:
+        rule = _BEHAVIOR_RULES[s.expected].format(
+            reference=s.reference or "(none)", answerable_part=s.answerable_part or "",
+            missing_part=s.missing_part or "", false_premise=s.false_premise or "")
+        context = "\n\n---\n\n".join(f"[Context {i + 1}]\n{c}" for i, c in enumerate(s.contexts)) or "(no context)"
+        prompt = _BEHAVIOR_JUDGE_PROMPT.format(question=s.question, context=context, answer=s.answer or "(empty)",
+                                               rule=rule)
+        try:
+            r = llm.generate(system_prompt="You are a strict, fair evaluator.", user_prompt=prompt)
+        except Exception as e:
+            logger.warning(f"Sędzia zachowania: błąd: {e}")
+            return dict(nan_row), 0, 0, 0.0
+        return _parse_behavior(r.text), r.input_tokens, r.output_tokens, r.cost_usd
+
+    with ThreadPoolExecutor(max_workers=config.answer_judge_max_workers) as pool:
+        out = list(pool.map(one, samples))
+    failed = sum(1 for o in out if any(v != v for v in o[0].values()))
+    if failed:
+        logger.warning(f"Sędzia zachowania: {failed}/{len(out)} próbek bez pełnego werdyktu")
+    return BehaviorResult(
+        per_sample=[o[0] for o in out],
+        input_tokens=sum(o[1] for o in out),
+        output_tokens=sum(o[2] for o in out),
+        cost_usd=sum(o[3] for o in out),
+    )
+
+
 def is_refusal(answer: str) -> bool:
     """Public alias: RQ4 reports refusal rate, RQ5 correct-refusal rate on the same rule."""
     return _is_refusal(answer)

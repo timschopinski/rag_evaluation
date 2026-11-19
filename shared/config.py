@@ -70,6 +70,19 @@ class Config:
     claude_thinking: str = "off"
     answer_judge_max_workers: int = 8
 
+    # RQ5 — OOD question set (data/generate_ood_dataset.py)
+    ood_generation_model: str = "gpt-4o-mini"
+    # Fixed by RQ4: k = 3 is the knee of quality vs cost (docs/RQ4_topk_llm.md)
+    rq5_top_k: int = 3
+    # The RQ3 configurations compared on OOD questions: best hybrid alpha (E3.2) and a
+    # reranker from the top of E3.3. bge-reranker-v2-m3 ties Jina v2 there (MRR@10 0.940
+    # vs 0.943, within judge-free retrieval noise) and runs locally, so the run does not
+    # depend on an API balance
+    rq5_hybrid_alpha: float = 0.7
+    rq5_reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    # E5.3 gate: threshold = the score that keeps this share of in-scope questions
+    rq5_gate_in_scope_pass_rate: float = 0.95
+
     # RAGAS judge — kept fixed across all RQs so that scores stay comparable
     # even when the system's own LLM / embedding model is the variable under test
     eval_llm_model: str = "gpt-4o-mini"
@@ -109,6 +122,11 @@ class Config:
             rq4_llm_top_k=int(os.getenv("RQ4_LLM_TOP_K", "5")),
             claude_thinking=os.getenv("CLAUDE_THINKING", "off"),
             answer_judge_max_workers=int(os.getenv("ANSWER_JUDGE_MAX_WORKERS", "8")),
+            ood_generation_model=os.getenv("OOD_GENERATION_MODEL", "gpt-4o-mini"),
+            rq5_top_k=int(os.getenv("RQ5_TOP_K", "3")),
+            rq5_hybrid_alpha=float(os.getenv("RQ5_HYBRID_ALPHA", "0.7")),
+            rq5_reranker_model=os.getenv("RQ5_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
+            rq5_gate_in_scope_pass_rate=float(os.getenv("RQ5_GATE_IN_SCOPE_PASS_RATE", "0.95")),
             eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
             eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )

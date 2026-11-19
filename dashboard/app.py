@@ -18,7 +18,7 @@ RESEARCH_QUESTIONS = [
     ("RQ3", "Strategie wyszukiwania", "rq3_search/retrieval", "pages/4_RQ3_Search.py"),
     ("RQ4", "Top-k i porównanie LLM", "rq4_topk_llm/e4_1", "pages/5_RQ4_TopK_LLM.py"),
     ("RQ5", "Odporność na pytania OOD", "rq5_robustness/e5_2", "pages/6_RQ5_Robustness.py"),
-    ("RQ6", "Koszt vs jakość (Pareto)", "rq6_cost_quality", None),
+    ("RQ6", "Koszt vs jakość (Pareto)", None, "pages/7_RQ6_Cost_Quality.py"),
 ]
 
 st.title("Wpływ strategii przetwarzania i wyszukiwania informacji na jakość systemów RAG")
@@ -28,10 +28,15 @@ config = Config.load()
 
 st.subheader("Postęp eksperymentów")
 for code, title, subdir, page in RESEARCH_QUESTIONS:
-    results_dir = ROOT / "results" / subdir
-    has_results = (results_dir / "results.csv").exists()
     col_name, col_status, col_link = st.columns([3, 3, 2])
     col_name.markdown(f"**{code}** — {title}")
+    if subdir is None:
+        # Cross-RQ analysis: no runs of its own, it reads the results of RQ1–RQ5
+        col_status.markdown(":material/insights: analiza przekrojowa runów z RQ1–RQ5")
+        col_link.page_link(page, label="Otwórz", icon=":material/arrow_forward:")
+        continue
+    results_dir = ROOT / "results" / subdir
+    has_results = (results_dir / "results.csv").exists()
     if has_results:
         df = load_final_results(results_dir)
         col_status.markdown(f":material/check_circle: {len(df)} konfiguracji · n={int(df['eval_sample'].max())} pytań")

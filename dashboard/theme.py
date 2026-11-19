@@ -75,3 +75,7 @@ STRATEGY_COLORS = dict(zip(STRATEGY_FAMILIES, SERIES))
 # Generation LLMs, RQ4 onwards: OpenAI blue/orange, Anthropic green/amber
 LLM_MODELS = ["gpt-4o-mini", "gpt-4o", "claude-haiku-5-5", "claude-sonnet-5-5"]
 LLM_COLORS = dict(zip(LLM_MODELS, SERIES))
+
+# Research questions, RQ6 onwards (cross-RQ charts): one slot per RQ that produced the run
+RQ_GROUPS = ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5"]
+RQ_COLORS = dict(zip(RQ_GROUPS, SERIES))

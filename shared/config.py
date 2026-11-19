@@ -82,6 +82,9 @@ class Config:
     rq5_reranker_model: str = "BAAI/bge-reranker-v2-m3"
     # E5.3 gate: threshold = the score that keeps this share of in-scope questions
     rq5_gate_in_scope_pass_rate: float = 0.95
+    # RQ6: one-off indexing cost (chunking LLM + document embeddings) is spread over this
+    # many queries when it is added to the per-query cost
+    rq6_amortized_queries: int = 10_000
 
     # RAGAS judge — kept fixed across all RQs so that scores stay comparable
     # even when the system's own LLM / embedding model is the variable under test
@@ -127,6 +130,7 @@ class Config:
             rq5_hybrid_alpha=float(os.getenv("RQ5_HYBRID_ALPHA", "0.7")),
             rq5_reranker_model=os.getenv("RQ5_RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
             rq5_gate_in_scope_pass_rate=float(os.getenv("RQ5_GATE_IN_SCOPE_PASS_RATE", "0.95")),
+            rq6_amortized_queries=int(os.getenv("RQ6_AMORTIZED_QUERIES", "10000")),
             eval_llm_model=os.getenv("EVAL_LLM_MODEL", "gpt-4o-mini"),
             eval_embedding_model=os.getenv("EVAL_EMBEDDING_MODEL", "text-embedding-3-small"),
         )

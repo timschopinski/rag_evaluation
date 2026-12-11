@@ -1,0 +1,902 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-7-pytania-komisji",
+    "title": "Obrona 7: Wnioski, ograniczenia i pytania komisji",
+    "description": "Synteza całej pracy, krytyka własnych wyników i modelowe odpowiedzi na trudne pytania. Powtórz tuż przed obroną.",
+    "icon": "i-lucide-graduation-cap"
+  },
+  "cards": [
+    {
+      "id": "najwazniejszy-wniosek-pracy",
+      "type": "thread",
+      "title": "Najważniejszy wniosek pracy",
+      "posts": [
+        "Na małym, czystym korpusie z nazwami produktów w pytaniach wyszukiwanie jest bliskie nasycenia.",
+        "Hybrid, reranking, HyDE i większe modele nie mają więc czego poprawiać, a kosztują.",
+        "Najwięcej zmieniają rzeczy proste: rozmiar fragmentu, k i treść promptu."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "osiem-wnioskow-przekrojowych",
+      "type": "slides",
+      "title": "Osiem wniosków przekrojowych",
+      "slides": [
+        {
+          "title": "1. Nasycenie",
+          "body": "Retrieval nie ma zapasu do poprawy."
+        },
+        {
+          "title": "2. Pierwsza pozycja",
+          "body": "Ranking ważniejszy niż samo trafienie."
+        },
+        {
+          "title": "3. Cena to nie jakość",
+          "body": "Droższe i nowsze nie znaczy lepsze."
+        },
+        {
+          "title": "4. Prompt rządzi",
+          "body": "Wpływa bardziej niż retriever."
+        },
+        {
+          "title": "5. Artefakty metryk",
+          "body": "Trzeba je znać przed wnioskami."
+        },
+        {
+          "title": "6. Szum",
+          "body": "Ok. ±1 pp ogranicza to, co widać."
+        },
+        {
+          "title": "7. Koszt to tokeny",
+          "body": "Liczy się generacja."
+        },
+        {
+          "title": "8. Prostota",
+          "body": "Wygrała najprostsza konfiguracja."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "czy-hipoteza-glowna-sie-potwierdzila",
+      "type": "flashcard",
+      "front": "Czy hipoteza główna się potwierdziła?",
+      "back": "W połowie. Strategie istotnie wpływają na jakość, ale głównie w dół (BM25, HyDE, bramka). Poprawa kosztem pieniędzy i czasu nie wystąpiła: relacja ma kształt nasycenia.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "jaki-jest-wklad-pracy",
+      "type": "flashcard",
+      "front": "Jaki jest wkład pracy?",
+      "back": "Porównanie całego łańcucha RAG na jednym korpusie, z jednym sędzią, testami istotności i kosztem. Do tego krytyka metryk RAGAS i w pełni odtwarzalny kod.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "jakie-dowody-stoja-za-wnioskiem-liczy-sie-pi",
+      "type": "flashcard",
+      "front": "Jakie dowody stoją za wnioskiem „liczy się pierwsza pozycja”?",
+      "back": "RQ2: faithfulness spada z ok. 0.96 do 0.80–0.88 poza pozycją 1. RQ4: −15 pp correctness poza pozycją 1, a gpt-4o odmawia, gdy właściwy fragment jest jednym z trzech.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "jakie-dowody-stoja-za-wnioskiem-drozsze-nie",
+      "type": "flashcard",
+      "front": "Jakie dowody stoją za wnioskiem „droższe nie znaczy lepsze”?",
+      "back": "Darmowy bge-m3 dorównuje 3-large, Sonnet za 25× cenę jest nieistotnie lepszy, gpt-4o ma niższą faithfulness niż mini, a Cohere jest neutralny.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-prompt-jest-zmienna-projektowa",
+      "type": "flashcard",
+      "front": "Dlaczego prompt jest „zmienną projektową”?",
+      "back": "Jedno zdanie zmieniło halucynacje OOD 10× i zarazem zepsuło obsługę fałszywych założeń. Wymaga więc ewaluacji tak samo jak model.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "wymien-artefakty-metryk-opisane-w-pracy",
+      "type": "flashcard",
+      "front": "Wymień artefakty metryk opisane w pracy.",
+      "back": "Answer relevance karze odmowy i długość, context precision karze większe k, faithfulness nie widzi złego produktu, reguła frazowa myli odmowy, a NaN nie są losowe.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "jakie-praktyczne-rady-wynikaja-z-pracy",
+      "type": "flashcard",
+      "front": "Jakie praktyczne rady wynikają z pracy?",
+      "back": "Zacznij od prostej konfiguracji, zmierz nasycenie retrievalu, dodaj instrukcję odmowy i mierz koszt na zapytanie. Złożone techniki dodawaj, gdy jest zapas do poprawy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "kiedy-warto-wdrazac-hybrid-search-lub-rerank",
+      "type": "quiz",
+      "question": "Kiedy warto wdrażać hybrid search lub reranking według wniosków pracy?",
+      "options": [
+        "Zawsze, bo nigdy nie pogarszają wyników",
+        "Nigdy, bo praca dowiodła ich nieskuteczności",
+        "Tylko gdy korpus jest mniejszy niż 1000 chunków",
+        "Gdy retrieval ma wyraźny zapas do poprawy"
+      ],
+      "answer": 3,
+      "explanation": "Praca nie dowodzi bezużyteczności, tylko pokazuje brak zysku przy nasyconym retrievalu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "praca-dowodzi-ze-reranking-jest-bezuzyteczny",
+      "type": "truefalse",
+      "statement": "Praca dowodzi, że reranking jest bezużyteczny w systemach RAG.",
+      "answer": false,
+      "explanation": "Pokazuje brak istotnej poprawy na tym korpusie, gdzie retrieval był nasycony. Na trudniejszych danych może pomóc.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "zadna-zmiana-retrievera-nie-zmienila-halucyn",
+      "type": "truefalse",
+      "statement": "Żadna zmiana retrievera nie zmieniła halucynacji OOD tak mocno jak jedno zdanie w prompcie.",
+      "answer": true,
+      "explanation": "Strategie różniły się na OOD o ułamki punktu (1.3–1.7%), a instrukcja dała 11.4 pp.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §15"
+        }
+      ]
+    },
+    {
+      "id": "trzy-rodzaje-trafnosci",
+      "type": "thread",
+      "title": "Trzy rodzaje trafności",
+      "posts": [
+        "Zewnętrzna: czy wyniki uogólniają się poza ten korpus?",
+        "Wewnętrzna: czy różnica ma przyczynę, którą wskazuję?",
+        "Statystyczna: czy próba wystarcza, by wykryć efekt?",
+        "Na obronie wymień po jednym ograniczeniu z każdej grupy."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "jakie-sa-trzy-najwieksze-ograniczenia-pracy",
+      "type": "flashcard",
+      "front": "Jakie są trzy największe ograniczenia pracy?",
+      "back": "Mały, jednorodny korpus z syntetycznymi pytaniami. Jeden sędzia LLM bez kalibracji z ludźmi. Wybór i ocena konfiguracji na tych samych 300 pytaniach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "co-zagraza-trafnosci-zewnetrznej",
+      "type": "flashcard",
+      "front": "Co zagraża trafności zewnętrznej?",
+      "back": "Jeden korpus (800 opisów po angielsku), syntetyczne pytania faktograficzne z nazwą produktu i brak pytań wieloetapowych.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "co-zagraza-trafnosci-wewnetrznej",
+      "type": "flashcard",
+      "front": "Co zagraża trafności wewnętrznej?",
+      "back": "Jeden sędzia LLM (możliwa self-preference), niedeterminizm modeli, zmienna latencja API i runy RQ1 z dwóch partii.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "co-zagraza-wnioskom-statystycznym",
+      "type": "flashcard",
+      "front": "Co zagraża wnioskom statystycznym?",
+      "back": "n = 300 nie wykrywa małych efektów, a wybór zwycięzców bez zbioru testowego zawyża wynik końcowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-winner-s-curse-w-tej-pracy",
+      "type": "flashcard",
+      "front": "Czym jest winner's curse w tej pracy?",
+      "back": "Zwycięzcę wybieram i oceniam na tych samych pytaniach, więc część przewagi może być szczęściem. Zmniejszyłby to osobny zbiór testowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-self-preference-sedziego",
+      "type": "flashcard",
+      "front": "Na czym polega self-preference sędziego?",
+      "back": "LLM może łagodniej oceniać teksty podobne do własnych. Tu sędzia i generator to ten sam `gpt-4o-mini`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "jakosc-sedziego-llm-nie-zostala-w-pracy-skal",
+      "type": "truefalse",
+      "statement": "Jakość sędziego LLM nie została w pracy skalibrowana z ocenami ludzi.",
+      "answer": true,
+      "explanation": "To otwarcie opisane ograniczenie. Ręczna kalibracja na próbce jest pierwszym z usprawnień.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "wyniki-pracy-mozna-wprost-przeniesc-na-polsk",
+      "type": "truefalse",
+      "statement": "Wyniki pracy można wprost przenieść na polskojęzyczny korpus prawniczy.",
+      "answer": false,
+      "explanation": "Korpus jest angielski, krótki i produktowy. Inny język, długość i typ pytań mogą zmienić wnioski.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "jakiej-minimalnej-roznicy-w-ragas-mozna-mnie",
+      "type": "quiz",
+      "question": "Jakiej minimalnej różnicy w RAGAS można mniej więcej ufać przy n = 300?",
+      "options": [
+        "Większej niż ok. 1–3 pp",
+        "Większej niż ok. 10 pp",
+        "Każdej większej niż 0.1 pp",
+        "Tylko większej niż 20 pp"
+      ],
+      "answer": 0,
+      "explanation": "Sam szum to ok. ±1 pp, a przedziały ufności mają ok. ±1–3 pp.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §16"
+        }
+      ]
+    },
+    {
+      "id": "jak-odpowiadac-komisji",
+      "type": "thread",
+      "title": "Jak odpowiadać komisji",
+      "posts": [
+        "Najpierw jedno zdanie odpowiedzi, potem dowód z liczbą.",
+        "Przyznaj ograniczenie, zanim komisja je wskaże, i powiedz, jak je zminimalizowałeś.",
+        "Unikaj „udowodniłem”. Mów „na tym korpusie dane wskazują”."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-prosze-strescic-prace-w-minute",
+      "type": "flashcard",
+      "front": "Komisja: „Proszę streścić pracę w minutę.”",
+      "back": "Zbadałem, jak kolejne elementy RAG wpływają na jakość, na 800 produktach i 300 pytaniach, z testami istotności. Wygrała konfiguracja najprostsza: chunk 512, lokalny bge-m3, vector, k = 3, gpt-4o-mini. Złożone techniki nie dały istotnej poprawy, bo wyszukiwanie było nasycone. O odporności decyduje prompt.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-sedzia-jest-ten-sam-model-c",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego sędzią jest ten sam model co generator?”",
+      "back": "Stały sędzia to warunek porównywalności. Ryzyko self-preference istnieje, ale w RQ4 Claude i tak wygrał correctness, a wybór gpt-4o-mini opiera się na braku istotnej różnicy i cenie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-czy-wyniki-nie-sa-oczywiste",
+      "type": "flashcard",
+      "front": "Komisja: „Czy wyniki nie są oczywiste?”",
+      "back": "Nie: popularne zalecenia mówią „zawsze hybrid i reranker”, a hipotezy zakładały ich przewagę. Dane ich nie potwierdziły. Wynik negatywny ze statystyką i kosztem też jest wiedzą.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-tylko-300-pytan",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego tylko 300 pytań?”",
+      "back": "To kompromis z kosztem: run z oceną to ok. $0.8. Plan sparowany zwiększa czułość, a przedziały mają ok. ±1–3 pp. Efekty mniejsze i tak mają małe znaczenie praktyczne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-pytania-syntetyczne-a-nie-o",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego pytania syntetyczne, a nie od ludzi?”",
+      "back": "Skala, koszt i automatyczna etykieta: wiadomo, z którego produktu pochodzi odpowiedź. Ceną jest jednorodność, którą opisuję jako ograniczenie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-amazon-electronics",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego Amazon Electronics?”",
+      "back": "To publiczny, realistyczny zbiór z faktami łatwymi do weryfikacji: parametry i nazwy produktów. Dobrze odpowiada scenariuszowi asystenta sklepu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-qdrant-a-nie-faiss-lub-pine",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego Qdrant, a nie FAISS lub Pinecone?”",
+      "back": "Działa lokalnie w Dockerze, jest darmowy, ma dobre SDK i wsparcie hybrid search. Przy 1128 wektorach wybór bazy nie wpływa na jakość.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-nie-fine-tuning-zamiast-rag",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego nie fine-tuning zamiast RAG?”",
+      "back": "Katalog często się zmienia, a RAG aktualizuje się przez dodanie dokumentu. Pozwala też sprawdzić źródło odpowiedzi. Fine-tuning lepiej zmienia styl niż dodaje fakty.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-po-co-rag-skoro-caly-korpus-to-400-t",
+      "type": "flashcard",
+      "front": "Komisja: „Po co RAG, skoro cały korpus to 400 tys. tokenów i są modele z oknem 1M?”",
+      "back": "Koszt i czas: cały korpus w każdym zapytaniu to setki razy więcej tokenów niż ok. 1.2 tys. przy k = 3. Praca pokazuje też, że pozycja informacji w kontekście ma znaczenie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-projekt-sekwencyjny-a-nie-p",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego projekt sekwencyjny, a nie pełna siatka?”",
+      "back": "Siatka to setki konfiguracji po ok. $0.8. Łańcuch daje jednoznaczną przyczynę każdej różnicy. Ceną jest brak wiedzy o interakcjach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-czy-k-3-jest-uniwersalne",
+      "type": "flashcard",
+      "front": "Komisja: „Czy k = 3 jest uniwersalne?”",
+      "back": "Nie. Produkt to średnio 1.4 chunka, więc 3 pokrywa go z zapasem. Przenoszalna jest zasada (k pokrywające typowy dokument z zapasem), a nie liczba.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-czy-composite-z-rownymi-wagami-ma-se",
+      "type": "flashcard",
+      "front": "Komisja: „Czy composite z równymi wagami ma sens?”",
+      "back": "To prosty, z góry ustalony wybór, a inne wagi dałyby inne liczby. Dlatego RQ6 ma drugi widok oparty na correctness: najdroższy model też nie wygrał tam istotnie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-ktory-wynik-najbardziej-pana-pania-z",
+      "type": "flashcard",
+      "front": "Komisja: „Który wynik najbardziej Pana/Panią zaskoczył?”",
+      "back": "Że instrukcja odmowy jednocześnie ratuje przed halucynacjami i psuje korektę fałszywych założeń (78% → 22%). Pokazuje to, że poprawka jednej rzeczy może zepsuć inną.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-co-zrobil-a-by-pan-pani-inaczej",
+      "type": "flashcard",
+      "front": "Komisja: „Co zrobił(a)by Pan/Pani inaczej?”",
+      "back": "Osobny zbiór testowy, pytania wieloetapowe i bez nazw, ręczna kalibracja sędziego, większy korpus i zapis wyników per pytanie od pierwszego runu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-jakie-sa-kierunki-dalszych-badan",
+      "type": "flashcard",
+      "front": "Komisja: „Jakie są kierunki dalszych badań?”",
+      "back": "Większe i trudniejsze korpusy, język polski, pytania multi-hop, interakcje między zmiennymi, prompt odróżniający brak informacji od fałszywego założenia.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-gdzie-to-mozna-zastosowac",
+      "type": "flashcard",
+      "front": "Komisja: „Gdzie to można zastosować?”",
+      "back": "W asystentach sklepów, bazach wiedzy i obsłudze klienta. Praca daje tanią konfigurację startową i procedurę, jak ją rzetelnie ocenić.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-skad-wiadomo-ze-odpowiedzi-referency",
+      "type": "flashcard",
+      "front": "Komisja: „Skąd wiadomo, że odpowiedzi referencyjne są poprawne?”",
+      "back": "Wygenerował je LLM z opisu produktu i nie sprawdzono ręcznie całości. Błędy są jednak takie same dla każdej konfiguracji, więc mniej szkodzą porównaniom niż wartościom bezwzględnym.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-uzyto-metryk-ragas-skoro-ma",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego użyto metryk RAGAS, skoro mają artefakty?”",
+      "back": "Są standardem i nie wymagają ludzkich ocen. Artefakty zidentyfikowałem i uzupełniłem RAGAS o correctness, sędziego zachowania i metryki retrieval bez LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-czy-brak-istotnosci-nie-wynika-z-za",
+      "type": "flashcard",
+      "front": "Komisja: „Czy brak istotności nie wynika z za małej próby?”",
+      "back": "Dla małych efektów może tak być, dlatego piszę „nie wykazano”. Przedziały ufności pokazują jednak, że duży zysk jest mało prawdopodobny, np. rerankera Jina: od −0.2 do +2.7 pp MRR.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-skad-pewnosc-ze-roznice-nie-sa-efekt",
+      "type": "flashcard",
+      "front": "Komisja: „Skąd pewność, że różnice nie są efektem innego dnia lub wersji API?”",
+      "back": "Baseline powtarzano w kolejnych RQ i wyniki różniły się o ok. 1 pp. Latencji między dniami celowo nie porównuję.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-co-z-prywatnoscia-danych",
+      "type": "flashcard",
+      "front": "Komisja: „Co z prywatnością danych?”",
+      "back": "Embedding i wyszukiwanie działają lokalnie, ale pytanie i wybrane fragmenty idą do API LLM. W danych wrażliwych trzeba by użyć lokalnego LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-czy-system-jest-gotowy-do-produkcji",
+      "type": "flashcard",
+      "front": "Komisja: „Czy system jest gotowy do produkcji?”",
+      "back": "To prototyp badawczy. Przed wdrożeniem potrzebne byłyby: pytania od użytkowników, monitoring, ochrona przed prompt injection i poprawa fałszywych założeń.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-nie-poprawiono-promptu-po-w",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego nie poprawiono promptu po wykryciu problemu fałszywych założeń?”",
+      "back": "Byłaby to nowa zmienna dobrana po obejrzeniu wyników na tych samych pytaniach. Uczciwie wymaga osobnego eksperymentu na nowych danych.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-jak-duzy-jest-udzial-wlasny-w-kodzie",
+      "type": "flashcard",
+      "front": "Komisja: „Jak duży jest udział własny w kodzie, skoro używa się bibliotek?”",
+      "back": "Biblioteki dają klocki (Qdrant, RAGAS). Własne są: pipeline, pomysł kontroli late chunkingu, fuzja hybrydowa, sędziowie, statystyka, pomiar kosztu i projekt eksperymentów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-co-jesli-korpus-urosnie-do-miliona-d",
+      "type": "flashcard",
+      "front": "Komisja: „Co, jeśli korpus urośnie do miliona dokumentów?”",
+      "back": "Retrieval przestanie być nasycony, więc hybrid i reranker mogą zacząć pomagać. Wzrośnie rola HNSW i rozmiaru wektora, a indeksowanie na CPU byłoby zbyt wolne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "komisja-prosze-wyjasnic-jedna-liczbe-0-963",
+      "type": "flashcard",
+      "front": "Komisja: „Proszę wyjaśnić jedną liczbę: 0.963.”",
+      "back": "To composite rekomendowanej konfiguracji: średnia CP, CR, faithfulness i answer relevance z 300 pytań. Jest najwyższa wśród zmierzonych, ale lekko zawyżona przez wybór na tych samych pytaniach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "ktora-odpowiedz-jest-najuczciwsza-na-pytanie",
+      "type": "quiz",
+      "question": "Która odpowiedź jest najuczciwsza na pytanie „czy Sonnet jest lepszy od gpt-4o-mini”?",
+      "options": [
+        "Tak, dowiedziono tego przy n = 300",
+        "Nominalnie tak, ale nie wykazano istotnie",
+        "Nie, Sonnet ma niższą poprawność",
+        "Nie, udowodniono, że są równie dobre"
+      ],
+      "answer": 1,
+      "explanation": "+2.7 pp correctness przy p_holm = 0.52. Brak istotności to nie dowód równości.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "ktore-sformulowanie-wniosku-jest-poprawne-me",
+      "type": "quiz",
+      "question": "Które sformułowanie wniosku jest poprawne metodologicznie?",
+      "options": [
+        "Hybrid search nie działa w systemach RAG",
+        "Hybrid i vector są zawsze równie dobre",
+        "Na tym korpusie nie wykazano zysku z hybrid",
+        "Vector search jest najlepszy w każdym RAG"
+      ],
+      "answer": 2,
+      "explanation": "Wniosek powinien być ograniczony do zbadanych warunków i mówić o braku dowodu, a nie o dowodzie braku.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "liczby-ktore-warto-znac-na-pamiec",
+      "type": "slides",
+      "title": "Liczby, które warto znać na pamięć",
+      "slides": [
+        {
+          "title": "Dane",
+          "body": "800 produktów, 1128 chunków, 300 pytań, 299 pytań OOD."
+        },
+        {
+          "title": "Koszt",
+          "body": "76 runów, ok. $34.65, sędziowie 76%."
+        },
+        {
+          "title": "Zwycięzca",
+          "body": "Composite 0.963, correctness 0.93, $0.20 za 1000 zapytań."
+        },
+        {
+          "title": "Retrieval",
+          "body": "bge-m3: R@1 = 0.923, MRR = 0.948."
+        },
+        {
+          "title": "Pozycja",
+          "body": "0.940 na pierwszej, ok. 0.78 dalej."
+        },
+        {
+          "title": "OOD",
+          "body": "Halucynacje 12.7% → 1.3%."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "ile-eksperymentow-runow-zalogowano-w-calym-b",
+      "type": "quiz",
+      "question": "Ile eksperymentów (runów) zalogowano w całym badaniu?",
+      "options": [
+        "300",
+        "6",
+        "76",
+        "26"
+      ],
+      "answer": 2,
+      "explanation": "26 to runy użyte w głównym widoku RQ6, 300 to liczba pytań, a 6 to liczba RQ.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "w-pracy-wygrala-konfiguracja-zlozona-z-najpr",
+      "type": "truefalse",
+      "statement": "W pracy wygrała konfiguracja złożona z najprostszych wariantów.",
+      "answer": true,
+      "explanation": "Fixed-size, jeden embedding, vector search, mały LLM, k = 3 i jedno zdanie o odmowie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "wynik-negatywny-to-tez-wynik",
+      "type": "fact",
+      "title": "Wynik negatywny to też wynik",
+      "body": "Większość „ulepszeń” nie zadziałała. Wartość tego wyniku polega na tym, że wiadomo dlaczego: retrieval był nasycony.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "proba-generalna-obrony",
+      "type": "exercise",
+      "title": "Próba generalna obrony",
+      "goal": "Płynna odpowiedź na najczęstsze pytania bez notatek",
+      "check": "Każda odpowiedź mieści się w minucie, zawiera jedną liczbę i jedno ograniczenie.",
+      "steps": [
+        "Streść pracę w 60 sekund, ze stoperem.",
+        "Narysuj z pamięci łańcuch RQ1–RQ6 z decyzjami.",
+        "Wyjaśnij bootstrap i Holma komuś spoza branży.",
+        "Wymień trzy ograniczenia i jak je złagodzono.",
+        "Odpowiedz na głos na pięć losowych fiszek „Komisja”."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §17 i przygotowanie do obrony"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-zlozone-techniki-wyszukiwania-nie-p",
+      "type": "quiz",
+      "question": "Dlaczego złożone techniki wyszukiwania nie poprawiły wyników?",
+      "options": [
+        "Były błędnie zaimplementowane",
+        "Sędzia ich nie rozpoznawał",
+        "Korpus był dla nich za duży",
+        "Retrieval był już bliski nasycenia"
+      ],
+      "answer": 3,
+      "explanation": "Vector trafia właściwy produkt w top-5 w ponad 98% pytań, więc nie ma czego poprawiać.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktore-ograniczenie-usunalby-osobny-zbior-tes",
+      "type": "quiz",
+      "question": "Które ograniczenie usunąłby osobny zbiór testowy?",
+      "options": [
+        "Winner's curse",
+        "Jednojęzyczny korpus",
+        "Niedeterminizm API",
+        "Self-preference sędziego"
+      ],
+      "answer": 0,
+      "explanation": "Wybór i ocena na tych samych pytaniach zawyżają wynik zwycięzcy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktore-ograniczenie-zmniejszylaby-kalibracja",
+      "type": "quiz",
+      "question": "Które ograniczenie zmniejszyłaby kalibracja z ocenami ludzi?",
+      "options": [
+        "Zmienna latencja API",
+        "Stronniczość sędziego LLM",
+        "Brak interakcji zmiennych",
+        "Mała liczba dokumentów"
+      ],
+      "answer": 1,
+      "explanation": "Pokazałaby, na ile werdykty `gpt-4o-mini` zgadzają się z ludźmi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "co-w-tej-pracy-swiadczy-o-rzetelnosci-porown",
+      "type": "quiz",
+      "question": "Co w tej pracy świadczy o rzetelności porównania late chunkingu?",
+      "options": [
+        "Ręczna ocena odpowiedzi",
+        "Użycie większej liczby pytań",
+        "Kontrola z tym samym modelem i granicami",
+        "Powtórzenie na trzech korpusach"
+      ],
+      "answer": 2,
+      "explanation": "Wariant `sentence-512` izoluje efekt metody od efektu modelu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktory-element-konfiguracji-koncowej-obnizyl",
+      "type": "quiz",
+      "question": "Który element konfiguracji końcowej obniżył halucynacje OOD ok. 10×?",
+      "options": [
+        "Instrukcja odmowy",
+        "Model bge-m3",
+        "Chunk 512 tokenów",
+        "Parametr k = 3"
+      ],
+      "answer": 0,
+      "explanation": "Z 12.7% do 1.3%, bez istotnej straty na zwykłych pytaniach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-wyniosl-laczny-koszt-api-calego-badania",
+      "type": "quiz",
+      "question": "Ile wyniósł łączny koszt API całego badania?",
+      "options": [
+        "Ok. $350",
+        "Ok. $3.5",
+        "Ok. $100",
+        "Ok. $35"
+      ],
+      "answer": 3,
+      "explanation": "$34.65, w tym $26.26 za sędziów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "hipoteza-ze-lepsza-jakosc-wymaga-wyzszego-ko",
+      "type": "truefalse",
+      "statement": "Hipoteza, że lepsza jakość wymaga wyższego kosztu, potwierdziła się.",
+      "answer": false,
+      "explanation": "Żadna droższa konfiguracja nie dała istotnej poprawy. Relacja ma kształt nasycenia.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "projekt-sekwencyjny-nie-mierzy-interakcji-mi",
+      "type": "truefalse",
+      "statement": "Projekt sekwencyjny nie mierzy interakcji między zmiennymi.",
+      "answer": true,
+      "explanation": "Np. nie wiadomo, czy chunk 1024 nie byłby lepszy razem z bge-m3.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "nieistotny-wynik-rerankera-oznacza-blad-w-ek",
+      "type": "truefalse",
+      "statement": "Nieistotny wynik rerankera oznacza błąd w eksperymencie.",
+      "answer": false,
+      "explanation": "Wynik negatywny jest wartościowy, jeśli pomiar jest rzetelny i znany jest mechanizm.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    },
+    {
+      "id": "retrieval-w-pracy-byl-nasycony-bo-uzyto-bard",
+      "type": "truefalse",
+      "statement": "Retrieval w pracy był nasycony, bo użyto bardzo dużego modelu LLM.",
+      "answer": false,
+      "explanation": "LLM nie wpływa na wyszukiwanie. Przyczyną są nazwy w pytaniach, mały korpus i dobry embedding.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §15–17 (test)"
+        }
+      ]
+    }
+  ]
+}

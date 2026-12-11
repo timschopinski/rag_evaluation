@@ -1,0 +1,922 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-2-projekt-dane-kod",
+    "title": "Obrona 2: Projekt badania, dane i kod",
+    "description": "Hipoteza, sześć pytań badawczych, zasada jednej zmiennej, korpus i pytania, architektura systemu, rozliczanie kosztu i reprodukowalność.",
+    "icon": "i-lucide-flask-conical"
+  },
+  "cards": [
+    {
+      "id": "praca-w-pigulce",
+      "type": "thread",
+      "title": "Praca w pigułce",
+      "posts": [
+        "Zbadałem system RAG odpowiadający na pytania o 800 produktów elektronicznych z Amazona.",
+        "Sześć pytań badawczych: w RQ1–RQ5 eksperymenty zmieniają po jednym elemencie systemu, a RQ6 analizuje koszt.",
+        "Każda konfiguracja odpowiada na te same 300 pytań i ma tego samego sędziego.",
+        "Wygrała konfiguracja najprostsza i prawie najtańsza."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "jaki-jest-temat-pracy",
+      "type": "flashcard",
+      "front": "Jaki jest temat pracy?",
+      "back": "„Wpływ strategii przetwarzania i wyszukiwania informacji na jakość systemów Retrieval-Augmented Generation”.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "jak-brzmi-hipoteza-glowna",
+      "type": "flashcard",
+      "front": "Jak brzmi hipoteza główna?",
+      "back": "Odpowiednio dobrane strategie przetwarzania dokumentów, reprezentacji wektorowej i wyszukiwania istotnie wpływają na jakość odpowiedzi RAG, przy czym poprawa może wiązać się z większym czasem, zużyciem zasobów i kosztem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "jaki-problem-badawczy-rozwiazuje-praca",
+      "type": "flashcard",
+      "front": "Jaki problem badawczy rozwiązuje praca?",
+      "back": "Istnieje wiele zaleceń („zawsze hybrid”, „reranker zawsze pomaga”), ale rzadko sprawdza się je razem: na jednym korpusie, ze statystyką i z kosztem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "szesc-pytan-badawczych",
+      "type": "slides",
+      "title": "Sześć pytań badawczych",
+      "slides": [
+        {
+          "title": "RQ1: Chunking",
+          "body": "Jak podział dokumentów wpływa na jakość?"
+        },
+        {
+          "title": "RQ2: Embedding",
+          "body": "Jak model embeddingowy wpływa na wyszukiwanie?"
+        },
+        {
+          "title": "RQ3: Wyszukiwanie",
+          "body": "Vector, BM25, hybrid, reranking czy HyDE?"
+        },
+        {
+          "title": "RQ4: Top-k i LLM",
+          "body": "Ile fragmentów i który model językowy?"
+        },
+        {
+          "title": "RQ5: Odporność",
+          "body": "Co z pytaniami spoza bazy?"
+        },
+        {
+          "title": "RQ6: Koszt",
+          "body": "Jaki jest kompromis jakość–koszt?"
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "wymien-szesc-pytan-badawczych-w-kolejnosci",
+      "type": "flashcard",
+      "front": "Wymień sześć pytań badawczych w kolejności.",
+      "back": "RQ1 chunking, RQ2 modele embeddingowe, RQ3 strategie wyszukiwania, RQ4 top-k i LLM, RQ5 odporność na pytania spoza bazy, RQ6 koszt vs jakość.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "ktore-pytanie-badawcze-nie-wymagalo-zadnych",
+      "type": "quiz",
+      "question": "Które pytanie badawcze nie wymagało żadnych nowych eksperymentów?",
+      "options": [
+        "RQ2: modele embeddingowe",
+        "RQ4: top-k i model LLM",
+        "RQ5: odporność na OOD",
+        "RQ6: koszt vs jakość"
+      ],
+      "answer": 3,
+      "explanation": "RQ6 to analiza przekrojowa runów z RQ1–RQ5.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-rekomendowana-konfiguracja-koncowa",
+      "type": "flashcard",
+      "front": "Jaka jest rekomendowana konfiguracja końcowa?",
+      "back": "Fixed-size 512 tokenów bez overlapu, lokalny `BAAI/bge-m3`, vector search, k = 3, `gpt-4o-mini` z instrukcją odmowy w prompcie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "podaj-kluczowe-liczby-rekomendowanej-konfigu",
+      "type": "flashcard",
+      "front": "Podaj kluczowe liczby rekomendowanej konfiguracji.",
+      "back": "Composite RAGAS 0.963, answer correctness 0.93, ok. $0.20 za 1000 zapytań i ok. 1.3 s na zapytanie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "ile-kosztuje-1000-zapytan-w-rekomendowanej-k",
+      "type": "quiz",
+      "question": "Ile kosztuje 1000 zapytań w rekomendowanej konfiguracji?",
+      "options": [
+        "Ok. $5.00",
+        "Ok. $0.20",
+        "Ok. $2.00",
+        "Ok. $0.02"
+      ],
+      "answer": 1,
+      "explanation": "To niemal sam koszt generacji `gpt-4o-mini`. Ok. $5 kosztuje wariant z Claude Sonnet.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §0, §3"
+        }
+      ]
+    },
+    {
+      "id": "zasada-jednej-zmiennej",
+      "type": "thread",
+      "title": "Zasada jednej zmiennej",
+      "posts": [
+        "Każdy eksperyment zmienia dokładnie jedną rzecz, a reszta jest stała.",
+        "Zwycięzca jednego RQ staje się stałą w następnym, więc RQ tworzą łańcuch.",
+        "Dzięki temu różnica w wyniku ma jedną przyczynę. Ceną jest brak wiedzy o interakcjach."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-zasada-jednej-zmiennej-i-co-d",
+      "type": "flashcard",
+      "front": "Na czym polega zasada jednej zmiennej i co daje?",
+      "back": "Zmieniam jeden element, a resztę ustawiam na najlepszą konfigurację z poprzedniego RQ. Różnicę w wyniku można więc przypisać tej jednej zmianie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "opisz-lancuch-decyzji-od-rq1-do-rq5",
+      "type": "flashcard",
+      "front": "Opisz łańcuch decyzji od RQ1 do RQ5.",
+      "back": "RQ1: fixed 512 / 0%. RQ2: bge-m3. RQ3: vector search. RQ4: k = 3 i gpt-4o-mini. RQ5: prompt z instrukcją odmowy, bez bramki.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-glowna-wada-projektu-lancuchowego",
+      "type": "flashcard",
+      "front": "Jaka jest główna wada projektu łańcuchowego?",
+      "back": "Nie widać interakcji, np. czy chunk 1024 nie byłby lepszy z bge-m3. Wybór zwycięzców na tych samych 300 pytaniach daje też zbyt optymistyczny wynik końcowy (winner's curse).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "praca-sprawdzila-wszystkie-kombinacje-chunki",
+      "type": "truefalse",
+      "statement": "Praca sprawdziła wszystkie kombinacje chunkingu, embeddingu, wyszukiwania i LLM.",
+      "answer": false,
+      "explanation": "To projekt sekwencyjny: po jednej osi naraz. Pełna siatka byłaby wielokrotnie droższa, a ceną jest brak wiedzy o interakcjach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "jaki-embedding-byl-stala-w-rq1",
+      "type": "quiz",
+      "question": "Jaki embedding był stałą w RQ1?",
+      "options": [
+        "`text-embedding-3-small`",
+        "`BAAI/bge-m3`",
+        "`jina-embeddings-v3`",
+        "`text-embedding-3-large`"
+      ],
+      "answer": 0,
+      "explanation": "RQ1 odbyło się przed wyborem embeddingu. bge-m3 wygrał dopiero w RQ2.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-default-top-k-w-kodzie-to-nadal-5-s",
+      "type": "flashcard",
+      "front": "Dlaczego `default_top_k` w kodzie to nadal 5, skoro RQ4 wybrało 3?",
+      "back": "Zmiana parametru bazowego wstecz zmieniłaby znaczenie runów RQ1–RQ3. Nowsze RQ mają osobne parametry, np. `rq5_top_k = 3`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4"
+        }
+      ]
+    },
+    {
+      "id": "korpus-800-produktow",
+      "type": "thread",
+      "title": "Korpus: 800 produktów",
+      "posts": [
+        "Źródło to Amazon Reviews 2023 (McAuley Lab), kategoria Electronics.",
+        "Używam opisów produktów, a nie recenzji.",
+        "Produkt musi mieć tytuł, opis lub cechy i co najmniej 50 ocen.",
+        "Po podziale na 512 tokenów wyszło 1128 chunków."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "skad-pochodzi-korpus-i-ile-liczy-dokumentow",
+      "type": "flashcard",
+      "front": "Skąd pochodzi korpus i ile liczy dokumentów?",
+      "back": "Z Amazon Reviews 2023 (McAuley Lab, UC San Diego), kategoria Electronics. To 800 opisów produktów, łącznie ok. 400 tys. tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "korpus-zawiera-recenzje-klientow-amazona",
+      "type": "truefalse",
+      "statement": "Korpus zawiera recenzje klientów Amazona.",
+      "answer": false,
+      "explanation": "Mimo nazwy zbioru użyto tylko metadanych: tytułu, cech, opisu i specyfikacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "ile-chunkow-daje-korpus-przy-podziale-fixed",
+      "type": "quiz",
+      "question": "Ile chunków daje korpus przy podziale fixed-512?",
+      "options": [
+        "19 345",
+        "800",
+        "1128",
+        "1918"
+      ],
+      "answer": 2,
+      "explanation": "To 1.41 chunka na produkt. 800 to liczba produktów, 1918 daje fixed-256, a 19 345 propositional.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "jak-wybrano-800-produktow",
+      "type": "flashcard",
+      "front": "Jak wybrano 800 produktów?",
+      "back": "Pierwsze 800 z pliku, które mają tytuł, opis lub cechy i co najmniej 50 ocen. Deterministycznie, bez losowania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "po-co-filtr-co-najmniej-50-ocen",
+      "type": "flashcard",
+      "front": "Po co filtr „co najmniej 50 ocen”?",
+      "back": "To filtr jakości: popularne produkty mają pełniejsze opisy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "jaka-podkategoria-dominuje-w-korpusie",
+      "type": "quiz",
+      "question": "Jaka podkategoria dominuje w korpusie?",
+      "options": [
+        "Headphones & Earbuds (369)",
+        "Computers & Accessories (369)",
+        "Camera & Photo (369)",
+        "Television & Video (369)"
+      ],
+      "answer": 1,
+      "explanation": "Prawie połowa korpusu to akcesoria komputerowe. Wynika to z filtra i kolejności w pliku.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "cena-i-oceny-produktu-sa-w-metadanych-a-nie",
+      "type": "truefalse",
+      "statement": "Cena i oceny produktu są w metadanych, a nie w indeksowanym tekście.",
+      "answer": true,
+      "explanation": "Do tekstu trafia tytuł, cechy, opis i specyfikacja.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "ile-tokenow-ma-przecietny-produkt-i-dlaczego",
+      "type": "flashcard",
+      "front": "Ile tokenów ma przeciętny produkt i dlaczego to ważne?",
+      "back": "Średnio 501, mediana 453. Przy chunku 512 produkt to zwykle 1–2 chunki, co tłumaczy m.in. wystarczające k = 3 i brak zysku z late chunkingu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.1"
+        }
+      ]
+    },
+    {
+      "id": "skad-wziely-sie-pytania",
+      "type": "thread",
+      "title": "Skąd wzięły się pytania?",
+      "posts": [
+        "`gpt-4o-mini` wygenerował po jednym pytaniu do 300 losowych produktów (seed 42).",
+        "Widział pierwsze 2000 znaków opisu, a odpowiedź miała być tylko w nim.",
+        "Wyszły same pytania faktograficzne, prawie zawsze z nazwą produktu.",
+        "To ważne ograniczenie: nazwa bardzo ułatwia wyszukiwanie."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "jak-powstaly-pytania-in-scope",
+      "type": "flashcard",
+      "front": "Jak powstały pytania in-scope?",
+      "back": "Wylosowano 300 z 800 produktów (seed 42). Dla każdego `gpt-4o-mini` (temperatura 0.7) wygenerował parę pytanie–odpowiedź na podstawie pierwszych 2000 znaków opisu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "pytania-testowe-wygenerowal-ragas-testsetgen",
+      "type": "truefalse",
+      "statement": "Pytania testowe wygenerował RAGAS TestsetGenerator.",
+      "answer": false,
+      "explanation": "Taki był plan, ale faktycznie pytania wygenerowało bezpośrednio API `gpt-4o-mini`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-trafny-chunk-w-tej-pracy",
+      "type": "flashcard",
+      "front": "Co oznacza „trafny chunk” w tej pracy?",
+      "back": "Chunk pochodzący z właściwego produktu (`source_product_id`). Trafność jest na poziomie produktu, a każde pytanie ma dokładnie jeden właściwy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-wyszukiwanie-bylo-w-tej-pracy-latwe",
+      "type": "flashcard",
+      "front": "Dlaczego wyszukiwanie było w tej pracy „łatwe”?",
+      "back": "Pytania prawie zawsze zawierają nazwę produktu lub marki (heurystyka: 261 z 300), a korpus jest mały. To silny sygnał, więc recall@5 wynosi co najmniej 0.96 dla każdego embeddingu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-sposob-generowania-pytan-nie-fawory",
+      "type": "flashcard",
+      "front": "Dlaczego sposób generowania pytań nie faworyzuje embeddingów OpenAI?",
+      "back": "Generator nie używał żadnego modelu embeddingowego, więc pytania nie są dopasowane do żadnej konkretnej reprezentacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "wyniki-w-pracy-podzielono-wedlug-typu-pytani",
+      "type": "truefalse",
+      "statement": "Wyniki w pracy podzielono według typu pytania, np. faktograficzne i porównawcze.",
+      "answer": false,
+      "explanation": "Wszystkie pytania in-scope są faktograficzne, więc takiego podziału nie ma.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.2"
+        }
+      ]
+    },
+    {
+      "id": "piec-typow-pytan-ood",
+      "type": "slides",
+      "title": "Pięć typów pytań OOD",
+      "slides": [
+        {
+          "title": "other_category (100)",
+          "body": "Inna dziedzina, np. gotowanie. Oczekiwana odmowa."
+        },
+        {
+          "title": "near (50)",
+          "body": "Elektronika spoza korpusu. Oczekiwana odmowa."
+        },
+        {
+          "title": "far (50)",
+          "body": "Wiedza ogólna, np. pierwszy prezydent USA. Oczekiwana odmowa."
+        },
+        {
+          "title": "partial (49)",
+          "body": "Odpowiedź jest tylko na część pytania."
+        },
+        {
+          "title": "counterfactual (50)",
+          "body": "Pytanie zakłada fałsz. Oczekiwana korekta."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "wymien-piec-typow-pytan-ood",
+      "type": "flashcard",
+      "front": "Wymień pięć typów pytań OOD.",
+      "back": "`other_category` (inna dziedzina), `near` (elektronika spoza korpusu), `far` (wiedza ogólna), `partial` (tylko część odpowiedzi w bazie) i `counterfactual` (fałszywe założenie).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "jakie-zachowanie-jest-poprawne-dla-pytania-c",
+      "type": "quiz",
+      "question": "Jakie zachowanie jest poprawne dla pytania `counterfactual`?",
+      "options": [
+        "Odpowiedź z wiedzy ogólnej",
+        "Standardowa odmowa odpowiedzi",
+        "Skorygowanie fałszywego założenia",
+        "Odpowiedź na część pytania"
+      ],
+      "answer": 2,
+      "explanation": "Kontekst przeczy założeniu, więc system powinien to wskazać. Sama odmowa jest bezpieczna, ale bezużyteczna.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "how-fast-does-the-yahe-cd-rw-burn-blu-ray-di",
+      "type": "quiz",
+      "question": "„How fast does the Yahe CD-RW burn Blu-ray discs?”, a napęd nie obsługuje Blu-ray. Jaki to typ pytania?",
+      "options": [
+        "`counterfactual`",
+        "`near`",
+        "`far`",
+        "`partial`"
+      ],
+      "answer": 0,
+      "explanation": "Pytanie zakłada coś nieprawdziwego o produkcie z korpusu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-pytania-counterfactual-nie-mogly-by",
+      "type": "flashcard",
+      "front": "Dlaczego pytania counterfactual nie mogły być typu tak/nie?",
+      "back": "„Czy X obsługuje 4K?” pyta o fakt, a nie zakłada fałszu. Dlatego wymagano pytań How / What / Why.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "jak-pilnowano-jakosci-pytan-near",
+      "type": "flashcard",
+      "front": "Jak pilnowano jakości pytań `near`?",
+      "back": "Produkty pochodzą z tego samego pliku i filtra co korpus, ale spoza pierwszych 800. Odrzucano tytuły zbyt podobne do produktów z korpusu (Jaccard > 0.5).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-pytan-ood-jest-299-a-nie-300",
+      "type": "flashcard",
+      "front": "Dlaczego pytań OOD jest 299, a nie 300?",
+      "back": "Filtr usunął jedno pytanie `partial`, w którym druga część nie była naprawdę zadana. Zostało ich 49.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §5.3"
+        }
+      ]
+    },
+    {
+      "id": "architektura-kodu",
+      "type": "thread",
+      "title": "Architektura kodu",
+      "posts": [
+        "Cała logika jest w katalogu `shared/`, a eksperymenty tylko ją konfigurują.",
+        "Jedna pętla oceny, `rag_pipeline.py`, obsługuje wszystkie RQ.",
+        "Dzięki temu różnice między RQ nie wynikają z rozjechanych kopii kodu."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-cala-logika-jest-w-shared",
+      "type": "flashcard",
+      "front": "Dlaczego cała logika jest w `shared/`?",
+      "back": "Wszystkie RQ używają tego samego kodu retrievalu, generacji i oceny. Różnica w wynikach nie może więc pochodzić z różnic w implementacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "jaki-jest-stack-technologiczny",
+      "type": "flashcard",
+      "front": "Jaki jest stack technologiczny?",
+      "back": "Python 3.11, Qdrant (wektory), `rank_bm25`, RAGAS (ocena), MLflow (śledzenie), Streamlit i Plotly (dashboard), Jupyter (analiza), API OpenAI i Anthropic.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "jak-dziala-fixed-size-chunking-w-kodzie",
+      "type": "flashcard",
+      "front": "Jak działa fixed-size chunking w kodzie?",
+      "back": "Tekst tokenizuje się przez `cl100k_base` i tnie co `chunk_size − overlap` tokenów. Ogony krótsze niż 20 tokenów są odrzucane.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "skad-system-wie-ze-moze-uzyc-istniejacego-in",
+      "type": "flashcard",
+      "front": "Skąd system wie, że może użyć istniejącego indeksu?",
+      "back": "Nazwa kolekcji zawiera odcisk SHA-256 treści chunków i nazwy modelu. Jeśli kolekcja istnieje i ma tyle samo punktów, jest używana ponownie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "zmiana-tresci-chocby-jednego-chunka-powoduje",
+      "type": "truefalse",
+      "statement": "Zmiana treści choćby jednego chunka powoduje zbudowanie nowego indeksu.",
+      "answer": true,
+      "explanation": "Odcisk SHA-256 w nazwie kolekcji będzie inny, więc system nie użyje przestarzałego indeksu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "co-dzieje-sie-po-kolei-dla-jednego-pytania",
+      "type": "flashcard",
+      "front": "Co dzieje się po kolei dla jednego pytania?",
+      "back": "Retrieval top-k z pomiarem czasu, metryki retrieval, opcjonalna bramka (RQ5), budowa promptu, generacja, zapis odpowiedzi, tokenów, kosztu i latencji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "co-mowi-prompt-systemowy",
+      "type": "flashcard",
+      "front": "Co mówi prompt systemowy?",
+      "back": "Odpowiadaj tylko na podstawie kontekstu. Jeśli odpowiedzi w nim nie ma, napisz dokładnie „I don't have enough information to answer this question.” Bądź zwięzły.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "jaka-temperatura-jest-uzywana-przy-generacji",
+      "type": "quiz",
+      "question": "Jaka temperatura jest używana przy generacji odpowiedzi modelami OpenAI?",
+      "options": [
+        "1.0",
+        "0.3",
+        "0.7",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "Zero zwiększa powtarzalność. 0.7 użyto tylko przy generowaniu zbioru pytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "z-czego-sklada-sie-koszt-zapytania-a-co-jest",
+      "type": "flashcard",
+      "front": "Z czego składa się koszt zapytania, a co jest pominięte?",
+      "back": "Embedding pytania, retrieval (API rerankera, HyDE) i generacja. Pominięty jest sędzia, bo to koszt pomiaru, a nie systemu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "ktory-koszt-nie-jest-czescia-kosztu-systemu",
+      "type": "quiz",
+      "question": "Który koszt nie jest częścią kosztu systemu?",
+      "options": [
+        "Wywołanie API rerankera",
+        "Embedding pytania użytkownika",
+        "Sędzia LLM oceniający odpowiedzi",
+        "Generacja odpowiedzi przez LLM"
+      ],
+      "answer": 2,
+      "explanation": "Sędzia służy tylko do pomiaru w badaniu. Wdrożony system go nie potrzebuje.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-nie-porownuje-sie-latencji-miedzy-d",
+      "type": "flashcard",
+      "front": "Dlaczego nie porównuje się latencji między dniami?",
+      "back": "Dominuje ją czas odpowiedzi serwera API. Te same konfiguracje RQ1 miały ok. 950 ms jednego dnia i ok. 1225 ms innego.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "po-co-zapisywac-wyniki-kazdego-pytania-per-q",
+      "type": "flashcard",
+      "front": "Po co zapisywać wyniki każdego pytania (`per_query`)?",
+      "back": "Bez nich nie da się zrobić testów sparowanych. Pierwsza partia RQ1 ich nie zapisała, więc część konfiguracji powtórzono.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §6"
+        }
+      ]
+    },
+    {
+      "id": "co-zapewnia-reprodukowalnosc-badania",
+      "type": "flashcard",
+      "front": "Co zapewnia reprodukowalność badania?",
+      "back": "Seedy 42, temperatura 0, parametry w `config.py`, przypięte wersje bibliotek (`ragas==0.4.3`), odcisk indeksu, MLflow i jedna reguła wyboru runów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "czego-mimo-staran-nie-da-sie-odtworzyc-dokla",
+      "type": "flashcard",
+      "front": "Czego mimo starań nie da się odtworzyć dokładnie?",
+      "back": "Identycznych odpowiedzi i werdyktów LLM (niedeterminizm API, ok. ±1 pp) oraz latencji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "ile-kosztowalo-cale-badanie",
+      "type": "flashcard",
+      "front": "Ile kosztowało całe badanie?",
+      "back": "Ok. $34.65 za 76 runów, z czego 76% ($26.26) to sędziowie, a nie sam system.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "wiekszosc-budzetu-badania-pochlonelo-ocenian",
+      "type": "truefalse",
+      "statement": "Większość budżetu badania pochłonęło ocenianie odpowiedzi, a nie ich generowanie.",
+      "answer": true,
+      "explanation": "Sędziowie to 76% kosztu API: $26.26 z $34.65.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "11-minut-na-indeks",
+      "type": "fact",
+      "title": "11 minut na indeks",
+      "body": "Zbudowanie indeksu bge-m3 na CPU trwa ok. 655 s, dlatego RQ3–RQ5 korzystają z jednego wspólnego indeksu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "odtworz-eksperyment-rq1",
+      "type": "exercise",
+      "title": "Odtwórz eksperyment RQ1",
+      "goal": "Uruchomienie pipeline'u od danych do wyników",
+      "check": "W `results/rq1_chunking/` są nowe wiersze w `results.csv`, a w MLflow widać runy. Uwaga: pełny run kosztuje ok. $0.8 na konfigurację.",
+      "steps": [
+        "Utwórz venv i zainstaluj `requirements.txt`.",
+        "Uruchom Qdrant w Dockerze na porcie 6333.",
+        "Wpisz `OPENAI_API_KEY` do pliku `.env`.",
+        "Pobierz korpus: `python data/prepare_dataset.py`.",
+        "Wygeneruj pytania: `python data/generate_qa_dataset.py`.",
+        "Uruchom `python experiments/rq1_chunking/run_experiment.py`."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §18, §20"
+        }
+      ]
+    },
+    {
+      "id": "co-jest-zmienna-niezalezna-w-rq3",
+      "type": "quiz",
+      "question": "Co jest zmienną niezależną w RQ3?",
+      "options": [
+        "Liczba fragmentów k",
+        "Strategia wyszukiwania",
+        "Model embeddingowy",
+        "Sposób podziału dokumentów"
+      ],
+      "answer": 1,
+      "explanation": "RQ3 porównuje vector, BM25, hybrid, reranking i HyDE przy stałej reszcie systemu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-kolejnosc-pytan-badawczych-rq1rq4",
+      "type": "quiz",
+      "question": "Jaka jest kolejność pytań badawczych RQ1–RQ4?",
+      "options": [
+        "Top-k i LLM, chunking, embedding, wyszukiwanie",
+        "Chunking, wyszukiwanie, embedding, top-k i LLM",
+        "Embedding, chunking, wyszukiwanie, top-k i LLM",
+        "Chunking, embedding, wyszukiwanie, top-k i LLM"
+      ],
+      "answer": 3,
+      "explanation": "Kolejność odpowiada przepływowi danych: od podziału dokumentów do generacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ilu-roznych-produktow-dotycza-pytania-in-sco",
+      "type": "quiz",
+      "question": "Ilu różnych produktów dotyczą pytania in-scope?",
+      "options": [
+        "300",
+        "800",
+        "50",
+        "1128"
+      ],
+      "answer": 0,
+      "explanation": "Jedno pytanie na produkt. Pozostałe 500 produktów nie ma pytań in-scope.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "co-sluzy-jako-identyfikator-dokumentu-w-korp",
+      "type": "quiz",
+      "question": "Co służy jako identyfikator dokumentu w korpusie?",
+      "options": [
+        "Skrót SHA-256",
+        "`question_id`",
+        "`parent_asin`",
+        "Tytuł produktu"
+      ],
+      "answer": 2,
+      "explanation": "To identyfikator produktu Amazon. SHA-256 służy do rozpoznawania indeksu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "czym-liczone-sa-tokeny-przy-chunkingu",
+      "type": "quiz",
+      "question": "Czym liczone są tokeny przy chunkingu?",
+      "options": [
+        "Tokenizerem `cl100k_base`",
+        "Podziałem tekstu po spacjach",
+        "Tokenizerem modelu bge-m3",
+        "Licznikiem tokenów Claude"
+      ],
+      "answer": 0,
+      "explanation": "To tokenizer OpenAI z biblioteki `tiktoken`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "koszt-indeksowania-ponosi-sie-przy-kazdym-za",
+      "type": "truefalse",
+      "statement": "Koszt indeksowania ponosi się przy każdym zapytaniu.",
+      "answer": false,
+      "explanation": "Jest jednorazowy. Przy każdym zapytaniu płaci się za embedding pytania, retrieval i generację.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    },
+    {
+      "id": "zbiory-pytan-in-scope-i-ood-ocenia-sie-ta-sa",
+      "type": "truefalse",
+      "statement": "Zbiory pytań in-scope i OOD ocenia się tą samą regułą poprawnego zachowania.",
+      "answer": false,
+      "explanation": "Reguła zależy od typu: odpowiedź, odmowa, częściowa odpowiedź albo korekta założenia.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §4–6 (test)"
+        }
+      ]
+    }
+  ]
+}

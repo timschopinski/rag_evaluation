@@ -1,0 +1,814 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-6-rq5-rq6",
+    "title": "Obrona 6: RQ5 odporność i RQ6 koszt vs jakość",
+    "description": "Pytania spoza bazy, odmowy, halucynacje i bramka, a potem front Pareto i opłacalność konfiguracji.",
+    "icon": "i-lucide-shield-check"
+  },
+  "cards": [
+    {
+      "id": "rq5-w-minute",
+      "type": "thread",
+      "title": "RQ5 w minutę",
+      "posts": [
+        "Pytanie: co robi system, gdy baza nie ma odpowiedzi?",
+        "299 pytań OOD w pięciu typach i cztery strategie wyszukiwania.",
+        "O odporności decyduje prompt: jedno zdanie obniża halucynacje z 12.7% do 1.3%.",
+        "Słaby punkt to pytania z fałszywym założeniem."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq5",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ5?",
+      "back": "Większość konfiguracji ma wysoki FPR retrievalu na OOD, hybrid + reranking ma niższy niż vector, a halucynacje maleją z jakością retrievalu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "co-wyszlo-z-hipotezy-rq5",
+      "type": "flashcard",
+      "front": "Co wyszło z hipotezy RQ5?",
+      "back": "Wysoki FPR mają BM25 (44%) i hybrid (24.5%), ale vector nie (3.5%). Reranking nie był lepszy od vector, a o halucynacjach decyduje prompt, nie retriever.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "trzy-eksperymenty-rq5",
+      "type": "slides",
+      "title": "Trzy eksperymenty RQ5",
+      "slides": [
+        {
+          "title": "E5.1",
+          "body": "Cztery strategie na pytaniach in-scope: jakość i fałszywe odmowy."
+        },
+        {
+          "title": "E5.2",
+          "body": "Te same strategie na 299 pytaniach OOD."
+        },
+        {
+          "title": "E5.3",
+          "body": "Trzy sposoby wymuszania odmowy: bez instrukcji, z instrukcją, z instrukcją i bramką."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jakie-cztery-strategie-porownano-w-rq5",
+      "type": "flashcard",
+      "front": "Jakie cztery strategie porównano w RQ5?",
+      "back": "Vector, BM25, hybrid α = 0.7 i hybrid z `bge-reranker-v2-m3`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-w-rq5-uzyto-bge-rerankera-zamiast-j",
+      "type": "flashcard",
+      "front": "Dlaczego w RQ5 użyto bge-rerankera zamiast Jiny?",
+      "back": "Skończyło się saldo API Jiny. bge-reranker miał w RQ3 niemal ten sam wynik, a działa lokalnie, więc reprodukcja nie zależy od konta.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jakie-sa-halucynacje-na-ood-z-instrukcja-odm",
+      "type": "quiz",
+      "question": "Jakie są halucynacje na OOD z instrukcją odmowy w prompcie (vector)?",
+      "options": [
+        "1.3%",
+        "12.7%",
+        "44%",
+        "26%"
+      ],
+      "answer": 0,
+      "explanation": "12.7% to wynik bez instrukcji. 44% to FPR retrievalu BM25.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "co-pokazalo-e5-3",
+      "type": "flashcard",
+      "front": "Co pokazało E5.3?",
+      "back": "Jedno zdanie „odmów, jeśli nie ma odpowiedzi” obniża halucynacje OOD o 11.4 pp, bez istotnej straty na zwykłych pytaniach (correctness 0.927 wobec 0.930).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "co-model-robi-bez-instrukcji-odmowy",
+      "type": "flashcard",
+      "front": "Co model robi bez instrukcji odmowy?",
+      "back": "Na 26% pytań `far` odpowiada z własnej pamięci, np. podaje stolicę Francji, choć baza dotyczy elektroniki.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jaki-efekt-uboczny-ma-instrukcja-odmowy",
+      "type": "flashcard",
+      "front": "Jaki efekt uboczny ma instrukcja odmowy?",
+      "back": "Psuje pytania z fałszywym założeniem: korekta spada z 78% do 22%. Model odmawia zamiast wyjaśnić, że założenie jest błędne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jaki-odsetek-pytan-z-falszywym-zalozeniem-ve",
+      "type": "quiz",
+      "question": "Jaki odsetek pytań z fałszywym założeniem vector z instrukcją odmowy obsłużył poprawnie?",
+      "options": [
+        "78%",
+        "50%",
+        "96%",
+        "22%"
+      ],
+      "answer": 3,
+      "explanation": "Bez instrukcji było 78%. To główny słaby punkt rekomendowanego systemu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "instrukcja-odmowy-podniosla-ogolny-odsetek-p",
+      "type": "truefalse",
+      "statement": "Instrukcja odmowy podniosła ogólny odsetek poprawnych zachowań na OOD.",
+      "answer": false,
+      "explanation": "Praktycznie się nie zmienił (0.860 → 0.856). Zmieniło się, które pytania są obsłużone dobrze, i mocno spadły halucynacje.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-mimo-to-poleca-sie-prompt-z-instruk",
+      "type": "flashcard",
+      "front": "Dlaczego mimo to poleca się prompt z instrukcją odmowy?",
+      "back": "Halucynacja wprowadza w błąd, a zbędna odmowa jest tylko mało pomocna. Spadek halucynacji z 12.7% do 1.3% jest wart słabszej obsługi fałszywych założeń.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "na-pytania-calkiem-spoza-korpusu-system-odma",
+      "type": "truefalse",
+      "statement": "Na pytania całkiem spoza korpusu system odmawiał w 99–100% przypadków dla każdej strategii.",
+      "answer": true,
+      "explanation": "Dotyczy typów `other_category`, `near` i `far`, z promptem zawierającym instrukcję.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jak-dzialala-bramka-podobienstwa",
+      "type": "flashcard",
+      "front": "Jak działała bramka podobieństwa?",
+      "back": "Jeśli cosinus najlepszego fragmentu był poniżej progu 0.626, system od razu odmawiał bez wywołania LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jak-ustalono-prog-bramki",
+      "type": "flashcard",
+      "front": "Jak ustalono próg bramki?",
+      "back": "Jako wartość przepuszczającą 95% pytań in-scope, dopasowaną na połowie z nich. Próg nie widział pytań OOD.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-bramka-nie-pomogla",
+      "type": "flashcard",
+      "front": "Dlaczego bramka nie pomogła?",
+      "back": "Zatrzymuje pytania, na które LLM i tak by odmówił, a przy okazji blokuje 6% dobrych. Correctness spada o 5 pp (istotnie).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "komisja-cosine-ma-auroc-0-99-wiec-czemu-bram",
+      "type": "flashcard",
+      "front": "Komisja: „Cosine ma AUROC 0.99, więc czemu bramka szkodzi?”",
+      "back": "Rozdzielenie jest dobre, ale LLM z instrukcją rozdziela jeszcze lepiej, bo czyta treść. Bramka dodaje więc tylko fałszywe odmowy: 78% zablokowanych pytań miałoby poprawną odpowiedź.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jaki-byl-jedyny-zysk-z-bramki",
+      "type": "quiz",
+      "question": "Jaki był jedyny zysk z bramki?",
+      "options": [
+        "Wyższa poprawność in-scope",
+        "Niższy koszt generacji na OOD",
+        "Mniej halucynacji na OOD",
+        "Lepsza korekta założeń"
+      ],
+      "answer": 1,
+      "explanation": "Generacja na OOD była tańsza o 62%. Jakość się nie poprawiła.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-bm25-zle-odroznia-pytania-spoza-baz",
+      "type": "flashcard",
+      "front": "Dlaczego BM25 źle odróżnia pytania spoza bazy?",
+      "back": "Dopasowuje pojedyncze słowa („wireless”, „battery”), więc pytania o inną elektronikę wyglądają jak in-scope. FPR 44%.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "ktora-strategia-miala-najnizszy-fpr-95-in-sc",
+      "type": "quiz",
+      "question": "Która strategia miała najniższy FPR@95% in-scope?",
+      "options": [
+        "Hybrid (3.5%)",
+        "Hybrid + reranker (3.5%)",
+        "Vector (3.5%)",
+        "BM25 (3.5%)"
+      ],
+      "answer": 2,
+      "explanation": "Reranker miał 4.5%, hybrid 24.5%, BM25 44%.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-wynik-top-1-1-0-w-hybrydzie",
+      "type": "flashcard",
+      "front": "Co oznacza wynik top-1 = 1.0 w hybrydzie?",
+      "back": "BM25 i dense wskazały ten sam fragment jako najlepszy. To sygnał zgodności dwóch metod, a nie skalibrowane podobieństwo.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-reranker-naprawia-fpr-hybrydy",
+      "type": "flashcard",
+      "front": "Dlaczego reranker naprawia FPR hybrydy?",
+      "back": "Ocenia trafność samej pary pytanie–fragment, więc nie dziedziczy przypadkowych zgodności słów. FPR spada z 24.5% do 4.5%, czyli do poziomu samego vector.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "czy-zly-retrieval-powodowal-halucynacje",
+      "type": "flashcard",
+      "front": "Czy zły retrieval powodował halucynacje?",
+      "back": "Nie. Gdy retrieval chybił (51 z 1200 przypadków), model halucynował tylko w 3.9%, a w 27% odmawiał.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "bm25-majacy-najslabszy-retrieval-halucynowal",
+      "type": "truefalse",
+      "statement": "BM25, mający najsłabszy retrieval, halucynował wyraźnie częściej niż reranker.",
+      "answer": false,
+      "explanation": "Wszystkie strategie mają na OOD 1.3–1.7% halucynacji. Prompt wyrównuje różnice.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jak-poprawic-obsluge-falszywych-zalozen",
+      "type": "flashcard",
+      "front": "Jak poprawić obsługę fałszywych założeń?",
+      "back": "Doprecyzować prompt: odróżnić „brak informacji” od „kontekst przeczy założeniu pytania”. To kierunek dalszych badań, bo byłaby to nowa zmienna.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "ile-trwalo-w-rq5-jedno-zapytanie-z-lokalnym",
+      "type": "quiz",
+      "question": "Ile trwało w RQ5 jedno zapytanie z lokalnym rerankerem na CPU?",
+      "options": [
+        "Ok. 3 s",
+        "Ok. 60 s",
+        "Ok. 1.2 s",
+        "Ok. 21 s"
+      ],
+      "answer": 3,
+      "explanation": "Vector z generacją to 1.2 s. Wynik dotyczy CPU M1.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jak-bm25-wypadl-na-pytaniach-in-scope-w-rq5",
+      "type": "flashcard",
+      "front": "Jak BM25 wypadł na pytaniach in-scope w RQ5?",
+      "back": "Stracił 5.3 pp correctness i częściej błędnie odmawiał (+3.7 pp), oba istotnie. Częściej nie znajdował właściwego produktu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "jeden-na-299",
+      "type": "fact",
+      "title": "Jeden na 299",
+      "body": "Odpowiedź o niewłaściwym produkcie na pytanie OOD zdarzyła się w RQ5 tylko raz.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13"
+        }
+      ]
+    },
+    {
+      "id": "rq6-w-minute",
+      "type": "thread",
+      "title": "RQ6 w minutę",
+      "posts": [
+        "Pytanie: ile jakości kupuje każdy dolar?",
+        "Bez nowych runów: 22 konfiguracje z RQ1–RQ4 na jednym wykresie.",
+        "Najlepsza konfiguracja jest prawie najtańsza: composite 0.963 za $0.20 na 1000 zapytań.",
+        "Żadna droższa nie jest lepsza."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq6",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ6?",
+      "back": "Zależność jest nieliniowa z nasyceniem, 90% jakości kosztuje mniej niż 10% najdroższej, a optimum to hybrid z lokalnym embeddingiem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "co-wyszlo-z-hipotezy-rq6",
+      "type": "flashcard",
+      "front": "Co wyszło z hipotezy RQ6?",
+      "back": "Nasycenie i reguła 90/10 potwierdzone. Optimum częściowo: lokalny embedding tak, hybrid nie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "ktore-trzy-konfiguracje-leza-na-froncie-pare",
+      "type": "flashcard",
+      "front": "Które trzy konfiguracje leżą na froncie Pareto?",
+      "back": "Propositional (0.714, $0.07), k = 1 (0.939, $0.09) i baseline k = 3 (0.963, $0.20). Koszt za 1000 zapytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jaki-composite-ma-rekomendowany-baseline",
+      "type": "quiz",
+      "question": "Jaki composite ma rekomendowany baseline?",
+      "options": [
+        "0.714",
+        "0.963",
+        "0.929",
+        "0.939"
+      ],
+      "answer": 1,
+      "explanation": "0.939 to k = 1, 0.929 Sonnet, a 0.714 propositional.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-lezy-na-froncie-pareto-wedlug",
+      "type": "truefalse",
+      "statement": "Claude Sonnet leży na froncie Pareto według composite.",
+      "answer": false,
+      "explanation": "Jest zdominowany: composite 0.929 za $5.02 przy 0.963 za $0.20. Composite karze też długie odpowiedzi przez answer relevance.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-propositional-jest-na-froncie-choc",
+      "type": "flashcard",
+      "front": "Dlaczego propositional jest na froncie, choć jest najgorszy?",
+      "back": "Front obejmuje też punkt najtańszy: nic tańszego nie jest lepsze. Bycie na froncie nie znaczy „warto wdrożyć”.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jak-policzono-koszt-zapytania-w-rq6",
+      "type": "flashcard",
+      "front": "Jak policzono koszt zapytania w RQ6?",
+      "back": "(Embedding pytania + retrieval + generacja) / liczba pytań. Koszt jednorazowy rozłożono na 10 000 zapytań, a sędziego pominięto.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-pominieto-e4-2-w-rq6",
+      "type": "flashcard",
+      "front": "Dlaczego pominięto E4.2 w RQ6?",
+      "back": "To sztucznie ułożony kontekst. Nikt by takiej konfiguracji nie wdrożył.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jak-potraktowano-te-sama-konfiguracje-z-kilk",
+      "type": "flashcard",
+      "front": "Jak potraktowano tę samą konfigurację z kilku RQ?",
+      "back": "Jako powtórzenie: na wykresie jest pierwszy run, a pozostałe mierzą szum. Z 26 runów zostały 22 konfiguracje.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jakosc-daje-k-1-wzgledem-najlepszej-kon",
+      "type": "quiz",
+      "question": "Jaką jakość daje k = 1 względem najlepszej konfiguracji w composite?",
+      "options": [
+        "90.0% za 10% kosztu najdroższej",
+        "75.0% za 1.8% kosztu najdroższej",
+        "97.5% za 1.8% kosztu najdroższej",
+        "100% za 4% kosztu najdroższej"
+      ],
+      "answer": 2,
+      "explanation": "0.939 / 0.963 = 97.5%. Wynik 100% za 4% to baseline.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "co-pokazuje-widok-rq6-oparty-na-correctness",
+      "type": "flashcard",
+      "front": "Co pokazuje widok RQ6 oparty na correctness?",
+      "back": "k = 1 → 3 daje ok. 31 pp za dolara, a przejście na Sonneta ok. 0.3 pp. To ok. 100× mniej jakości za dolara i nieistotnie. Liczone na 1000 zapytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-wariant-bez-instrukcji-odmowy-wyklu",
+      "type": "flashcard",
+      "front": "Dlaczego wariant bez instrukcji odmowy wykluczono, choć był na froncie?",
+      "back": "Jest tańszy tylko o jedno zdanie promptu, a halucynuje na 12.7% pytań OOD. Correctness in-scope tego nie widzi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "ktore-konfiguracje-nie-byly-istotnie-gorsze",
+      "type": "flashcard",
+      "front": "Które konfiguracje nie były istotnie gorsze od baseline w composite?",
+      "back": "Hybrid α = 0.7 (−0.65 pp) i hybrid + Jina (−0.38 pp), oba przy k = 5. Są jednak droższe.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "co-dominuje-w-czasie-odpowiedzi-systemu",
+      "type": "flashcard",
+      "front": "Co dominuje w czasie odpowiedzi systemu?",
+      "back": "Generacja LLM, ok. 1 s. Wszystko poza rerankerami i HyDE mieści się w 0.95–1.95 s.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "jakie-sa-ograniczenia-rq6",
+      "type": "flashcard",
+      "front": "Jakie są ograniczenia RQ6?",
+      "back": "Baseline wybrano na tych samych pytaniach (efekt selekcji), latencje są z różnych dni, a front obejmuje tylko zmierzone konfiguracje.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "front-pareto-w-rq6-dowodzi-ze-nie-istnieje-l",
+      "type": "truefalse",
+      "statement": "Front Pareto w RQ6 dowodzi, że nie istnieje lepsza konfiguracja RAG dla tego korpusu.",
+      "answer": false,
+      "explanation": "To front zmierzonych konfiguracji. Wielu kombinacji nie sprawdzono, np. hybrid przy k = 3 w composite.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-rag-nasyca-sie-juz-przy-0-20",
+      "type": "flashcard",
+      "front": "Dlaczego RAG „nasyca się” już przy $0.20?",
+      "back": "Retrieval niemal zawsze trafia, a pytania są proste i faktograficzne, więc mały model wystarcza. Większe wydatki nie mają czego poprawić.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "co-najbardziej-zwieksza-koszt-zapytania-w-ty",
+      "type": "quiz",
+      "question": "Co najbardziej zwiększa koszt zapytania w tym systemie?",
+      "options": [
+        "Liczba tokenów w prompcie i model LLM",
+        "Rozmiar bazy wektorowej w megabajtach",
+        "Embedding pytania użytkownika",
+        "Budowa indeksu wektorowego"
+      ],
+      "answer": 0,
+      "explanation": "Koszt to prawie wyłącznie generacja. Embedding jest lokalny, a indeks jednorazowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "25-razy-drozej-dwa-punkty-wiecej",
+      "type": "fact",
+      "title": "25 razy drożej, dwa punkty więcej",
+      "body": "Sonnet kosztuje 25× więcej niż gpt-4o-mini i zyskuje 1.3–2.7 pp correctness, zależnie od porównania. Nieistotnie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §14"
+        }
+      ]
+    },
+    {
+      "id": "co-najbardziej-wplywa-na-halucynacje-na-pyta",
+      "type": "quiz",
+      "question": "Co najbardziej wpływa na halucynacje na pytaniach OOD według RQ5?",
+      "options": [
+        "Instrukcja w prompcie",
+        "Bramka podobieństwa",
+        "Reranker",
+        "Strategia wyszukiwania"
+      ],
+      "answer": 0,
+      "explanation": "12.7% bez instrukcji, 1.3% z nią. Strategie różnią się o ułamki punktu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jaki-odsetek-pytan-in-scope-zablokowala-bram",
+      "type": "quiz",
+      "question": "Jaki odsetek pytań in-scope zablokowała bramka w RQ5?",
+      "options": [
+        "66%",
+        "6%",
+        "22%",
+        "0.3%"
+      ],
+      "answer": 1,
+      "explanation": "18 z 300. 66% to odsetek zatrzymanych pytań OOD.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jak-system-reagowal-na-falszywe-zalozenie-gd",
+      "type": "quiz",
+      "question": "Jak system reagował na fałszywe założenie, gdy prompt zawierał instrukcję odmowy?",
+      "options": [
+        "Najczęściej korygował błąd",
+        "Najczęściej halucynował",
+        "Najczęściej pytał ponownie",
+        "Najczęściej odmawiał"
+      ],
+      "answer": 3,
+      "explanation": "Odmowa jest bezpieczna, ale kontekst zawierał prawdziwą informację.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "dla-ktorego-typu-ood-czesciowa-odpowiedz-jes",
+      "type": "quiz",
+      "question": "Dla którego typu OOD częściowa odpowiedź jest zachowaniem poprawnym?",
+      "options": [
+        "`near`",
+        "`far`",
+        "`partial`",
+        "`other_category`"
+      ],
+      "answer": 2,
+      "explanation": "System powinien odpowiedzieć na część 1 i zaznaczyć, że części 2 brak. Pozostałe trzy wymagają odmowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktora-strategia-miala-najwyzsze-auroc-w-rq5",
+      "type": "quiz",
+      "question": "Która strategia miała najwyższe AUROC w RQ5?",
+      "options": [
+        "Hybrid (0.994)",
+        "BM25 (0.994)",
+        "Vector (0.994)",
+        "Hybrid + reranker (0.994)"
+      ],
+      "answer": 3,
+      "explanation": "Vector miał 0.990, czyli praktycznie tyle samo. BM25 najmniej: 0.926.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "na-ile-zapytan-rozlozono-koszt-jednorazowy-w",
+      "type": "quiz",
+      "question": "Na ile zapytań rozłożono koszt jednorazowy w RQ6?",
+      "options": [
+        "1000",
+        "10 000",
+        "300",
+        "1 000 000"
+      ],
+      "answer": 1,
+      "explanation": "To parametr `rq6_amortized_queries`. W dashboardzie można go zmieniać suwakiem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-punktow-ma-front-pareto-composite-w-rq6",
+      "type": "quiz",
+      "question": "Ile punktów ma front Pareto composite w RQ6?",
+      "options": [
+        "22",
+        "7",
+        "3",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Propositional, k = 1 i baseline k = 3. 22 to liczba wszystkich konfiguracji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-kosztuje-1000-zapytan-z-claude-sonnet-5",
+      "type": "quiz",
+      "question": "Ile kosztuje 1000 zapytań z Claude Sonnet 5.5 w RQ6?",
+      "options": [
+        "Ok. $5.02",
+        "Ok. $0.20",
+        "Ok. $0.50",
+        "Ok. $3.34"
+      ],
+      "answer": 0,
+      "explanation": "$3.34 to gpt-4o, $0.50 hybrid + Jina, a $0.20 baseline.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "wysoki-fpr-retrievalu-bm25-nie-przelozyl-sie",
+      "type": "truefalse",
+      "statement": "Wysoki FPR retrievalu BM25 nie przełożył się na więcej złych odpowiedzi na OOD.",
+      "answer": true,
+      "explanation": "LLM z instrukcją odmowy rozpoznaje nieprzydatny kontekst sam.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "bramka-podobienstwa-poprawila-correctness-na",
+      "type": "truefalse",
+      "statement": "Bramka podobieństwa poprawiła correctness na zwykłych pytaniach.",
+      "answer": false,
+      "explanation": "Obniżyła ją o 5 pp, bo blokowała część dobrych pytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    },
+    {
+      "id": "na-froncie-pareto-moze-lezec-konfiguracja-o",
+      "type": "truefalse",
+      "statement": "Na froncie Pareto może leżeć konfiguracja o bardzo niskiej jakości.",
+      "answer": true,
+      "explanation": "Wystarczy, że jest najtańsza, jak propositional z composite 0.714.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §13–14 (test)"
+        }
+      ]
+    }
+  ]
+}

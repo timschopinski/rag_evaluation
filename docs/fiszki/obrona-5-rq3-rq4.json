@@ -1,0 +1,923 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-5-rq3-rq4",
+    "title": "Obrona 5: RQ3 wyszukiwanie i RQ4 top-k oraz LLM",
+    "description": "Vector, BM25, hybrid, rerankery i HyDE, a potem liczba fragmentów, Lost in the Middle i porównanie czterech modeli językowych.",
+    "icon": "i-lucide-search"
+  },
+  "cards": [
+    {
+      "id": "rq3-w-minute",
+      "type": "thread",
+      "title": "RQ3 w minutę",
+      "posts": [
+        "Pytanie: która strategia wyszukiwania jest najlepsza?",
+        "Porównałem vector, BM25, hybrid, cztery rerankery i HyDE.",
+        "Nic nie pobiło istotnie zwykłego vector search. BM25 i HyDE były istotnie gorsze.",
+        "Dalej poszedł vector, bo jest najprostszy i najtańszy."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq3",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ3?",
+      "back": "Hybrid + reranking najlepszy, BM25 lepszy przy słowach kluczowych, HyDE poprawi recall, a zysk z rerankingu będzie nieproporcjonalny do kosztu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "co-z-hipotezy-rq3-sie-potwierdzilo",
+      "type": "flashcard",
+      "front": "Co z hipotezy RQ3 się potwierdziło?",
+      "back": "Tylko nieproporcjonalność kosztu. Hybrid + reranking jest najlepszy nominalnie, ale nieistotnie, BM25 nie wygrywa, a HyDE szkodzi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "rq3-mrr-10-w-liczbach",
+      "type": "slides",
+      "title": "RQ3: MRR@10 w liczbach",
+      "slides": [
+        {
+          "title": "Vector: 0.948",
+          "body": "Punkt odniesienia, $0."
+        },
+        {
+          "title": "BM25: 0.880",
+          "body": "Istotnie gorszy, ale 1 ms."
+        },
+        {
+          "title": "Hybrid α = 0.7: 0.948",
+          "body": "Dokładnie tyle co vector."
+        },
+        {
+          "title": "Hybrid + Jina: 0.960",
+          "body": "Najwyższy, nieistotnie."
+        },
+        {
+          "title": "HyDE: 0.915",
+          "body": "Istotnie gorszy i wolny."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "ktora-strategie-przekazano-z-rq3-do-rq4",
+      "type": "quiz",
+      "question": "Którą strategię przekazano z RQ3 do RQ4?",
+      "options": [
+        "HyDE",
+        "Hybrid + reranker Jina",
+        "Hybrid α = 0.7",
+        "Vector search"
+      ],
+      "answer": 3,
+      "explanation": "Nic nie było istotnie lepsze, więc wygrała najprostsza i najtańsza.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-bm25-przegral-z-vector-search",
+      "type": "flashcard",
+      "front": "Dlaczego BM25 przegrał z vector search?",
+      "back": "bge-m3 dobrze koduje nazwy produktów, więc BM25 nie miał przewagi nawet tam, gdzie powinien. Vector wygrywa na 41 pytaniach, BM25 na 8.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dla-pytan-z-numerem-modelu-bm25-byl-lepszy-o",
+      "type": "truefalse",
+      "statement": "Dla pytań z numerem modelu BM25 był lepszy od vector search.",
+      "answer": false,
+      "explanation": "W tej podgrupie (n = 52) BM25 nie wygrał ani razu. Na pytaniach z kluczowymi słowami przewaga vector była tylko mniejsza (p = 0.013).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "jaki-blad-w-bm25-poprawiono-i-dlaczego-to-wa",
+      "type": "flashcard",
+      "front": "Jaki błąd w BM25 poprawiono i dlaczego to ważne?",
+      "back": "Podział po spacjach zostawiał przecinki („headphones,” ≠ „headphones”). Zmiana na `\\w+` usunęła sztuczne osłabienie BM25, czyli chroni przed nieuczciwym porównaniem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-w-bm25-nie-uzyto-stemmingu-ani-stop",
+      "type": "flashcard",
+      "front": "Dlaczego w BM25 nie użyto stemmingu ani stopwords?",
+      "back": "Numery modeli i nazwy muszą przetrwać w całości. Stemming mógłby je zniekształcić.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "jak-zbudowano-hybrid-search",
+      "type": "flashcard",
+      "front": "Jak zbudowano hybrid search?",
+      "back": "Po 50 kandydatów z vector i BM25, normalizacja min-max w obrębie zapytania, suma ważona α. Chunk nieobecny na liście dostaje tam 0. Testowano α = 0.3, 0.5, 0.7 oraz RRF.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-normalizowac-wyniki-przed-fuzja",
+      "type": "flashcard",
+      "front": "Dlaczego normalizować wyniki przed fuzją?",
+      "back": "Cosinus mieści się zwykle w 0.2–0.9, a BM25 nie ma górnej granicy. Bez wspólnej skali α nie miałoby sensu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "co-pokazal-sweep-po",
+      "type": "flashcard",
+      "front": "Co pokazał sweep po α?",
+      "back": "Jakość rośnie monotonicznie z wagą dense, a α = 0.7 dokładnie wyrównuje vector. Sygnał BM25 nie wnosi nic, czego dense nie ma.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "jakich-kandydatow-przestawialy-rerankery-w-r",
+      "type": "quiz",
+      "question": "Jakich kandydatów przestawiały rerankery w RQ3?",
+      "options": [
+        "Top-20 z hybrid α = 0.7",
+        "Cały korpus 1128 chunków",
+        "Top-50 z BM25",
+        "Top-5 z vector search"
+      ],
+      "answer": 0,
+      "explanation": "Reranker przestawiał 20 kandydatów z najlepszej hybrydy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "wymien-cztery-przetestowane-rerankery",
+      "type": "flashcard",
+      "front": "Wymień cztery przetestowane rerankery.",
+      "back": "Cohere rerank 3.5 i Jina reranker v2 (API) oraz `ms-marco-MiniLM-L-12-v2` i `bge-reranker-v2-m3` (lokalne).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-reranking-nie-pomogl-istotnie",
+      "type": "flashcard",
+      "front": "Dlaczego reranking nie pomógł istotnie?",
+      "back": "Retrieval był już nasycony (recall@10 = 0.987), więc prawie nie ma czego poprawiać. Najlepsze rerankery dały ok. +1.2 pp MRR.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-ms-marco-minilm-nominalnie-pogorszy",
+      "type": "flashcard",
+      "front": "Dlaczego ms-marco-MiniLM nominalnie pogorszył wyniki?",
+      "back": "Czyta tylko pierwsze 512 tokenów i był trenowany na krótkich pasażach. Opisy produktów do niego nie pasują.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "ile-trwal-reranking-lokalnym-bge-reranker-na",
+      "type": "quiz",
+      "question": "Ile trwał reranking lokalnym bge-reranker na CPU w RQ3 (p50)?",
+      "options": [
+        "Ok. 0.5 s",
+        "Ok. 13.6 s",
+        "Ok. 1.4 s",
+        "Ok. 0.15 s"
+      ],
+      "answer": 1,
+      "explanation": "To dyskwalifikuje go interaktywnie na tym sprzęcie. 1.4 s to ms-marco. Na GPU byłoby dużo szybciej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-hyde-pogorszyl-wyniki",
+      "type": "flashcard",
+      "front": "Dlaczego HyDE pogorszył wyniki?",
+      "back": "Nazwa produktu w pytaniu to najsilniejszy sygnał, a hipotetyczna odpowiedź rozmywa go ogólną treścią o kategorii. MRR spadło o 0.033.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "czym-hyde-w-pracy-rozni-sie-od-oryginalu",
+      "type": "flashcard",
+      "front": "Czym HyDE w pracy różni się od oryginału?",
+      "back": "Generuje jedną hipotezę przy temperaturze 0 zamiast kilku próbkowanych. Wynik jest powtarzalny i kosztuje jedno wywołanie LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-search-byl-istotnie-lepszy-od-bm25-al",
+      "type": "truefalse",
+      "statement": "Hybrid search był istotnie lepszy od BM25, ale nie od vector search.",
+      "answer": true,
+      "explanation": "Każda hybryda biła BM25, żadna vector. Vector to „sufit” tej kombinacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "jaki-byl-wynik-rq3-end-to-end-ragas",
+      "type": "flashcard",
+      "front": "Jaki był wynik RQ3 end-to-end (RAGAS)?",
+      "back": "Jedyna istotna różnica to niższy context recall BM25 (−4.0 pp). Vector, hybrid i hybrid + Jina różnią się o ok. 1 pp, czyli o szum.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "ktory-reranker-byl-najdrozszy-w-rq3",
+      "type": "quiz",
+      "question": "Który reranker był najdroższy w RQ3?",
+      "options": [
+        "Jina ($2 za 1000 zapytań)",
+        "ms-marco ($2 za 1000 zapytań)",
+        "Cohere ($2 za 1000 zapytań)",
+        "bge-reranker ($2 za 1000 zapytań)"
+      ],
+      "answer": 2,
+      "explanation": "Cohere był przy tym neutralny jakościowo. Jina to ok. $0.17, a lokalne $0.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "komisja-dlaczego-hybrid-nie-pomogl-skoro-lit",
+      "type": "flashcard",
+      "front": "Komisja: „Dlaczego hybrid nie pomógł, skoro literatura mówi, że pomaga?”",
+      "back": "Dense z bge-m3 już trafia (R@1 = 0.92), a pytania zawierają nazwę produktu. BM25 nie wnosi nowej informacji. Na korpusie, gdzie dense słabo koduje rzadkie terminy, wynik mógłby być inny.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "milisekunda-kontra-trzynascie-sekund",
+      "type": "fact",
+      "title": "Milisekunda kontra trzynaście sekund",
+      "body": "BM25 odpowiadał w 1 ms, a lokalny cross-encoder na CPU w 13.6 s. Różnica czasu to cztery rzędy wielkości, a jakości: kilka punktów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11"
+        }
+      ]
+    },
+    {
+      "id": "rq4-w-minute",
+      "type": "thread",
+      "title": "RQ4 w minutę",
+      "posts": [
+        "Trzy eksperymenty: ile fragmentów, gdzie leży właściwy fragment i który LLM.",
+        "k = 3 to kolano krzywej jakość–koszt.",
+        "Właściwy fragment pomaga najbardziej na pozycji 1. Gdzie indziej correctness spada o ok. 15 pp.",
+        "Żaden droższy LLM nie był istotnie lepszy od `gpt-4o-mini`."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq4",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ4?",
+      "back": "Większe k pomaga do pewnego punktu, potem szum obniża faithfulness. Wystąpi Lost in the Middle, większe LLM będą wierniejsze, a krzywa jakość–koszt będzie miała kolano.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "co-z-hipotezy-rq4-sie-potwierdzilo",
+      "type": "flashcard",
+      "front": "Co z hipotezy RQ4 się potwierdziło?",
+      "back": "Kolano krzywej (k = 3). Nie potwierdziły się: spadek faithfulness przy dużym k, krzywa U w Lost in the Middle i wyższa wierność większych LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jakie-wartosci-k-przetestowano-w-e4-1",
+      "type": "quiz",
+      "question": "Jakie wartości k przetestowano w E4.1?",
+      "options": [
+        "5, 10, 15, 20",
+        "1, 3, 5, 7, 10",
+        "3, 5, 10, 20",
+        "1, 2, 3, 4, 5"
+      ],
+      "answer": 1,
+      "explanation": "Najlepszy kompromis wypadł przy k = 3.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-k-3-a-nie-1",
+      "type": "flashcard",
+      "front": "Dlaczego k = 3, a nie 1?",
+      "back": "Przy k = 1 właściwego produktu brakuje w ok. 8% pytań i model częściej odmawia. Context recall rośnie o 6.2 pp (istotnie), a correctness z 0.897 do 0.930.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-k-3-a-nie-10",
+      "type": "flashcard",
+      "front": "Dlaczego k = 3, a nie 10?",
+      "back": "Jakość się istotnie nie zmienia, a koszt rośnie trzykrotnie: z $0.20 do $0.61 za 1000 zapytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "wzrost-answer-correctness-miedzy-k-1-a-k-3-j",
+      "type": "truefalse",
+      "statement": "Wzrost answer correctness między k = 1 a k = 3 jest istotny po korekcie Holma.",
+      "answer": false,
+      "explanation": "+3.3 pp ma p = 0.012, ale po korekcie 0.12. Istotny jest tylko wzrost context recall.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dodanie-10-fragmentow-wyraznie-obnizylo-fait",
+      "type": "truefalse",
+      "statement": "Dodanie 10 fragmentów wyraźnie obniżyło faithfulness `gpt-4o-mini`.",
+      "answer": false,
+      "explanation": "Faithfulness zostaje na 0.95–0.96. Spada context precision, ale to artefakt definicji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-cp-spada-z-0-950-k-3-do-0-866-k-10",
+      "type": "flashcard",
+      "front": "Dlaczego CP spada z 0.950 (k = 3) do 0.866 (k = 10), a correctness nie?",
+      "back": "CP karze za każdy nieprzydatny fragment na liście. LLM po prostu je ignoruje, więc odpowiedzi się nie psują.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "lost-in-the-middle-jak-to-zbadano",
+      "type": "thread",
+      "title": "Lost in the Middle: jak to zbadano",
+      "posts": [
+        "Układamy sztuczny kontekst: 10 fragmentów, dokładnie jeden właściwy.",
+        "Pozostałe 9 to trudne negatywy: najwyżej ocenione fragmenty innych produktów.",
+        "Właściwy fragment wstawiamy na pozycję 1, 3, 5, 8 albo 10.",
+        "Reszta jest identyczna, więc porównanie jest sparowane."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-lost-in-the-middle",
+      "type": "flashcard",
+      "front": "Czym jest Lost in the Middle?",
+      "back": "Zjawiskiem opisanym przez Liu i in. (2023): LLM lepiej używa informacji z początku i końca długiego kontekstu niż ze środka. Wykres dokładności ma kształt U.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "co-wyszlo-z-eksperymentu-lost-in-the-middle",
+      "type": "flashcard",
+      "front": "Co wyszło z eksperymentu Lost in the Middle?",
+      "back": "Silny efekt początku (0.940 na pozycji 1 wobec ok. 0.78–0.79 dalej), brak efektu końca. Krzywej U nie odtworzono.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-correctness-gdy-wlasciwy-fragment",
+      "type": "quiz",
+      "question": "Jaka była correctness, gdy właściwy fragment był na pozycji 10 z 10?",
+      "options": [
+        "0.940",
+        "0.889",
+        "0.783",
+        "0.650"
+      ],
+      "answer": 2,
+      "explanation": "Tyle samo co w środku. Krzywa U przewidywałaby wzrost na końcu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-moglo-nie-byc-efektu-konca",
+      "type": "flashcard",
+      "front": "Dlaczego mogło nie być efektu końca?",
+      "back": "Kontekst miał tylko ok. 3.6 tys. tokenów, a Liu i in. badali dłuższe. Może to też być cecha nowszego modelu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-model-myli-sie-gdy-wlasciwy-fragmen",
+      "type": "flashcard",
+      "front": "Dlaczego model myli się, gdy właściwy fragment nie jest pierwszy?",
+      "back": "Prawdopodobnie bierze pierwszy fragment o pasującym typie produktu, bo pytanie nie zawsze podaje pełną nazwę. Częściej też odmawia (4–5×).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "co-to-sa-trudne-negatywy-i-po-co-ich-uzyto",
+      "type": "flashcard",
+      "front": "Co to są „trudne negatywy” i po co ich użyto?",
+      "back": "Fragmenty innych produktów wysoko ocenione przez retriever. Losowe byłoby zbyt łatwo odróżnić, więc test nie byłby realistyczny.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-w-e4-2-pominieto-context-precision",
+      "type": "flashcard",
+      "front": "Dlaczego w E4.2 pominięto context precision i recall?",
+      "back": "Kontekst był ułożony ręcznie, więc metryki mierzyłyby nasz układ, a nie system.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jakie-modele-llm-porownano-w-rq4",
+      "type": "flashcard",
+      "front": "Jakie modele LLM porównano w RQ4?",
+      "back": "`gpt-4o-mini`, `gpt-4o`, `claude-haiku-5-5` i `claude-sonnet-5-5`, wszystkie przy k = 3.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "modele-llm-w-liczbach",
+      "type": "slides",
+      "title": "Modele LLM w liczbach",
+      "slides": [
+        {
+          "title": "gpt-4o-mini",
+          "body": "Correctness 0.923, $0.20 za 1000 zapytań."
+        },
+        {
+          "title": "gpt-4o",
+          "body": "Correctness 0.890, $3.34. Dużo odmów."
+        },
+        {
+          "title": "Claude Haiku 5.5",
+          "body": "Correctness 0.933, $0.24. Najszybszy."
+        },
+        {
+          "title": "Claude Sonnet 5.5",
+          "body": "Correctness 0.950, $5.02. Najwyższa, nieistotnie vs mini."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "ktory-llm-mial-najwyzsza-answer-correctness",
+      "type": "quiz",
+      "question": "Który LLM miał najwyższą answer correctness?",
+      "options": [
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "gpt-4o",
+        "gpt-4o-mini"
+      ],
+      "answer": 0,
+      "explanation": "0.950, ale przewaga nad gpt-4o-mini (+2.7 pp) jest nieistotna (p_holm = 0.52), a koszt 25× wyższy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "ktory-llm-mial-najwyzsza-faithfulness",
+      "type": "quiz",
+      "question": "Który LLM miał najwyższą faithfulness?",
+      "options": [
+        "gpt-4o",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "gpt-4o-mini"
+      ],
+      "answer": 3,
+      "explanation": "0.964. Hipoteza „większy model = wyższa wierność” została odrzucona.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-gpt-4o-wypadl-gorzej-od-gpt-4o-mini",
+      "type": "flashcard",
+      "front": "Dlaczego gpt-4o wypadł gorzej od gpt-4o-mini?",
+      "back": "Jest ostrożniejszy: odmówił w 18 pytaniach, w 13 z nich mimo właściwego produktu w kontekście. Gdy odpowiada, ma correctness 0.947.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "ktore-roznice-miedzy-llm-byly-istotne",
+      "type": "flashcard",
+      "front": "Które różnice między LLM były istotne?",
+      "back": "Oba Claude lepsze od gpt-4o w correctness (+6.0 i +4.3 pp), gpt-4o gorszy od mini w faithfulness (−4.5 pp) i niższa answer relevance obu Claude.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "niska-answer-relevance-claude-oznacza-ze-odp",
+      "type": "truefalse",
+      "statement": "Niska answer relevance Claude oznacza, że odpowiadał nie na temat.",
+      "answer": false,
+      "explanation": "To artefakt: odpowiedzi były 2–3× dłuższe, a metryka karze długość. Correctness Claude ma najwyższą.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-haiku-jest-tanszy-w-cenniku-a-drozs",
+      "type": "flashcard",
+      "front": "Dlaczego Haiku jest tańszy w cenniku, a droższy na zapytanie?",
+      "back": "Tokenizer Claude liczy ten sam prompt jako 1.7× więcej tokenów, a odpowiedzi są dłuższe. Wychodzi $0.24 wobec $0.20 za 1000 zapytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jak-zadbano-o-uczciwosc-porownania-llm",
+      "type": "flashcard",
+      "front": "Jak zadbano o uczciwość porównania LLM?",
+      "back": "Ten sam kontekst i prompt, wyłączony thinking w Claude, brak fallbacku na inny model, koszt z liczników każdego API.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-wylaczono-thinking-w-claude",
+      "type": "flashcard",
+      "front": "Dlaczego wyłączono thinking w Claude?",
+      "back": "GPT-4o nie rozumuje przed odpowiedzią, więc włączenie tego tylko u Claude dałoby nieuczciwą przewagę i wyższy koszt.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "jakie-zastrzezenie-dotyczy-sedziego-w-rq4",
+      "type": "flashcard",
+      "front": "Jakie zastrzeżenie dotyczy sędziego w RQ4?",
+      "back": "Sędzia (gpt-4o-mini) może łagodniej oceniać modele OpenAI (self-preference). Mimo to w correctness wygrał Claude.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "ile-razy-drozszy-od-gpt-4o-mini-jest-claude",
+      "type": "quiz",
+      "question": "Ile razy droższy od gpt-4o-mini jest Claude Sonnet 5.5 na zapytanie?",
+      "options": [
+        "Ok. 25×",
+        "Ok. 100×",
+        "Ok. 13×",
+        "Ok. 5×"
+      ],
+      "answer": 0,
+      "explanation": "$5.02 wobec $0.20 za 1000 zapytań. To wynik z pomiaru tokenów, a nie z samego cennika.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "schodek-zamiast-litery-u",
+      "type": "fact",
+      "title": "Schodek zamiast litery U",
+      "body": "W tej pracy spadek po pozycji 1 był natychmiastowy i płaski: 0.94, potem 0.79, 0.79, 0.78, 0.78.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "co-przekazano-z-rq4-do-rq5",
+      "type": "flashcard",
+      "front": "Co przekazano z RQ4 do RQ5?",
+      "back": "k = 3 i `gpt-4o-mini`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §12"
+        }
+      ]
+    },
+    {
+      "id": "ktore-strategie-byly-w-rq3-istotnie-gorsze-o",
+      "type": "quiz",
+      "question": "Które strategie były w RQ3 istotnie gorsze od vector search w MRR?",
+      "options": [
+        "Hybrid i reranking",
+        "BM25 i HyDE",
+        "HyDE i hybrid RRF",
+        "BM25 i hybrid α = 0.7"
+      ],
+      "answer": 1,
+      "explanation": "BM25: −0.067, HyDE: −0.033. Pozostałe różnice są nieistotne po korekcie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktory-reranker-mial-najwyzsze-mrr-10-w-rq3",
+      "type": "quiz",
+      "question": "Który reranker miał najwyższe MRR@10 w RQ3?",
+      "options": [
+        "Cohere rerank 3.5",
+        "ms-marco-MiniLM",
+        "bge-reranker-v2-m3",
+        "Jina reranker v2"
+      ],
+      "answer": 3,
+      "explanation": "0.960, tuż przed bge-reranker (0.959). Przewaga nad hybrydą bez rerankera jest nieistotna.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-wartosc-w-najlepszej-hybrydzie-z-r",
+      "type": "quiz",
+      "question": "Jaka jest wartość α w najlepszej hybrydzie z RQ3?",
+      "options": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.3"
+      ],
+      "answer": 2,
+      "explanation": "MRR 0.948, tyle samo co vector. Im większa waga dense, tym lepiej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "co-stalo-sie-z-chunkiem-obecnym-tylko-na-jed",
+      "type": "quiz",
+      "question": "Co stało się z chunkiem obecnym tylko na jednej liście kandydatów hybrydy?",
+      "options": [
+        "Trafiał automatycznie na koniec",
+        "Dostawał 0 na brakującej liście",
+        "Dostawał średnią z listy",
+        "Był usuwany z wyników"
+      ],
+      "answer": 1,
+      "explanation": "Nadal mógł wygrać dzięki wysokiemu wynikowi na jednej liście.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-hyde-byl-wolny",
+      "type": "quiz",
+      "question": "Dlaczego HyDE był wolny?",
+      "options": [
+        "Uruchamia cross-encoder na CPU",
+        "Przeszukuje korpus kilka razy",
+        "Wymaga dodatkowego wywołania LLM",
+        "Liczy embedding całego korpusu"
+      ],
+      "answer": 2,
+      "explanation": "Generacja hipotezy dokłada ok. 1.4 s do każdego zapytania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "przy-ktorym-k-jest-kolano-krzywej-jakosckosz",
+      "type": "quiz",
+      "question": "Przy którym k jest kolano krzywej jakość–koszt?",
+      "options": [
+        "10",
+        "5",
+        "1",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Powyżej k = 3 jakość istotnie nie rośnie, a koszt rośnie liniowo.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "o-ile-spadala-answer-correctness-gdy-wlasciw",
+      "type": "quiz",
+      "question": "O ile spadała answer correctness, gdy właściwy fragment nie był pierwszy?",
+      "options": [
+        "O ok. 15 pp",
+        "O ok. 5 pp",
+        "O ok. 1 pp",
+        "O ok. 30 pp"
+      ],
+      "answer": 0,
+      "explanation": "Z 0.940 do ok. 0.78–0.79, niezależnie od dalszej pozycji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-dystraktorow-bylo-w-kontekscie-eksperyme",
+      "type": "quiz",
+      "question": "Ile dystraktorów było w kontekście eksperymentu Lost in the Middle?",
+      "options": [
+        "5",
+        "2",
+        "20",
+        "9"
+      ],
+      "answer": 3,
+      "explanation": "Kontekst miał 10 fragmentów, z czego jeden właściwy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-razy-gpt-4o-odmowil-odpowiedzi-w-rq4-na",
+      "type": "quiz",
+      "question": "Ile razy gpt-4o odmówił odpowiedzi w RQ4 (na 300 pytań)?",
+      "options": [
+        "18",
+        "60",
+        "0",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Reszta modeli odmawiała 0–2 razy. W 13 z 18 przypadków właściwy produkt był w kontekście.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "reranker-ms-marco-wypadl-nominalnie-gorzej-n",
+      "type": "truefalse",
+      "statement": "Reranker ms-marco wypadł nominalnie gorzej niż hybryda bez rerankera.",
+      "answer": true,
+      "explanation": "MRR 0.930 wobec 0.948. Model czyta tylko 512 tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    },
+    {
+      "id": "w-rq4-krzywa-lost-in-the-middle-miala-ksztal",
+      "type": "truefalse",
+      "statement": "W RQ4 krzywa Lost in the Middle miała kształt litery U.",
+      "answer": false,
+      "explanation": "Był tylko efekt początku. Ostatnia pozycja była tak słaba jak środek.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §11–12 (test)"
+        }
+      ]
+    }
+  ]
+}

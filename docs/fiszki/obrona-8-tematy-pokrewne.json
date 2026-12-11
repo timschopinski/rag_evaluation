@@ -1,0 +1,953 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-8-tematy-pokrewne",
+    "title": "Obrona 8: Tematy pokrewne",
+    "description": "Wiedza ogólna spoza pracy, o którą może zapytać komisja: transformery, attention, HNSW, trening embeddingów, zaawansowany RAG, bezpieczeństwo, statystyka.",
+    "icon": "i-lucide-network"
+  },
+  "cards": [
+    {
+      "id": "jak-dziala-llm",
+      "type": "thread",
+      "title": "Jak działa LLM?",
+      "posts": [
+        "LLM przewiduje kolejny token na podstawie poprzednich.",
+        "Opiera się na architekturze Transformer z mechanizmem attention.",
+        "Powtarzając przewidywanie token po tokenie, tworzy całą odpowiedź."
+      ],
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-mechanizm-attention",
+      "type": "flashcard",
+      "front": "Na czym polega mechanizm attention?",
+      "back": "Każdy token „patrzy” na inne i waży, które są dla niego ważne. Wagi liczy się z podobieństwa zapytań i kluczy: `softmax(QKᵀ/√d)·V`.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "czym-sa-q-k-i-v-w-attention",
+      "type": "flashcard",
+      "front": "Czym są Q, K i V w attention?",
+      "back": "Query: czego token szuka. Key: co token oferuje. Value: treść, którą przekazuje. Zgodność Q z K decyduje, ile V zostanie pobrane.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "po-co-w-attention-dzieli-sie-przez-d",
+      "type": "quiz",
+      "question": "Po co w attention dzieli się przez √d?",
+      "options": [
+        "By zmniejszyć liczbę głów attention",
+        "By skrócić wektory do jednego wymiaru",
+        "By ukryć przyszłe tokeny w sekwencji",
+        "By softmax nie wpadał w zbyt ostre wartości"
+      ],
+      "answer": 3,
+      "explanation": "Przy dużym wymiarze iloczyny skalarne rosną, softmax robi się skrajny, a gradienty zanikają.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "skad-pochodzi-architektura-transformer",
+      "type": "flashcard",
+      "front": "Skąd pochodzi architektura Transformer?",
+      "back": "Z pracy „Attention Is All You Need” (Vaswani i in., 2017). Zastąpiła sieci rekurencyjne mechanizmem attention.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "encoder-vs-decoder-do-czego-sluza-w-rag",
+      "type": "flashcard",
+      "front": "Encoder vs decoder: do czego służą w RAG?",
+      "back": "Encoder czyta cały tekst w obie strony i nadaje się do embeddingów i rerankerów. Decoder generuje tekst od lewej do prawej, jak GPT.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "co-robi-temperatura-przy-generowaniu",
+      "type": "flashcard",
+      "front": "Co robi temperatura przy generowaniu?",
+      "back": "Steruje losowością wyboru tokenu. Przy 0 wybierany jest najbardziej prawdopodobny, przy wyższej odpowiedzi są bardziej różnorodne.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-temperatura-0-nie-daje-pelnego-dete",
+      "type": "flashcard",
+      "front": "Dlaczego temperatura 0 nie daje pełnego determinizmu?",
+      "back": "Obliczenia równoległe na GPU i łączenie zapytań w batche dają drobne różnice numeryczne, które mogą zmienić wybór tokenu.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-llm-halucynuje",
+      "type": "flashcard",
+      "front": "Dlaczego LLM halucynuje?",
+      "back": "Jest trenowany, by tekst był prawdopodobny, a nie prawdziwy. Gdy brak mu wiedzy, i tak generuje wiarygodne brzmienie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-okno-kontekstu",
+      "type": "flashcard",
+      "front": "Czym jest okno kontekstu?",
+      "back": "Maksymalną liczbą tokenów, które model przetwarza naraz: prompt plus odpowiedź.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "duze-okno-kontekstu-sprawia-ze-model-rownie",
+      "type": "truefalse",
+      "statement": "Duże okno kontekstu sprawia, że model równie dobrze wykorzystuje każdą część promptu.",
+      "answer": false,
+      "explanation": "Badania nad Lost in the Middle pokazują, że pozycja informacji w kontekście ma znaczenie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): modele językowe"
+        }
+      ]
+    },
+    {
+      "id": "jak-trenuje-sie-model-embeddingowy",
+      "type": "thread",
+      "title": "Jak trenuje się model embeddingowy?",
+      "posts": [
+        "Uczy się go na parach: pytanie i pasujący tekst.",
+        "Pasujące pary mają być blisko, a niepasujące daleko. To uczenie kontrastowe.",
+        "Najwięcej uczą trudne negatywy: teksty podobne, ale błędne."
+      ],
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-uczenie-kontrastowe",
+      "type": "flashcard",
+      "front": "Na czym polega uczenie kontrastowe?",
+      "back": "Model przybliża wektory par pasujących i oddala niepasujące. Typowa funkcja straty to InfoNCE.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "jak-z-wektorow-tokenow-powstaje-jeden-wektor",
+      "type": "flashcard",
+      "front": "Jak z wektorów tokenów powstaje jeden wektor tekstu?",
+      "back": "Przez pooling: uśrednienie wszystkich tokenów (mean) albo wzięcie tokenu specjalnego (CLS).",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-sentence-bert",
+      "type": "flashcard",
+      "front": "Czym jest Sentence-BERT?",
+      "back": "Modyfikacją BERT-a (Reimers i Gurevych, 2019) tworzącą porównywalne cosinusem embeddingi zdań. Stąd wywodzi się biblioteka `sentence-transformers`.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-mteb",
+      "type": "flashcard",
+      "front": "Czym jest MTEB?",
+      "back": "Benchmarkiem modeli embeddingowych na wielu zadaniach i zbiorach. Wysokie miejsce nie gwarantuje najlepszego wyniku na własnych danych.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "skad-nazwa-bge-m3",
+      "type": "flashcard",
+      "front": "Skąd nazwa bge-m3?",
+      "back": "Od trzech „M”: multi-linguality (ponad 100 języków), multi-functionality (dense, sparse, multi-vector) i multi-granularity (do 8192 tokenów). W pracy użyto tylko trybu dense.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "jak-dziala-hnsw",
+      "type": "flashcard",
+      "front": "Jak działa HNSW?",
+      "back": "Buduje wielowarstwowy graf sąsiadów. Szukanie zaczyna od rzadkiej górnej warstwy z długimi skokami i schodzi do gęstej dolnej, gdzie doprecyzowuje wynik.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-glowna-korzysc-z-hnsw-wobec-przesz",
+      "type": "quiz",
+      "question": "Jaka jest główna korzyść z HNSW wobec przeszukania pełnego?",
+      "options": [
+        "Czas rośnie mniej więcej logarytmicznie",
+        "Nie wymaga liczenia odległości",
+        "Zużywa znacznie mniej pamięci RAM",
+        "Wynik jest zawsze dokładniejszy"
+      ],
+      "answer": 0,
+      "explanation": "Ceną jest przybliżony wynik i dodatkowa pamięć na graf.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-ann",
+      "type": "flashcard",
+      "front": "Co to jest ANN?",
+      "back": "Approximate Nearest Neighbors: przybliżone wyszukiwanie najbliższych sąsiadów. Oddaje odrobinę dokładności za ogromne przyspieszenie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "podaj-wzor-bm25-i-opisz-go-slowami",
+      "type": "flashcard",
+      "front": "Podaj wzór BM25 i opisz go słowami.",
+      "back": "`Σ IDF(q)·f·(k1+1)/(f + k1·(1−b+b·|D|/avgdl))`. Dla każdego słowa: jego rzadkość razy nasycająca się liczba wystąpień, skorygowana o długość dokumentu.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-bm25-rozni-sie-od-tf-idf",
+      "type": "flashcard",
+      "front": "Czym BM25 różni się od TF-IDF?",
+      "back": "Dodaje nasycenie liczby wystąpień (k1) i regulowaną normalizację długości (b). W TF-IDF wynik rośnie liniowo z liczbą wystąpień.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-colbert-late-interaction",
+      "type": "flashcard",
+      "front": "Czym jest ColBERT (late interaction)?",
+      "back": "Pośrednik między bi- a cross-encoderem: trzyma wektor każdego tokenu i porównuje je przy zapytaniu (MaxSim). Dokładniejszy niż bi-encoder, ale wymaga dużo pamięci.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "late-interaction-colbert-to-inna-nazwa-late",
+      "type": "truefalse",
+      "statement": "Late interaction (ColBERT) to inna nazwa late chunkingu.",
+      "answer": false,
+      "explanation": "Late interaction porównuje wektory tokenów pytania i dokumentu. Late chunking dzieli na chunki po zakodowaniu całego dokumentu.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-splade",
+      "type": "flashcard",
+      "front": "Czym jest SPLADE?",
+      "back": "Uczonym wyszukiwaniem rzadkim: model wybiera i waży słowa, także spoza tekstu. Łączy indeks odwrócony z rozumieniem synonimów.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "skad-stala-60-w-rrf",
+      "type": "flashcard",
+      "front": "Skąd stała 60 w RRF?",
+      "back": "Z oryginalnej pracy Cormacka i in. (2009). Zmniejsza przewagę samych czołowych pozycji. W praktyce przyjęła się jako domyślna.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "cosine-dot-product-euklidesowa-kiedy-daja-te",
+      "type": "flashcard",
+      "front": "Cosine, dot product, euklidesowa: kiedy dają ten sam ranking?",
+      "back": "Gdy wektory są znormalizowane do długości 1. Wtedy `‖a−b‖² = 2 − 2cos`.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-przeklenstwo-wymiarowosci-w-wyszuk",
+      "type": "flashcard",
+      "front": "Czym jest „przekleństwo wymiarowości” w wyszukiwaniu?",
+      "back": "W wielu wymiarach odległości stają się do siebie podobne, a dokładne indeksy tracą skuteczność. Stąd metody przybliżone, jak HNSW.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-kwantyzacja-wektorow",
+      "type": "flashcard",
+      "front": "Na czym polega kwantyzacja wektorów?",
+      "back": "Na zapisie liczb z mniejszą precyzją, np. int8 zamiast float32. Indeks zajmuje 4× mniej miejsca przy małej utracie jakości.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): embeddingi i wyszukiwanie"
+        }
+      ]
+    },
+    {
+      "id": "ewolucja-rag",
+      "type": "slides",
+      "title": "Ewolucja RAG",
+      "slides": [
+        {
+          "title": "Naive RAG",
+          "body": "Wyszukaj i wygeneruj. Rdzeń tej pracy."
+        },
+        {
+          "title": "Advanced RAG",
+          "body": "Dodatki: hybrid, reranking, przepisywanie pytań."
+        },
+        {
+          "title": "Modular RAG",
+          "body": "Wymienne moduły i rozgałęzienia."
+        },
+        {
+          "title": "Agentic RAG",
+          "body": "Model sam decyduje, kiedy i czego szukać."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "kto-i-kiedy-zaproponowal-rag",
+      "type": "flashcard",
+      "front": "Kto i kiedy zaproponował RAG?",
+      "back": "Lewis i in. (2020), Facebook AI. W oryginale retriever i generator trenowano razem, a dziś zwykle łączy się gotowe modele.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "rag-czy-fine-tuning-kiedy-co",
+      "type": "flashcard",
+      "front": "RAG czy fine-tuning: kiedy co?",
+      "back": "RAG, gdy wiedza się zmienia i potrzebne są źródła. Fine-tuning, gdy trzeba zmienić styl, format lub zachowanie. Można je łączyć.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-graphrag",
+      "type": "flashcard",
+      "front": "Czym jest GraphRAG?",
+      "back": "RAG z grafem wiedzy: LLM wyciąga z dokumentów encje i relacje. Pomaga przy pytaniach o powiązania i o cały zbiór.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-agentic-rag",
+      "type": "flashcard",
+      "front": "Czym jest agentic RAG?",
+      "back": "LLM działa jak agent: decyduje, czy szukać, zadaje kolejne zapytania i ocenia wyniki. Bardziej elastyczny, ale wolniejszy i droższy.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "czym-sa-pytania-multi-hop",
+      "type": "flashcard",
+      "front": "Czym są pytania multi-hop?",
+      "back": "Wymagają połączenia faktów z kilku miejsc, np. „który z dwóch laptopów ma większą baterię?”. Zwykły RAG radzi sobie z nimi gorzej.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-query-rewriting",
+      "type": "flashcard",
+      "front": "Na czym polega query rewriting?",
+      "back": "LLM przeformułowuje pytanie przed wyszukaniem: doprecyzowuje je, rozbija na części lub tworzy warianty.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-self-rag-lub-corrective-rag",
+      "type": "flashcard",
+      "front": "Czym jest Self-RAG lub Corrective RAG?",
+      "back": "Podejściami, w których system ocenia własne wyniki: Self-RAG decyduje o potrzebie szukania i krytykuje odpowiedź, CRAG ocenia trafność dokumentów i w razie czego szuka gdzie indziej.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-contextual-retrieval",
+      "type": "flashcard",
+      "front": "Na czym polega contextual retrieval?",
+      "back": "Przed indeksowaniem LLM dopisuje do każdego chunka krótki opis jego miejsca w dokumencie. Cel jest podobny jak w late chunkingu.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-parent-document-retrieval",
+      "type": "flashcard",
+      "front": "Co to jest parent-document retrieval?",
+      "back": "Szukanie po małych fragmentach, a przekazywanie do LLM większej całości, z której pochodzą. Łączy precyzję z kontekstem.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "ktora-technika-moglaby-zlagodzic-problem-pro",
+      "type": "quiz",
+      "question": "Która technika mogłaby złagodzić problem propositional chunkingu z pracy?",
+      "options": [
+        "Zwiększenie overlapu",
+        "Kwantyzacja wektorów",
+        "Parent-document retrieval",
+        "Podniesienie temperatury"
+      ],
+      "answer": 2,
+      "explanation": "Szukanie po faktach, a podanie całego opisu zwróciłoby brakujący kontekst. W pracy tego nie testowano.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-filtrowanie-po-metadanych",
+      "type": "flashcard",
+      "front": "Czym jest filtrowanie po metadanych?",
+      "back": "Zawężeniem wyszukiwania po polach, np. marce lub kategorii, przed porównaniem wektorów. Pomogłoby przy wielu podobnych produktach.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): warianty RAG"
+        }
+      ]
+    },
+    {
+      "id": "jakie-bledy-popelniaja-sedziowie-llm",
+      "type": "flashcard",
+      "front": "Jakie błędy popełniają sędziowie LLM?",
+      "back": "Preferują dłuższe odpowiedzi, pierwszą pozycję w porównaniu i teksty podobne do własnych. Bywają też niepowtarzalni.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "jak-sprawdzic-wiarygodnosc-sedziego-llm",
+      "type": "flashcard",
+      "front": "Jak sprawdzić wiarygodność sędziego LLM?",
+      "back": "Porównać jego werdykty z ocenami ludzi na próbce i policzyć zgodność, np. kappę Cohena.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-kappa-cohena",
+      "type": "flashcard",
+      "front": "Czym jest kappa Cohena?",
+      "back": "Miarą zgodności dwóch oceniających, skorygowaną o zgodność przypadkową. 1 to pełna zgodność, 0 to przypadek.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-nie-uzyto-bleu-ani-rouge",
+      "type": "flashcard",
+      "front": "Dlaczego nie użyto BLEU ani ROUGE?",
+      "back": "Liczą wspólne słowa, więc karzą poprawną parafrazę i nie mierzą zgodności z kontekstem. W RAG ważniejsze jest znaczenie i ugruntowanie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "co-dokladnie-oznacza-p-value",
+      "type": "flashcard",
+      "front": "Co dokładnie oznacza p-value?",
+      "back": "Prawdopodobieństwo uzyskania wyniku co najmniej tak skrajnego, gdyby efektu naprawdę nie było. To nie jest prawdopodobieństwo hipotezy zerowej.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "p-0-03-oznacza-3-szans-ze-hipoteza-zerowa-je",
+      "type": "truefalse",
+      "statement": "p = 0.03 oznacza 3% szans, że hipoteza zerowa jest prawdziwa.",
+      "answer": false,
+      "explanation": "p-value zakłada hipotezę zerową i mówi, jak nietypowe są wtedy dane.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "blad-i-i-ii-rodzaju-czym-sie-roznia",
+      "type": "flashcard",
+      "front": "Błąd I i II rodzaju: czym się różnią?",
+      "back": "I rodzaju: ogłaszam efekt, którego nie ma (fałszywy alarm). II rodzaju: nie wykrywam efektu, który jest.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-moc-testu",
+      "type": "flashcard",
+      "front": "Czym jest moc testu?",
+      "back": "Prawdopodobieństwem wykrycia efektu, który istnieje. Rośnie z wielkością próby i efektu. Plan sparowany też ją zwiększa.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "holm-bonferroni-benjaminihochberg-roznice",
+      "type": "flashcard",
+      "front": "Holm, Bonferroni, Benjamini–Hochberg: różnice?",
+      "back": "Bonferroni i Holm kontrolują szansę choćby jednego fałszywego odkrycia, a Holm jest zawsze co najmniej tak czuły. BH kontroluje odsetek fałszywych odkryć i jest łagodniejszy.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-holm-jest-lepszym-wyborem-niz-zwykl",
+      "type": "quiz",
+      "question": "Dlaczego Holm jest lepszym wyborem niż zwykły Bonferroni?",
+      "options": [
+        "Nie wymaga żadnych p-value",
+        "Ta sama ochrona, a większa moc",
+        "Nie zależy od liczby testów",
+        "Słabsza ochrona, ale większa moc"
+      ],
+      "answer": 1,
+      "explanation": "Holm kontroluje FWER tak samo, a odrzuca co najmniej tyle samo hipotez.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "istotnosc-statystyczna-a-praktyczna",
+      "type": "flashcard",
+      "front": "Istotność statystyczna a praktyczna?",
+      "back": "Statystyczna: efekt prawdopodobnie nie jest przypadkiem. Praktyczna: jest na tyle duży, że warto za niego płacić. Przy dużej próbie drobiazg też bywa istotny statystycznie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "precyzja-a-czulosc-recall-czym-sie-roznia",
+      "type": "flashcard",
+      "front": "Precyzja a czułość (recall): czym się różnią?",
+      "back": "Precyzja: jaka część zwróconych jest trafna. Recall: jaka część trafnych została zwrócona. Zwykle poprawa jednej pogarsza drugą.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "test-a-b-a-ewaluacja-offline",
+      "type": "flashcard",
+      "front": "Test A/B a ewaluacja offline?",
+      "back": "Offline porównuje systemy na stałym zbiorze pytań, jak w tej pracy. A/B porównuje je na żywych użytkownikach i mierzy realny efekt.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): ocena i statystyka"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-prompt-injection-w-rag",
+      "type": "flashcard",
+      "front": "Czym jest prompt injection w RAG?",
+      "back": "Atakiem, w którym złośliwe instrukcje są ukryte w pytaniu albo w zindeksowanym dokumencie. Model może je wykonać jak polecenia.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "jak-bronic-sie-przed-prompt-injection",
+      "type": "flashcard",
+      "front": "Jak bronić się przed prompt injection?",
+      "back": "Oddzielać instrukcje od danych, filtrować dokumenty, ograniczać uprawnienia modelu i sprawdzać odpowiedzi. Pełnej ochrony nie ma.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "jakie-ryzyka-prywatnosci-ma-rag",
+      "type": "flashcard",
+      "front": "Jakie ryzyka prywatności ma RAG?",
+      "back": "Wyciek fragmentów, do których użytkownik nie ma dostępu, i wysyłanie danych do zewnętrznego API. Pomaga kontrola dostępu przy wyszukiwaniu i modele lokalne.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "jak-obnizyc-koszt-rag-w-produkcji",
+      "type": "flashcard",
+      "front": "Jak obniżyć koszt RAG w produkcji?",
+      "back": "Mniejsze k, krótsze chunki, mniejszy model, cache odpowiedzi i promptów oraz kierowanie tylko trudnych pytań do droższego modelu.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-model-routing",
+      "type": "flashcard",
+      "front": "Czym jest model routing?",
+      "back": "Kierowaniem łatwych pytań do taniego modelu, a trudnych do drogiego.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "co-monitorowac-w-dzialajacym-rag",
+      "type": "flashcard",
+      "front": "Co monitorować w działającym RAG?",
+      "back": "Latencję, koszt, odsetek odmów, wyniki podobieństwa, oceny użytkowników i próbkę odpowiedzi ocenianą pod kątem halucynacji.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "czym-sa-guardrails",
+      "type": "flashcard",
+      "front": "Czym są guardrails?",
+      "back": "Zabezpieczeniami wokół LLM sprawdzającymi wejście i wyjście. Bramka podobieństwa z RQ5 to prosty przykład.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "egzamin-z-otwarta-ksiazka",
+      "type": "fact",
+      "title": "Egzamin z otwartą książką",
+      "body": "Popularna analogia: LLM bez RAG pisze test z pamięci, a z RAG ma otwartą książkę. Jakość zależy wtedy od tego, czy otworzył ją na właściwej stronie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "atak-prompt-injection-moze-byc-ukryty-w-doku",
+      "type": "truefalse",
+      "statement": "Atak prompt injection może być ukryty w dokumencie z bazy wiedzy, a nie tylko w pytaniu.",
+      "answer": true,
+      "explanation": "To tzw. pośredni prompt injection: treść dokumentu trafia do promptu razem z instrukcjami.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "co-najlepiej-opisuje-posredni-prompt-injecti",
+      "type": "quiz",
+      "question": "Co najlepiej opisuje pośredni prompt injection?",
+      "options": [
+        "Atak przeciążający bazę wektorową",
+        "Zbyt długie pytanie od użytkownika",
+        "Instrukcja ukryta w pobranym dokumencie",
+        "Błędny embedding złośliwego pytania"
+      ],
+      "answer": 2,
+      "explanation": "Model może potraktować tekst z dokumentu jak polecenie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): bezpieczeństwo i produkcja"
+        }
+      ]
+    },
+    {
+      "id": "co-przewiduje-model-jezykowy-w-kazdym-kroku",
+      "type": "quiz",
+      "question": "Co przewiduje model językowy w każdym kroku?",
+      "options": [
+        "Wektor pytania",
+        "Następne zdanie",
+        "Trafność dokumentu",
+        "Następny token"
+      ],
+      "answer": 3,
+      "explanation": "Cała odpowiedź powstaje token po tokenie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "ktora-czesc-transformera-typowo-sluzy-do-emb",
+      "type": "quiz",
+      "question": "Która część Transformera typowo służy do embeddingów?",
+      "options": [
+        "Encoder",
+        "Softmax",
+        "Tokenizer",
+        "Decoder"
+      ],
+      "answer": 0,
+      "explanation": "Encoder widzi cały tekst w obie strony, więc dobrze go streszcza do wektora. Niektóre nowsze modele używają też decoderów.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "co-jest-trudnym-negatywem-w-treningu-embeddi",
+      "type": "quiz",
+      "question": "Co jest „trudnym negatywem” w treningu embeddingów?",
+      "options": [
+        "Tekst zupełnie niezwiązany",
+        "Tekst podobny, ale niepasujący",
+        "Tekst z błędami językowymi",
+        "Tekst w obcym języku"
+      ],
+      "answer": 1,
+      "explanation": "Takie przykłady uczą model subtelnych różnic.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "kiedy-fine-tuning-jest-lepszym-wyborem-niz-r",
+      "type": "quiz",
+      "question": "Kiedy fine-tuning jest lepszym wyborem niż RAG?",
+      "options": [
+        "Gdy baza wiedzy jest bardzo duża",
+        "Gdy dane zmieniają się codziennie",
+        "Gdy trzeba zmienić styl odpowiedzi",
+        "Gdy trzeba wskazywać źródła"
+      ],
+      "answer": 2,
+      "explanation": "Pozostałe trzy sytuacje przemawiają za RAG.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "do-czego-najlepiej-pasuje-graphrag",
+      "type": "quiz",
+      "question": "Do czego najlepiej pasuje GraphRAG?",
+      "options": [
+        "Pytania o powiązania między encjami",
+        "Pytania o jeden parametr produktu",
+        "Zmniejszenie rozmiaru wektorów",
+        "Skrócenie czasu indeksowania"
+      ],
+      "answer": 0,
+      "explanation": "Graf pokazuje relacje rozproszone po wielu dokumentach, ale jego budowa jest kosztowna.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "blad-i-rodzaju-to",
+      "type": "quiz",
+      "question": "Błąd I rodzaju to:",
+      "options": [
+        "przeoczenie efektu, który istnieje",
+        "zbyt mała próba badawcza",
+        "błędnie dobrana metryka",
+        "ogłoszenie efektu, którego nie ma"
+      ],
+      "answer": 3,
+      "explanation": "Przeoczenie istniejącego efektu to błąd II rodzaju.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-bleu-slabo-nadaje-sie-do-oceny-rag",
+      "type": "quiz",
+      "question": "Dlaczego BLEU słabo nadaje się do oceny RAG?",
+      "options": [
+        "Jest za drogi obliczeniowo",
+        "Karze poprawne parafrazy",
+        "Wymaga oceny człowieka",
+        "Działa tylko po angielsku"
+      ],
+      "answer": 1,
+      "explanation": "Liczy wspólne n-gramy, a nie zgodność znaczenia czy ugruntowanie.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "przy-wektorach-o-dlugosci-1-ranking-wedlug-c",
+      "type": "truefalse",
+      "statement": "Przy wektorach o długości 1 ranking według cosinusa i odległości euklidesowej jest taki sam.",
+      "answer": true,
+      "explanation": "Wynika to z `‖a−b‖² = 2 − 2cos`.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "hnsw-zawsze-zwraca-dokladnie-najblizszych-sa",
+      "type": "truefalse",
+      "statement": "HNSW zawsze zwraca dokładnie najbliższych sąsiadów.",
+      "answer": false,
+      "explanation": "To metoda przybliżona. Dokładność zależy od parametrów i zwykle jest wysoka, ale bez gwarancji.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "rag-calkowicie-eliminuje-halucynacje",
+      "type": "truefalse",
+      "statement": "RAG całkowicie eliminuje halucynacje.",
+      "answer": false,
+      "explanation": "Tylko je ogranicza. Model nadal może źle odczytać kontekst lub odpowiedzieć z pamięci.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    },
+    {
+      "id": "wynik-istotny-statystycznie-moze-byc-bez-zna",
+      "type": "truefalse",
+      "statement": "Wynik istotny statystycznie może być bez znaczenia praktycznego.",
+      "answer": true,
+      "explanation": "Przy dużej próbie wykrywa się nawet bardzo małe efekty.",
+      "sources": [
+        {
+          "label": "Wiedza ogólna (spoza pracy): test"
+        }
+      ]
+    }
+  ]
+}

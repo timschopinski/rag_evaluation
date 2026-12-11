@@ -1,0 +1,850 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-4-rq1-rq2",
+    "title": "Obrona 4: RQ1 chunking i RQ2 embeddingi",
+    "description": "Jak dzielić dokumenty i którym modelem je kodować: warianty, wyniki z liczbami, mechanizmy i uczciwość porównań.",
+    "icon": "i-lucide-scissors"
+  },
+  "cards": [
+    {
+      "id": "rq1-w-minute",
+      "type": "thread",
+      "title": "RQ1 w minutę",
+      "posts": [
+        "Pytanie: jak podział dokumentów wpływa na jakość?",
+        "Porównałem rozmiary 256/512/1024, overlap 0/10/20% oraz strategie semantic, propositional i late.",
+        "Wygrał zwykły podział na 512 tokenów bez nakładki.",
+        "Najgorszy był propositional: composite 0.714 wobec 0.931 dla fixed-512."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq1",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ1?",
+      "back": "Istnieje optymalny rozmiar chunka, overlap 10–20% poprawi recall, a propositional da najwyższą precyzję kosztem wolnego indeksowania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "co-wyszlo-z-hipotezy-rq1",
+      "type": "flashcard",
+      "front": "Co wyszło z hipotezy RQ1?",
+      "back": "Nakładka nie poprawiła istotnie żadnej metryki, a propositional był najgorszy, odwrotnie niż zakładano. Z rozmiarem: 256 wypadł najgorzej, a 512 i 1024 dały tę samą jakość odpowiedzi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "jakie-byly-stale-w-rq1",
+      "type": "flashcard",
+      "front": "Jakie były stałe w RQ1?",
+      "back": "Embedding `text-embedding-3-small`, vector search, k = 5 i `gpt-4o-mini`. Wyjątek: para late chunking używała Jiny.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "jaka-konfiguracje-chunkingu-przekazano-do-rq",
+      "type": "quiz",
+      "question": "Jaką konfigurację chunkingu przekazano do RQ2?",
+      "options": [
+        "Fixed 1024, overlap 0%",
+        "Fixed 512, overlap 10%",
+        "Semantic, próg 95%",
+        "Fixed 512, overlap 0%"
+      ],
+      "answer": 3,
+      "explanation": "Jakość odpowiedzi jak przy 1024, a zapytanie tańsze.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-512-skoro-1024-ma-wyzsza-context-pr",
+      "type": "flashcard",
+      "front": "Dlaczego 512, skoro 1024 ma wyższą context precision?",
+      "back": "Faithfulness i answer relevance się nie różnią, a przewaga CP (+1.8 pp) nie przetrwała korekty Holma. Chunk 1024 to +39% tokenów wejściowych i +37% kosztu zapytania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "o-ile-drozsze-jest-zapytanie-przy-chunku-102",
+      "type": "quiz",
+      "question": "O ile droższe jest zapytanie przy chunku 1024 niż przy 512?",
+      "options": [
+        "O ok. 37%",
+        "O ok. 100%",
+        "O ok. 10%",
+        "O ok. 5%"
+      ],
+      "answer": 0,
+      "explanation": "Nie o 100%, bo wiele produktów jest krótszych niż 1024 tokeny: średni chunk to 487, a nie 1024.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-1024-ma-nieco-wyzsza-context-precis",
+      "type": "flashcard",
+      "front": "Dlaczego 1024 ma nieco wyższą context precision?",
+      "back": "Cały produkt to zwykle jeden chunk, więc w top-5 jest mniej kawałków, które trafiły tam przypadkiem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-chunk-256-wypadl-najgorzej-sposrod",
+      "type": "flashcard",
+      "front": "Dlaczego chunk 256 wypadł najgorzej spośród fixed?",
+      "back": "To często pół opisu produktu: właściwa informacja jest rozbita, a w top-5 mieszają się kawałki różnych produktów. CP 0.817 wobec 0.879 dla 512.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-overlap-nie-pomogl",
+      "type": "flashcard",
+      "front": "Dlaczego overlap nie pomógł?",
+      "back": "Opisy to listy cech, więc granica rzadko rozcina ważną informację. Nakładka dokłada za to duplikaty, które zajmują miejsca w top-5.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "nakladka-1020-poprawila-jakosc-odpowiedzi-w",
+      "type": "truefalse",
+      "statement": "Nakładka 10–20% poprawiła jakość odpowiedzi w RQ1.",
+      "answer": false,
+      "explanation": "Przy 10% CP nominalnie spadła, a przy 20% wszystkie metryki były nominalnie niższe.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "jak-dzialal-semantic-chunking-w-tej-pracy",
+      "type": "flashcard",
+      "front": "Jak działał semantic chunking w tej pracy?",
+      "back": "LangChain `SemanticChunker` stawiał granicę tam, gdzie odległość sąsiednich zdań przekraczała 95. percentyl. Wyszło 1538 chunków po średnio 260 tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-semantic-chunking-nie-dal-przewagi",
+      "type": "flashcard",
+      "front": "Dlaczego semantic chunking nie dał przewagi?",
+      "back": "Dał małe chunki (260 tokenów), więc dzielił produkt podobnie jak fixed-256. CP 0.837 wobec 0.879 dla fixed-512.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-propositional-chunking-wypadl-tak-z",
+      "type": "flashcard",
+      "front": "Dlaczego propositional chunking wypadł tak źle?",
+      "back": "Chunk to jeden fakt (ok. 18 tokenów), a top-5 to pięć faktów, często z różnych produktów. Brakuje kontekstu do odpowiedzi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "ile-chunkow-powstalo-w-propositional-chunkin",
+      "type": "quiz",
+      "question": "Ile chunków powstało w propositional chunking?",
+      "options": [
+        "5000",
+        "19 345",
+        "1128",
+        "1918"
+      ],
+      "answer": 1,
+      "explanation": "Ponad 17× więcej niż w fixed-512, każdy średnio po 18 tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "ktora-metryka-najmniej-ucierpiala-przy-propo",
+      "type": "quiz",
+      "question": "Która metryka najmniej ucierpiała przy propositional chunkingu?",
+      "options": [
+        "Answer relevance (0.821)",
+        "Context precision (0.821)",
+        "Faithfulness (0.821)",
+        "Context recall (0.821)"
+      ],
+      "answer": 2,
+      "explanation": "CP 0.624, CR 0.713, AR 0.699 spadły o ok. 25 pp, a faithfulness tylko o ok. 12 pp.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "propositional-byl-najtanszy-w-przeliczeniu-n",
+      "type": "truefalse",
+      "statement": "Propositional był najtańszy w przeliczeniu na zapytanie.",
+      "answer": true,
+      "explanation": "Krótkie fakty to mało tokenów w prompcie ($0.00004 na zapytanie). Za to indeksowanie wymagało LLM ($0.29).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "pomysl-na-uczciwe-porownanie-late-chunkingu",
+      "type": "thread",
+      "title": "Pomysł na uczciwe porównanie late chunkingu",
+      "posts": [
+        "Late chunking wymaga modelu Jina, a reszta RQ1 używała OpenAI.",
+        "Porównanie late (Jina) z fixed (OpenAI) mieszałoby model i metodę.",
+        "Dlatego powstała kontrola `sentence-512`: ten sam model Jina i te same granice.",
+        "Różni się tylko to, czy model widział cały dokument."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "po-co-powstal-wariant-sentence-512",
+      "type": "flashcard",
+      "front": "Po co powstał wariant `sentence-512`?",
+      "back": "To kontrola dla late chunkingu: ten sam model (Jina) i te same granice chunków. Różnica wyniku pochodzi wyłącznie z metody.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "jaki-byl-wynik-late-chunkingu",
+      "type": "flashcard",
+      "front": "Jaki był wynik late chunkingu?",
+      "back": "Nie pomógł: CP −2.7 pp i CR −1.3 pp wobec kontroli. Po korekcie Holma różnice są nieistotne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-late-chunking-mogl-nie-pomoc",
+      "type": "flashcard",
+      "front": "Dlaczego late chunking mógł nie pomóc?",
+      "back": "Opisy są krótkie (1–2 chunki), więc kontekst całego dokumentu wnosi niewiele, a uśrednianie go w wektorze rozmywa treść chunka. To prawdopodobne wyjaśnienie, nie dowód.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "ktora-roznica-fixed-size-w-rq1-przetrwala-ko",
+      "type": "quiz",
+      "question": "Która różnica fixed-size w RQ1 przetrwała korektę Holma?",
+      "options": [
+        "1024 vs 512+10% w context precision",
+        "512+10% vs 512 w context recall",
+        "1024 vs 512 w faithfulness",
+        "1024 vs 512 w context precision"
+      ],
+      "answer": 0,
+      "explanation": "+3.7 pp, p = 0.0002. Pozostałe z 18 testów nie przetrwały.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "czy-wyniki-dla-256-semantic-i-propositional",
+      "type": "flashcard",
+      "front": "Czy wyniki dla 256, semantic i propositional przetestowano statystycznie?",
+      "back": "Nie: pochodzą z pierwszej partii, która nie zapisała wyników per pytanie. Przy propositional różnica (ok. 25 pp) wielokrotnie przekracza szum ±1 pp. Przy mniejszych wniosek jest opisowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "komisja-sentence-512-z-jina-ma-cp-0-906-wiec",
+      "type": "flashcard",
+      "front": "Komisja: „Sentence-512 z Jiną ma CP 0.906, więcej niż fixed-512. Dlaczego nie wygrał?”",
+      "back": "Używa innego embeddingu, więc to nie jest różnica samego chunkingu. W RQ1 służył tylko jako kontrola dla late chunkingu. Model embeddingowy badało dopiero RQ2.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "3-7-punktu-i-ani-jednego-wiecej",
+      "type": "fact",
+      "title": "3.7 punktu i ani jednego więcej",
+      "body": "Z 18 porównań fixed-size w RQ1 po korekcie została jedna istotna różnica. To pokazuje, jak mało znaczą drobne różnice w tabelach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9"
+        }
+      ]
+    },
+    {
+      "id": "rq2-w-minute",
+      "type": "thread",
+      "title": "RQ2 w minutę",
+      "posts": [
+        "Pytanie: jak model embeddingowy wpływa na wyszukiwanie?",
+        "Pięć modeli na tych samych 1128 chunkach.",
+        "Wygrał darmowy, lokalny `BAAI/bge-m3`: MRR@10 = 0.948.",
+        "Ale jakość odpowiedzi prawie się nie zmieniła, bo każdy model i tak znajduje właściwy produkt w top-5."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jakie-piec-modeli-embeddingowych-porownano",
+      "type": "flashcard",
+      "front": "Jakie pięć modeli embeddingowych porównano?",
+      "back": "`text-embedding-3-small` i `3-large` (OpenAI), `jina-embeddings-v3` (API), `BAAI/bge-m3` i `Qwen3-Embedding-0.6B` (lokalne).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-hipoteza-rq2-i-czy-sie-potwierdzil",
+      "type": "flashcard",
+      "front": "Jaka była hipoteza RQ2 i czy się potwierdziła?",
+      "back": "Nowsze i większe modele lepsze, open-source dogonił API, Matryoshka prawie bez straty. Częściowo: open-source wygrał, ale większy i nowszy nie znaczyło lepszy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "wyniki-rq2-mrr-10",
+      "type": "slides",
+      "title": "Wyniki RQ2: MRR@10",
+      "slides": [
+        {
+          "title": "bge-m3: 0.948",
+          "body": "Lokalny, darmowy, 1024 wymiary."
+        },
+        {
+          "title": "3-large: 0.932",
+          "body": "Płatny, 3072 wymiary. Nieistotnie gorszy."
+        },
+        {
+          "title": "jina-v3: 0.915",
+          "body": "API, 1024 wymiary."
+        },
+        {
+          "title": "3-small: 0.902",
+          "body": "Baseline z RQ1."
+        },
+        {
+          "title": "Qwen3-0.6B: 0.899",
+          "body": "Najnowszy, a nie lepszy od baseline."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "ktory-embedding-mial-najwyzsze-mrr-10",
+      "type": "quiz",
+      "question": "Który embedding miał najwyższe MRR@10?",
+      "options": [
+        "`Qwen3-Embedding-0.6B`",
+        "`BAAI/bge-m3`",
+        "`text-embedding-3-large`",
+        "`jina-embeddings-v3`"
+      ],
+      "answer": 1,
+      "explanation": "0.948 wobec 0.932 dla 3-large (różnica nieistotna).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "ktory-embedding-mial-najwyzszy-recall-5",
+      "type": "quiz",
+      "question": "Który embedding miał najwyższy recall@5?",
+      "options": [
+        "`BAAI/bge-m3`",
+        "`jina-embeddings-v3`",
+        "`text-embedding-3-large`",
+        "`text-embedding-3-small`"
+      ],
+      "answer": 2,
+      "explanation": "0.987 wobec 0.983 bge-m3. Różnice w recall@5 nie są istotne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-wybrano-bge-m3-skoro-od-3-large-nie",
+      "type": "flashcard",
+      "front": "Dlaczego wybrano bge-m3, skoro od 3-large nie jest istotnie lepszy?",
+      "back": "Najlepszy nominalny ranking, jedyna istotna poprawa RAGAS wobec baseline, koszt $0 i wektor 3× krótszy niż w 3-large.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-najwazniejsza-obserwacja-rq2",
+      "type": "flashcard",
+      "front": "Jaka jest najważniejsza obserwacja RQ2?",
+      "back": "Recall@5 wynosi co najmniej 0.96 dla każdego modelu. Modele różnią się kolejnością wyników, a nie tym, czy właściwy produkt trafia do kontekstu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-lepszy-ranking-prawie-nie-zmienil-o",
+      "type": "flashcard",
+      "front": "Dlaczego lepszy ranking prawie nie zmienił odpowiedzi?",
+      "back": "Właściwy fragment i tak był w kontekście. Trafienie poza pozycją 1 zdarza się rzadko (23 pytania dla bge-m3, 42 dla 3-small), więc oczekiwany zysk faithfulness to ok. 0.006.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jaka-byla-jedyna-istotna-roznica-ragas-w-rq2",
+      "type": "quiz",
+      "question": "Jaka była jedyna istotna różnica RAGAS w RQ2?",
+      "options": [
+        "bge-m3 > 3-large w faithfulness",
+        "bge-m3 > 3-small w faithfulness",
+        "3-large > 3-small w answer relevance",
+        "bge-m3 > 3-small w context precision"
+      ],
+      "answer": 3,
+      "explanation": "+4.5 pp. CP jest ważona pozycją, więc śledzi MRR.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-w-rq2-zmienila-sie-context-precisio",
+      "type": "flashcard",
+      "front": "Dlaczego w RQ2 zmieniła się context precision, a faithfulness nie?",
+      "back": "CP zależy od pozycji fragmentów, a modele różnią się właśnie rankingiem. Faithfulness zależy głównie od tego, czy potrzebna informacja w ogóle jest w kontekście.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-czas-zapytania-lokalnego-bge-m3-byw",
+      "type": "flashcard",
+      "front": "Dlaczego czas zapytania lokalnego bge-m3 bywa krótszy niż API?",
+      "back": "W API dominuje podróż przez sieć. bge-m3 na CPU to 137 ms, a 3-large przez API 233 ms.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jaki-jest-minus-bge-m3",
+      "type": "flashcard",
+      "front": "Jaki jest minus bge-m3?",
+      "back": "Wolne indeksowanie na CPU: ok. 10.6 minuty wobec 9–13 sekund dla API OpenAI. To jednak koszt jednorazowy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-porownanie-modeli-w-rq2-bylo-uczciw",
+      "type": "flashcard",
+      "front": "Dlaczego porównanie modeli w RQ2 było uczciwe?",
+      "back": "Te same chunki i pytania, stały sędzia, pytania niegenerowane żadnym embeddingiem, a modele asymetryczne dostały swój tryb zapytania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "co-to-znaczy-ze-model-embeddingowy-jest-asym",
+      "type": "flashcard",
+      "front": "Co to znaczy, że model embeddingowy jest asymetryczny?",
+      "back": "Inaczej koduje pytania niż dokumenty, np. Jina ma tryby `retrieval.query` i `retrieval.passage`. Pominięcie trybu sztucznie zaniżyłoby jego wynik.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "bge-m3-wymaga-osobnej-instrukcji-dla-zapytan",
+      "type": "truefalse",
+      "statement": "bge-m3 wymaga osobnej instrukcji dla zapytań.",
+      "answer": false,
+      "explanation": "bge-m3 jest symetryczny. Instrukcję dla zapytań ma Qwen3, a osobne tryby Jina.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "co-wyszlo-z-eksperymentu-matryoshka",
+      "type": "flashcard",
+      "front": "Co wyszło z eksperymentu Matryoshka?",
+      "back": "Na Qwen3 512 wymiarów zachowuje pokrycie (R@5 −1 pp), ale pogarsza ranking (MRR −2.6 pp). Od 256 spada też pokrycie (ok. −5 pp).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-obciecie-wymiarow-nie-przyspieszylo",
+      "type": "flashcard",
+      "front": "Dlaczego obcięcie wymiarów nie przyspieszyło wyszukiwania?",
+      "back": "Przy 1128 wektorach prawie cały czas to inferencja modelu, a nie przeszukiwanie. Zysk byłby widoczny przy milionach wektorów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "czemu-po-obcieciu-wektora-matryoshka-trzeba",
+      "type": "flashcard",
+      "front": "Czemu po obcięciu wektora Matryoshka trzeba go znormalizować?",
+      "back": "Po odcięciu wymiarów długość przestaje wynosić 1, więc iloczyn skalarny nie byłby już cosinusem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "ile-zajmuje-indeks-bge-m3-1128-1024-4-b",
+      "type": "quiz",
+      "question": "Ile zajmuje indeks bge-m3 (1128 × 1024 × 4 B)?",
+      "options": [
+        "Ok. 46 MB",
+        "Ok. 4.6 MB",
+        "Ok. 1.2 MB",
+        "Ok. 13.9 MB"
+      ],
+      "answer": 1,
+      "explanation": "1128 × 1024 × 4 ≈ 4.6 mln bajtów. 13.9 MB to 3-large z 3072 wymiarami.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-nie-przetestowano-voyage-3",
+      "type": "flashcard",
+      "front": "Dlaczego nie przetestowano voyage-3?",
+      "back": "Konto bez płatności miało limit 3 zapytań na minutę. To jawnie opisane ograniczenie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-odrzucono-nomic-embed",
+      "type": "flashcard",
+      "front": "Dlaczego odrzucono nomic-embed?",
+      "back": "Wymaga własnego kodu modelu, niezgodnego z `transformers` 5.x.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "wysoka-pozycja-w-rankingu-mteb-nie-przelozyl",
+      "type": "truefalse",
+      "statement": "Wysoka pozycja w rankingu MTEB nie przełożyła się na najlepszy wynik w tej pracy.",
+      "answer": true,
+      "explanation": "Qwen3-0.6B, wysoko w MTEB, nie był lepszy od baseline. Ogólne rankingi nie zawsze przenoszą się na konkretny korpus.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "jedno-pytanie-nie-do-znalezienia",
+      "type": "fact",
+      "title": "Jedno pytanie nie do znalezienia",
+      "body": "Tylko `q_0044` z 300 pytań nie miało trafienia w top-5 u żadnego z pięciu modeli.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "co-przekazano-z-rq2-dalej",
+      "type": "flashcard",
+      "front": "Co przekazano z RQ2 dalej?",
+      "back": "`BAAI/bge-m3`. Samo RQ1 zostało na 3-small (`rq1_embedding_model`), żeby dało się je odtworzyć.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "po-wyborze-bge-m3-powtorzono-cale-rq1-z-nowy",
+      "type": "truefalse",
+      "statement": "Po wyborze bge-m3 powtórzono całe RQ1 z nowym embeddingiem.",
+      "answer": false,
+      "explanation": "Nie. To ograniczenie projektu łańcuchowego: interakcja chunking × embedding nie została zmierzona.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §10"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-overlap-nie-pomogl-w-rq1",
+      "type": "quiz",
+      "question": "Dlaczego overlap nie pomógł w RQ1?",
+      "options": [
+        "Indeks nie obsługiwał nakładek",
+        "Chunki przekraczały limit kontekstu",
+        "Duplikaty zajmowały miejsca w top-5",
+        "Model embeddingowy odrzucał powtórzenia"
+      ],
+      "answer": 2,
+      "explanation": "Opisy to listy cech, więc granica rzadko coś rozcina, a powtórzony tekst wypiera inne fragmenty.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "co-rozni-warianty-late-512-i-sentence-512-w",
+      "type": "quiz",
+      "question": "Co różni warianty `late-512` i `sentence-512` w RQ1?",
+      "options": [
+        "Czy embedding widzi cały dokument",
+        "Rozmiar i granice chunków",
+        "Użyty model embeddingowy",
+        "Liczba fragmentów w prompcie"
+      ],
+      "answer": 0,
+      "explanation": "Model i granice są identyczne, dzięki czemu mierzymy samą metodę.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-modeli-embeddingowych-faktycznie-porowna",
+      "type": "quiz",
+      "question": "Ile modeli embeddingowych faktycznie porównano w RQ2?",
+      "options": [
+        "7",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "Dwa OpenAI, Jina, bge-m3 i Qwen3. voyage-3 i nomic odpadły.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jak-duzy-jest-wektor-modelu-bge-m3",
+      "type": "quiz",
+      "question": "Jak duży jest wektor modelu bge-m3?",
+      "options": [
+        "1024 wymiary",
+        "1536 wymiarów",
+        "512 wymiarów",
+        "3072 wymiary"
+      ],
+      "answer": 0,
+      "explanation": "1536 to 3-small, a 3072 to 3-large.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "jaki-jest-najnizszy-recall-5-wsrod-modeli-w",
+      "type": "quiz",
+      "question": "Jaki jest najniższy recall@5 wśród modeli w RQ2?",
+      "options": [
+        "0.853",
+        "0.960",
+        "0.902",
+        "0.983"
+      ],
+      "answer": 1,
+      "explanation": "Mają go 3-small i Qwen3. Nawet najsłabszy model znajduje właściwy produkt w 96% pytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "na-ktorym-modelu-przeprowadzono-eksperyment",
+      "type": "quiz",
+      "question": "Na którym modelu przeprowadzono eksperyment Matryoshka?",
+      "options": [
+        "text-embedding-3-large",
+        "jina-embeddings-v3",
+        "Qwen3-Embedding-0.6B",
+        "BAAI/bge-m3"
+      ],
+      "answer": 2,
+      "explanation": "Był trenowany z MRL, więc wektor można bezpiecznie obcinać.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ile-trwalo-zindeksowanie-korpusu-modelem-bge",
+      "type": "quiz",
+      "question": "Ile trwało zindeksowanie korpusu modelem bge-m3 na CPU w RQ2?",
+      "options": [
+        "Ok. 10 sekund",
+        "Ok. 23 minuty",
+        "Ok. 2 godziny",
+        "Ok. 11 minut"
+      ],
+      "answer": 3,
+      "explanation": "10.6 min. Qwen3 potrzebował 22.6 min, a API OpenAI ok. 10 s.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "bge-m3-jest-istotnie-lepszy-w-mrr-od-3-small",
+      "type": "truefalse",
+      "statement": "bge-m3 jest istotnie lepszy w MRR od 3-small, Qwen3 i jina-v3.",
+      "answer": true,
+      "explanation": "Wszystkie trzy różnice przetrwały korektę Holma. Nieistotna jest tylko przewaga nad 3-large.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "late-chunking-poprawil-context-recall-wzgled",
+      "type": "truefalse",
+      "statement": "Late chunking poprawił context recall względem zwykłego podziału po zdaniach.",
+      "answer": false,
+      "explanation": "Nominalnie spadł o 1.3 pp, a po korekcie Holma różnica jest nieistotna.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "najwiekszy-wektor-3072-wymiary-dal-najlepszy",
+      "type": "truefalse",
+      "statement": "Największy wektor (3072 wymiary) dał najlepszy ranking.",
+      "answer": false,
+      "explanation": "3-large miał MRR 0.932, a bge-m3 z 1024 wymiarami 0.948.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    },
+    {
+      "id": "wyzsze-mrr-w-rq2-przelozylo-sie-na-context-p",
+      "type": "truefalse",
+      "statement": "Wyższe MRR w RQ2 przełożyło się na context precision, ale nie na istotnie wyższą faithfulness.",
+      "answer": true,
+      "explanation": "CP jest ważona pozycją, a faithfulness zależy głównie od obecności informacji.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §9–10 (test)"
+        }
+      ]
+    }
+  ]
+}

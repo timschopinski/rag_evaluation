@@ -1,0 +1,815 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-1-podstawy-rag",
+    "title": "Obrona 1: Podstawy RAG",
+    "description": "Od zera: czym jest RAG, tokeny, chunki, embeddingi, wyszukiwanie wektorowe, BM25, hybrid, reranking, HyDE, halucynacje i sędzia LLM. Zacznij od tego zestawu.",
+    "icon": "i-lucide-book-open"
+  },
+  "cards": [
+    {
+      "id": "po-co-w-ogole-rag",
+      "type": "thread",
+      "title": "Po co w ogóle RAG?",
+      "posts": [
+        "Model językowy wie tylko to, czego nauczył się w treningu. Nie zna Twojego katalogu produktów ani dokumentów firmy.",
+        "Zapytany o nie często halucynuje: wymyśla fakty, które brzmią wiarygodnie.",
+        "RAG najpierw wyszukuje pasujące fragmenty w bazie wiedzy i wkleja je do promptu. LLM odpowiada na ich podstawie, a nie z pamięci."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-skrot-rag-i-na-czym-polega",
+      "type": "flashcard",
+      "front": "Co oznacza skrót RAG i na czym polega?",
+      "back": "Retrieval-Augmented Generation: generowanie wspomagane wyszukiwaniem. System wyszukuje fragmenty pasujące do pytania, dokleja je do promptu i dopiero wtedy LLM odpowiada.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "jakie-dwa-problemy-llm-rozwiazuje-rag",
+      "type": "flashcard",
+      "front": "Jakie dwa problemy LLM rozwiązuje RAG?",
+      "back": "Brak wiedzy o prywatnych lub nowych danych oraz halucynacje. Model dostaje właściwy tekst i ma odpowiadać na jego podstawie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "pipeline-rag-krok-po-kroku",
+      "type": "slides",
+      "title": "Pipeline RAG krok po kroku",
+      "slides": [
+        {
+          "title": "1. Chunking",
+          "body": "Dokumenty są dzielone na fragmenty."
+        },
+        {
+          "title": "2. Embedding",
+          "body": "Każdy fragment zamieniany jest na wektor liczb."
+        },
+        {
+          "title": "3. Indeks",
+          "body": "Wektory trafiają do bazy wektorowej."
+        },
+        {
+          "title": "4. Retrieval",
+          "body": "Dla pytania system znajduje k najlepszych fragmentów."
+        },
+        {
+          "title": "5. Prompt",
+          "body": "Instrukcja, fragmenty i pytanie tworzą jeden prompt."
+        },
+        {
+          "title": "6. Generacja",
+          "body": "LLM pisze odpowiedź na podstawie fragmentów."
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "ktore-etapy-rag-wykonuje-sie-raz-przed-pytan",
+      "type": "quiz",
+      "question": "Które etapy RAG wykonuje się raz, przed pytaniami użytkowników?",
+      "options": [
+        "Budowa promptu i generacja odpowiedzi",
+        "Embedding pytania i wyszukiwanie top-k",
+        "Chunking, embedding chunków i indeksowanie",
+        "Reranking kandydatów i ocena odpowiedzi"
+      ],
+      "answer": 2,
+      "explanation": "To faza indeksowania. Embedding pytania, retrieval i generacja powtarzają się przy każdym zapytaniu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "w-rag-baza-wiedzy-trafia-do-modelu-przez-pro",
+      "type": "truefalse",
+      "statement": "W RAG baza wiedzy trafia do modelu przez prompt, a wagi modelu językowego się nie zmieniają.",
+      "answer": true,
+      "explanation": "RAG nie trenuje modelu. Wiedza jest doklejana do promptu w chwili zapytania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "zeby-dodac-nowy-dokument-do-systemu-rag-trze",
+      "type": "truefalse",
+      "statement": "Żeby dodać nowy dokument do systemu RAG, trzeba ponownie wytrenować model językowy.",
+      "answer": false,
+      "explanation": "Wystarczy podzielić dokument na chunki, policzyć embeddingi i dodać je do indeksu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "co-moze-pojsc-zle-na-kazdym-etapie-rag",
+      "type": "flashcard",
+      "front": "Co może pójść źle na każdym etapie RAG?",
+      "back": "Chunking: kawałki za małe gubią kontekst, za duże wnoszą szum. Embedding i retrieval: właściwy fragment nie zostaje znaleziony. Top-k: za mało lub za dużo kontekstu. Prompt: halucynacje, gdy odpowiedzi nie ma w bazie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "z-czego-sklada-sie-prompt-w-systemie-rag",
+      "type": "flashcard",
+      "front": "Z czego składa się prompt w systemie RAG?",
+      "back": "Z instrukcji systemowej (jak odpowiadać), k wyszukanych fragmentów i pytania użytkownika.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §1"
+        }
+      ]
+    },
+    {
+      "id": "tokeny-chunki-i-top-k",
+      "type": "thread",
+      "title": "Tokeny, chunki i top-k",
+      "posts": [
+        "Token to kawałek słowa, średnio ok. 0.75 słowa angielskiego. W tokenach liczy się koszty i limity.",
+        "Chunk to fragment dokumentu, który system indeksuje i zwraca jako kontekst.",
+        "Top-k to liczba chunków, które trafiają do promptu. W rekomendowanej konfiguracji k = 3."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-token",
+      "type": "flashcard",
+      "front": "Czym jest token?",
+      "back": "Jednostką tekstu, na której działa model: zwykle kawałkiem słowa (ok. 0.75 słowa angielskiego). W tokenach liczone są rozmiary chunków, koszty i limity kontekstu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "ten-sam-prompt-ma-tyle-samo-tokenow-u-kazdeg",
+      "type": "truefalse",
+      "statement": "Ten sam prompt ma tyle samo tokenów u każdego dostawcy LLM.",
+      "answer": false,
+      "explanation": "Każdy dostawca ma własny tokenizer. W pracy ten sam prompt miał u Claude ok. 1.7× więcej tokenów niż u OpenAI.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-chunk",
+      "type": "flashcard",
+      "front": "Czym jest chunk?",
+      "back": "Fragmentem dokumentu, który system indeksuje i zwraca jako kontekst. W pracy dokument to opis jednego produktu, zwykle 1–2 chunki po maks. 512 tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-parametr-top-k-w-rag",
+      "type": "quiz",
+      "question": "Co oznacza parametr top-k w RAG?",
+      "options": [
+        "Liczbę wymiarów wektora embeddingu",
+        "Liczbę fragmentów przekazanych do promptu",
+        "Liczbę odpowiedzi wygenerowanych przez LLM",
+        "Liczbę tokenów w jednym fragmencie"
+      ],
+      "answer": 1,
+      "explanation": "Top-k określa, ile najlepiej dopasowanych fragmentów zobaczy model.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-overlap-w-chunkingu",
+      "type": "flashcard",
+      "front": "Czym jest overlap w chunkingu?",
+      "back": "Nakładką między kolejnymi chunkami: końcówka jednego powtarza się na początku następnego. Ma chronić przed rozcięciem informacji na granicy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "chunki-maja-512-tokenow-a-overlap-10-ile-mni",
+      "type": "quiz",
+      "question": "Chunki mają 512 tokenów, a overlap 10%. Ile mniej więcej tokenów się powtarza?",
+      "options": [
+        "Ok. 10 tokenów",
+        "Ok. 102 tokeny",
+        "Ok. 256 tokenów",
+        "Ok. 51 tokenów"
+      ],
+      "answer": 3,
+      "explanation": "10% z 512 to ok. 51 tokenów, więc okno przesuwa się co 461 tokenów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "embedding-tekst-jako-wektor",
+      "type": "thread",
+      "title": "Embedding: tekst jako wektor",
+      "posts": [
+        "Model embeddingowy zamienia tekst na wektor, np. 1024 liczby.",
+        "Teksty o podobnym znaczeniu dostają bliskie wektory, nawet gdy używają innych słów.",
+        "Bliskość mierzymy cosinusem kąta między wektorami."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-embedding",
+      "type": "flashcard",
+      "front": "Czym jest embedding?",
+      "back": "Wektorem liczb reprezentującym znaczenie tekstu. Teksty podobne znaczeniowo leżą blisko siebie w przestrzeni wektorowej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-mierzy-podobienstwo-cosinusowe",
+      "type": "flashcard",
+      "front": "Co mierzy podobieństwo cosinusowe?",
+      "back": "Cosinus kąta między dwoma wektorami, od −1 do 1. Im bliżej 1, tym teksty podobniejsze znaczeniowo.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "wektory-znormalizowano-do-dlugosci-1-czemu-r",
+      "type": "quiz",
+      "question": "Wektory znormalizowano do długości 1. Czemu równa się wtedy ich cosinus?",
+      "options": [
+        "Iloczynowi skalarnemu",
+        "Różnicy ich długości",
+        "Odległości euklidesowej",
+        "Sumie ich współrzędnych"
+      ],
+      "answer": 0,
+      "explanation": "cos = (a·b)/(|a||b|), a przy długościach 1 mianownik wynosi 1.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-robi-baza-wektorowa-i-jakiej-uzyto-w-prac",
+      "type": "flashcard",
+      "front": "Co robi baza wektorowa i jakiej użyto w pracy?",
+      "back": "Przechowuje wektory chunków i szybko zwraca k najbliższych wektorowi pytania. W pracy to Qdrant, uruchomiony lokalnie w Dockerze, z metryką cosine.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-hnsw",
+      "type": "flashcard",
+      "front": "Czym jest HNSW?",
+      "back": "Indeksem grafowym do przybliżonego wyszukiwania najbliższych sąsiadów, którego używa Qdrant. Przy 1128 wektorach z pracy wynik jest praktycznie dokładny.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-vector-search-dense-retrieval",
+      "type": "flashcard",
+      "front": "Co to jest vector search (dense retrieval)?",
+      "back": "Wyszukiwanie po znaczeniu: pytanie zamienia się na wektor i zwraca k chunków o najwyższym cosinusie. Rozumie synonimy i parafrazy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-jest-typowa-slaboscia-wyszukiwania-wektor",
+      "type": "quiz",
+      "question": "Co jest typową słabością wyszukiwania wektorowego?",
+      "options": [
+        "Nie działa dla tekstów krótszych niż 512 tokenów",
+        "Może przeoczyć dokładny, rzadki ciąg znaków",
+        "Nie radzi sobie z synonimami i parafrazami",
+        "Wymaga, by pytanie powtarzało słowa z tekstu"
+      ],
+      "answer": 1,
+      "explanation": "Dense retrieval opiera się na znaczeniu, więc np. numer modelu może się w wektorze rozmyć.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "bm25-wyszukiwanie-po-slowach",
+      "type": "thread",
+      "title": "BM25: wyszukiwanie po słowach",
+      "posts": [
+        "BM25 daje chunkowi punkty za każde słowo z pytania, które w nim występuje.",
+        "Rzadkie słowa (np. „1000XM5”) ważą więcej. To IDF.",
+        "Kolejne powtórzenia słowa dają coraz mniej, a długie dokumenty są normalizowane."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "jak-dziala-bm25",
+      "type": "flashcard",
+      "front": "Jak działa BM25?",
+      "back": "Sumuje punkty za słowa wspólne dla pytania i dokumentu. Rzadkie słowa liczą się bardziej (IDF), powtórzenia coraz mniej (nasycenie), a długość dokumentu jest normalizowana.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "za-co-odpowiada-parametr-k1-w-bm25",
+      "type": "quiz",
+      "question": "Za co odpowiada parametr `k1` w BM25?",
+      "options": [
+        "Za nasycenie liczby powtórzeń słowa",
+        "Za liczbę zwracanych dokumentów",
+        "Za wagę wyszukiwania wektorowego",
+        "Za normalizację długości dokumentu"
+      ],
+      "answer": 0,
+      "explanation": "`k1` steruje tym, jak szybko kolejne wystąpienia słowa przestają podnosić wynik. Długość normalizuje `b`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "za-co-odpowiada-parametr-b-w-bm25",
+      "type": "quiz",
+      "question": "Za co odpowiada parametr `b` w BM25?",
+      "options": [
+        "Za liczbę zwracanych dokumentów",
+        "Za nasycenie liczby powtórzeń słowa",
+        "Za normalizację długości dokumentu",
+        "Za rzadkość słowa w całym korpusie"
+      ],
+      "answer": 2,
+      "explanation": "`b` określa, jak mocno długie dokumenty są karane. Nasycenie powtórzeń to `k1`, a rzadkość słowa to IDF.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "bm25-rozpozna-ze-sluchawki-z-redukcja-szumu",
+      "type": "truefalse",
+      "statement": "BM25 rozpozna, że „słuchawki z redukcją szumu” i „noise cancelling headphones” znaczą to samo.",
+      "answer": false,
+      "explanation": "BM25 porównuje słowa, a nie znaczenie. Synonimy i tłumaczenia wykrywa dopiero wyszukiwanie wektorowe.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "dense-vs-sparse-retrieval-na-czym-polega-roz",
+      "type": "flashcard",
+      "front": "Dense vs sparse retrieval: na czym polega różnica?",
+      "back": "Dense (embeddingi) porównuje znaczenie i rozumie parafrazy. Sparse (BM25) porównuje słowa i łapie dokładne ciągi, np. numery modeli.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-hybrid-search",
+      "type": "flashcard",
+      "front": "Na czym polega hybrid search?",
+      "back": "Na połączeniu wyników vector search i BM25. W wersji liniowej: `wynik = α·dense + (1−α)·BM25`, po normalizacji obu wyników do [0, 1].",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-1-w-hybrydzie-dense-1-bm25",
+      "type": "quiz",
+      "question": "Co oznacza α = 1 w hybrydzie `α·dense + (1−α)·BM25`?",
+      "options": [
+        "Czysty BM25",
+        "Fuzję rang RRF",
+        "Równe wagi obu metod",
+        "Czysty vector search"
+      ],
+      "answer": 3,
+      "explanation": "Przy α = 1 składnik BM25 ma wagę 0. Czysty BM25 to α = 0.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "jak-rrf-laczy-dwie-listy-wynikow",
+      "type": "quiz",
+      "question": "Jak RRF łączy dwie listy wyników?",
+      "options": [
+        "Uśrednia cosinus i wynik BM25",
+        "Sumuje `1/(60 + pozycja)` z obu list",
+        "Mnoży oba wyniki przez siebie",
+        "Bierze część wspólną obu list"
+      ],
+      "answer": 1,
+      "explanation": "Reciprocal Rank Fusion patrzy tylko na pozycje, więc nie musi normalizować wyników z różnych skal.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "rrf-ignoruje-wartosci-wynikow-i-uzywa-tylko",
+      "type": "truefalse",
+      "statement": "RRF ignoruje wartości wyników i używa tylko pozycji na listach.",
+      "answer": true,
+      "explanation": "Dzięki temu nie trzeba sprowadzać cosinusa i BM25 do wspólnej skali.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "bi-encoder-kontra-cross-encoder",
+      "type": "thread",
+      "title": "Bi-encoder kontra cross-encoder",
+      "posts": [
+        "Bi-encoder koduje pytanie i chunk osobno. Chunki koduje się raz, więc jest szybki.",
+        "Cross-encoder czyta pytanie i chunk razem, więc jest dokładniejszy.",
+        "Ceną jest jedno przejście modelu dla każdej pary, przy każdym zapytaniu."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-rozni-sie-bi-encoder-od-cross-encodera",
+      "type": "flashcard",
+      "front": "Czym różni się bi-encoder od cross-encodera?",
+      "back": "Bi-encoder koduje pytanie i dokument osobno i porównuje wektory: szybko. Cross-encoder czyta je razem i zwraca jedną ocenę trafności: dokładniej, ale wolno.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-cross-encoderem-nie-przeszukuje-sie",
+      "type": "quiz",
+      "question": "Dlaczego cross-encoderem nie przeszukuje się całego korpusu?",
+      "options": [
+        "Działa tylko z bazami obsługującymi BM25",
+        "Nie potrafi ocenić trafności długich pytań",
+        "Wymaga wektorów o jednakowej liczbie wymiarów",
+        "Trzeba go uruchomić dla każdej pary pytanie–chunk"
+      ],
+      "answer": 3,
+      "explanation": "Wyników nie da się policzyć z góry, więc koszt rośnie z liczbą chunków. Dlatego ocenia tylko np. 20 kandydatów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-reranking",
+      "type": "flashcard",
+      "front": "Na czym polega reranking?",
+      "back": "Szybki retriever zwraca np. 20 kandydatów, a cross-encoder ustawia ich w nowej kolejności. Do LLM trafia najlepsze k.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-hyde",
+      "type": "flashcard",
+      "front": "Co to jest HyDE?",
+      "back": "Hypothetical Document Embeddings: LLM najpierw pisze hipotetyczną odpowiedź, a system szuka chunków podobnych do niej zamiast do pytania.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "w-hyde-hipotetyczna-odpowiedz-moze-byc-niepr",
+      "type": "truefalse",
+      "statement": "W HyDE hipotetyczna odpowiedź może być nieprawdziwa, a metoda nadal może działać.",
+      "answer": true,
+      "explanation": "Liczy się jej podobieństwo do szukanego dokumentu, a nie prawdziwość.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "jaka-intuicja-stoi-za-hyde",
+      "type": "quiz",
+      "question": "Jaka intuicja stoi za HyDE?",
+      "options": [
+        "Odpowiedź bardziej przypomina dokument niż pytanie",
+        "Model zna odpowiedź, więc wyszukiwanie jest zbędne",
+        "Krótkie pytania są tańsze w embeddingu niż długie",
+        "Kilka pytań daje stabilniejszy wynik niż jedno"
+      ],
+      "answer": 0,
+      "explanation": "Pytanie i dokument mają inną formę. Hipotetyczna odpowiedź ma zmniejszyć tę różnicę.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-to-sa-embeddingi-matryoshka-mrl",
+      "type": "flashcard",
+      "front": "Co to są embeddingi Matryoshka (MRL)?",
+      "back": "Embeddingi trenowane tak, że pierwsze n wymiarów samo jest dobrym embeddingiem. Wektor można obciąć (np. z 1024 do 256) i oszczędzić pamięć kosztem części jakości.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "cztery-sposoby-ciecia-dokumentu",
+      "type": "thread",
+      "title": "Cztery sposoby cięcia dokumentu",
+      "posts": [
+        "Fixed-size: co stałą liczbę tokenów.",
+        "Semantic: tam, gdzie zmienia się znaczenie kolejnych zdań.",
+        "Propositional: LLM rozbija tekst na pojedyncze fakty.",
+        "Late: najpierw cały dokument przez model, dopiero potem podział na chunki."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-semantic-chunking",
+      "type": "flashcard",
+      "front": "Na czym polega semantic chunking?",
+      "back": "Granice stawia się tam, gdzie rośnie odległość między embeddingami sąsiednich zdań, czyli gdzie zmienia się temat.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-propositional-chunking",
+      "type": "flashcard",
+      "front": "Na czym polega propositional chunking?",
+      "back": "LLM rozbija dokument na krótkie, samodzielne zdania, po jednym fakcie. Każde zdanie jest osobnym chunkiem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-late-chunking",
+      "type": "flashcard",
+      "front": "Na czym polega late chunking?",
+      "back": "Cały dokument przechodzi przez model naraz, a wektory tokenów uśrednia się dopiero w granicach chunków. Każdy chunk niesie więc kontekst całego dokumentu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czego-wymaga-late-chunking",
+      "type": "quiz",
+      "question": "Czego wymaga late chunking?",
+      "options": [
+        "Bazy wektorowej z obsługą BM25",
+        "Nakładki co najmniej 10% między chunkami",
+        "Modelu embeddingowego z długim kontekstem",
+        "Osobnego modelu LLM do podziału tekstu"
+      ],
+      "answer": 2,
+      "explanation": "Cały dokument musi zmieścić się w modelu naraz. W pracy użyto `jina-embeddings-v3`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-halucynacja-w-kontekscie-rag",
+      "type": "flashcard",
+      "front": "Czym jest halucynacja w kontekście RAG?",
+      "back": "Faktem w odpowiedzi, który nie wynika z dostarczonego kontekstu: wymyślonym albo wziętym z pamięci modelu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "prawdziwy-fakt-podany-z-pamieci-modelu-tez-l",
+      "type": "truefalse",
+      "statement": "Prawdziwy fakt podany z pamięci modelu też liczy się w tej pracy jako halucynacja, jeśli nie ma go w kontekście.",
+      "answer": true,
+      "explanation": "Kryterium to poparcie kontekstem. Wiedza ogólna też jest „unsupported claim”.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-znaczy-ood-i-jakie-zachowanie-jest-wtedy",
+      "type": "flashcard",
+      "front": "Co znaczy OOD i jakie zachowanie jest wtedy poprawne?",
+      "back": "Out-of-distribution / out-of-scope: pytanie, na które baza nie zawiera odpowiedzi. Zwykle poprawna jest odmowa („nie mam tej informacji”).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-llm-as-judge",
+      "type": "flashcard",
+      "front": "Co to jest LLM-as-judge?",
+      "back": "Ocenianie odpowiedzi przez model językowy zamiast człowieka. W pracy sędzią jest zawsze `gpt-4o-mini` z temperaturą 0.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "czym-jest-ragas",
+      "type": "flashcard",
+      "front": "Czym jest RAGAS?",
+      "back": "Biblioteką (w pracy wersja 0.4.3) z metrykami RAG opartymi na sędzi LLM: context precision, context recall, faithfulness i answer relevance.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "do-czego-sluzy-mlflow",
+      "type": "flashcard",
+      "front": "Do czego służy MLflow?",
+      "back": "Do rejestrowania eksperymentów: zapisuje parametry, metryki i artefakty każdego runu. W pracy do lokalnej bazy SQLite.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-front-pareto",
+      "type": "flashcard",
+      "front": "Co to jest front Pareto?",
+      "back": "Zbiór konfiguracji, których żadna inna nie bije: nie ma innej co najmniej tak taniej i co najmniej tak dobrej, a w jednym z wymiarów lepszej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "konfiguracja-a-jakosc-0-95-za-1-b-jakosc-0-9",
+      "type": "quiz",
+      "question": "Konfiguracja A: jakość 0.95 za $1. B: jakość 0.94 za $2. Co wiadomo o B?",
+      "options": [
+        "Leży na froncie Pareto",
+        "Jest nieporównywalna z A",
+        "Dominuje nad A jakością",
+        "Jest zdominowana przez A"
+      ],
+      "answer": 3,
+      "explanation": "A jest jednocześnie lepsza i tańsza, więc B nie może leżeć na froncie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "wiecej-kontekstu-to-nie-zawsze-lepiej",
+      "type": "fact",
+      "title": "Więcej kontekstu to nie zawsze lepiej",
+      "body": "W pracy zwiększanie k powyżej 3 nie poprawiło istotnie odpowiedzi, a koszt rósł liniowo.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "tani-embedding-drogie-slowa",
+      "type": "fact",
+      "title": "Tani embedding, drogie słowa",
+      "body": "W tym systemie prawie cały koszt zapytania to generacja odpowiedzi przez LLM. Wyszukiwanie z lokalnym embeddingiem jest darmowe.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "co-sie-dzieje-gdy-chunki-sa-za-male",
+      "type": "quiz",
+      "question": "Co się dzieje, gdy chunki są za małe?",
+      "options": [
+        "Gubią kontekst potrzebny do odpowiedzi",
+        "Zwiększają koszt każdego zapytania",
+        "Wnoszą do promptu zbyt dużo szumu",
+        "Przekraczają limit kontekstu modelu"
+      ],
+      "answer": 0,
+      "explanation": "Mały fragment to wycinek opisu. Szum i wyższy koszt to problem chunków za dużych.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    },
+    {
+      "id": "wyjasnij-rag-laikowi-w-dwoch-zdaniach",
+      "type": "flashcard",
+      "front": "Wyjaśnij RAG laikowi w dwóch zdaniach.",
+      "back": "To egzamin z otwartą książką: zamiast odpowiadać z pamięci, model najpierw dostaje właściwe strony. Badałem, jak najlepiej te strony wybierać i ile ich podać.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §2"
+        }
+      ]
+    }
+  ]
+}

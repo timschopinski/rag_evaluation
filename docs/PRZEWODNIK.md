@@ -67,7 +67,7 @@ zapytań, ok. 1.3 s na zapytanie.
 wyszukiwanie jest bliskie nasycenia. Typowe „ulepszenia” RAG (hybrid, reranking, HyDE, większe modele) nie mają czego
 poprawiać, a kosztują. Najwięcej zmieniają decyzje proste: rozmiar fragmentu, liczba fragmentów i treść promptu.
 Hipoteza główna potwierdza się więc w połowie. Strategie istotnie wpływają na jakość, ale tylko część z nich i tylko
-w złym kierunku (propositional, BM25, HyDE, mały rozmiar chunka). Poprawa jakości kosztem czasu i pieniędzy na tym
+w złym kierunku (BM25, HyDE, k = 1; opisowo też propositional i chunk 256, których nie objęto testami). Poprawa jakości kosztem czasu i pieniędzy na tym
 korpusie nie występuje.
 
 ---
@@ -243,7 +243,7 @@ Konsekwencja: RQ tworzą **łańcuch**. Zwycięzca RQ1 staje się stałą w RQ2 
 |---|---|---|---|
 | — | sędzia `gpt-4o-mini` + `text-embedding-3-small` | `config.eval_llm_model`, `eval_embedding_model` | stała „linijka” przez całe badanie |
 | — | LLM `gpt-4o-mini`, embedding `text-embedding-3-small`, vector, k = 5 | `default_llm_model`, `rq1_embedding_model`, `default_top_k` | punkt startowy RQ1 |
-| RQ1 | chunk 512 tokenów, overlap 0% | `default_chunk_size`, `default_chunk_overlap` | ta sama jakość odpowiedzi co 1024, o 37% tańsze zapytanie |
+| RQ1 | chunk 512 tokenów, overlap 0% | `default_chunk_size`, `default_chunk_overlap` | ta sama jakość odpowiedzi co 1024, zapytanie tańsze o ok. 27% |
 | RQ2 | `BAAI/bge-m3` | `default_embedding_model` | najlepszy ranking, jedyna istotna poprawa RAGAS, $0 |
 | RQ3 | vector search | `default_retrieval_strategy` | nic nie jest istotnie lepsze, a vector jest najprostszy |
 | RQ4 | k = 3, `gpt-4o-mini` | `rq5_top_k = 3` (`default_top_k` zostaje 5) | kolano krzywej; droższe LLM nieistotnie lepsze |
@@ -734,6 +734,9 @@ kontrolę: **ten sam model, te same granice chunków**, różni się tylko tym, 
 1024 vs 512 w CP (+1.8 pp) ma CI bez zera, ale nie przetrwa korekty. Late vs sentence: CP −2.7 pp, CR −1.3 pp (CI bez
 zera, ale po korekcie w rodzinie 6 testów nieistotne).
 
+Konfiguracji 256, 512+20%, semantic i propositional nie przetestowano: pochodzą z pierwszej partii runów, która nie
+zapisała wyników per pytanie. Wnioski o nich są opisowe; przy propositional różnica wielokrotnie przekracza szum (±1 pp).
+
 **Wnioski i ich mechanizmy:**
 - **256 jest wyraźnie najgorszy.** Chunk 256 tokenów to często pół opisu produktu, więc właściwy kontekst jest
   rozbity, a top-5 zawiera kawałki różnych produktów.
@@ -742,7 +745,7 @@ zera, ale po korekcie w rodzinie 6 testów nieistotne).
 - **Overlap nie pomaga.** Opisy produktów to listy cech, więc informacja rzadko jest rozcięta w połowie zdania na
   granicy chunka. Overlap dokłada duplikaty, które zajmują miejsce w top-5.
 - **Semantic bez przewagi.** Daje mniejsze chunki (260 tokenów), więc dzieli produkt podobnie jak fixed-256.
-- **Propositional zdecydowanie najgorszy** (wszystkie metryki ok. 25 pp niżej). Chunk 18 tokenów to jeden fakt, więc
+- **Propositional zdecydowanie najgorszy** (CP, CR i AR ok. 25 pp niżej, faithfulness ok. 12 pp). Chunk 18 tokenów to jeden fakt, więc
   top-5 to 5 faktów, często z różnych produktów, a pytanie potrzebuje kontekstu. To odwrotność hipotezy („najwyższa
   precyzja”). Jest za to najtańszy na zapytanie (krótki prompt), ale wymaga LLM przy indeksowaniu ($0.29).
 - **Late chunking nie pomaga, a nawet trochę szkodzi.** Prawdopodobne wyjaśnienie: opisy są krótkie (1–2 chunki),
@@ -1128,7 +1131,7 @@ wdrożeniem.
 Wniosek: w RAG ranking (MRR, R@1) jest ważniejszy niż pokrycie (recall@k). Uzasadnia to też, dlaczego większe k nie
 pomaga.
 
-**3. Droższe i nowsze nie znaczy lepsze.** Lokalny bge-m3 ≈ 3-large (5× większy wektor, płatny); Qwen3 (nowszy,
+**3. Droższe i nowsze nie znaczy lepsze.** Lokalny bge-m3 ≈ 3-large (3× większy wektor, płatny); Qwen3 (nowszy,
 wysoko w MTEB) < bge-m3; gpt-4o < gpt-4o-mini w faithfulness; Sonnet nieistotnie lepszy za 25× koszt; reranker Cohere
 neutralny przy najwyższej cenie. Rankingi ogólne (MTEB, benchmarki LLM) nie przenoszą się automatycznie na konkretny
 korpus.
@@ -1158,8 +1161,9 @@ kontekstu) i zależy od tokenizera (Haiku tańszy w cenniku, droższy na zapytan
 **8. Najprostsza konfiguracja wygrała.** Fixed-size chunking, jeden lokalny embedding, vector search, mały LLM, k = 3,
 jedno zdanie o odmowie. Złożone warianty były albo gorsze, albo nieodróżnialne i droższe.
 
-**Odpowiedź na hipotezę główną:** strategie istotnie wpływają na jakość (propositional −25 pp, BM25 −4 pp CR, HyDE −3 pp
-MRR, chunk 256, k = 1, bramka −5 pp, prompt bez odmowy +11 pp halucynacji). Druga część hipotezy, że poprawa jakości
+**Odpowiedź na hipotezę główną:** strategie istotnie wpływają na jakość (BM25 −4 pp CR, HyDE −3 pp MRR,
+k = 1 −6 pp CR, bramka −5 pp correctness, prompt bez odmowy +11 pp halucynacji). Propositional (do −25 pp) i chunk 256
+są gorsze opisowo: bez wyników per pytanie nie dało się ich przetestować. Druga część hipotezy, że poprawa jakości
 wiąże się ze wzrostem kosztu, **nie potwierdza się** na tym korpusie. Żadna droższa ani wolniejsza konfiguracja nie
 dała istotnej poprawy. Relacja jakość–koszt ma kształt nasycenia, a nie kompromisu.
 

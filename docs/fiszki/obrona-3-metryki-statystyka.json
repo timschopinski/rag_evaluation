@@ -1,0 +1,949 @@
+{
+  "format": "skillscroll-deck@1",
+  "deck": {
+    "id": "obrona-3-metryki-statystyka",
+    "title": "Obrona 3: Metryki i statystyka",
+    "description": "Jak liczona jest jakość (recall, MRR, nDCG, RAGAS, correctness, AUROC) i jak odróżniono efekt od szumu: bootstrap, Wilcoxon, Holm. Z przykładami obliczeń.",
+    "icon": "i-lucide-calculator"
+  },
+  "cards": [
+    {
+      "id": "trzy-poziomy-oceny",
+      "type": "thread",
+      "title": "Trzy poziomy oceny",
+      "posts": [
+        "Retrieval: czy znaleziono właściwy produkt? Recall, MRR, nDCG. Bez LLM.",
+        "Jakość RAG: cztery metryki RAGAS oceniane przez sędziego LLM.",
+        "Poprawność i zachowanie: własne metryki do RQ4 i RQ5.",
+        "Do tego koszt i czas."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "co-mierzy-recall-k-w-tej-pracy",
+      "type": "flashcard",
+      "front": "Co mierzy recall@k w tej pracy?",
+      "back": "Odsetek pytań, dla których właściwy produkt trafił do top-k. Dla jednego pytania to 0 albo 1, bo właściwy produkt jest jeden.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczy-sie-mrr-k",
+      "type": "flashcard",
+      "front": "Jak liczy się MRR@k?",
+      "back": "To średnia z 1/pozycja pierwszego trafienia, a 0, gdy trafienia nie ma w top-k. Premiuje trafienie na pierwszym miejscu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "wlasciwy-produkt-pojawia-sie-pierwszy-raz-na",
+      "type": "quiz",
+      "question": "Właściwy produkt pojawia się pierwszy raz na pozycji 4. Ile wynosi reciprocal rank?",
+      "options": [
+        "4.00",
+        "0.40",
+        "0.25",
+        "0.75"
+      ],
+      "answer": 2,
+      "explanation": "1/4 = 0.25. MRR to średnia takich wartości po pytaniach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "trzy-pytania-trafienie-na-pozycji-1-na-pozyc",
+      "type": "quiz",
+      "question": "Trzy pytania: trafienie na pozycji 1, na pozycji 2 i brak trafienia. Ile wynosi MRR?",
+      "options": [
+        "0.67",
+        "0.75",
+        "0.33",
+        "0.50"
+      ],
+      "answer": 3,
+      "explanation": "(1 + 0.5 + 0) / 3 = 0.5.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "zwrocone-produkty-to-b-a-a-c-d-wlasciwy-to-a",
+      "type": "quiz",
+      "question": "Zwrócone produkty to [B, A, A, C, D], właściwy to A. Ile wynosi precision@5?",
+      "options": [
+        "0.4",
+        "0.2",
+        "1.0",
+        "0.5"
+      ],
+      "answer": 0,
+      "explanation": "Dwa z pięciu chunków pochodzą z A: 2/5 = 0.4. Wartość 0.5 to MRR.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "zwrocone-produkty-to-b-a-a-c-d-wlasciwy-to-a-2",
+      "type": "quiz",
+      "question": "Zwrócone produkty to [B, A, A, C, D], właściwy to A. Ile wynosi recall@1?",
+      "options": [
+        "0.5",
+        "0",
+        "1",
+        "0.4"
+      ],
+      "answer": 1,
+      "explanation": "Na pierwszym miejscu jest B, więc przy k = 1 nie ma trafienia.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczy-sie-ndcg-k-przy-jednym-trafnym-pro",
+      "type": "flashcard",
+      "front": "Jak liczy się nDCG@k przy jednym trafnym produkcie?",
+      "back": "Trafienie na pozycji i daje `1/log₂(i+1)`. Na pozycji 1 to 1, na pozycji 2 ok. 0.63.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-precision-k-jest-tu-malo-informatyw",
+      "type": "flashcard",
+      "front": "Dlaczego precision@k jest tu mało informatywna?",
+      "back": "Produkt ma średnio 1.4 chunka, więc nawet idealny retriever przy k = 5 osiąga ok. 0.3.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-testuje-sie-mrr-a-ndcg-tylko-raport",
+      "type": "flashcard",
+      "front": "Dlaczego testuje się MRR, a nDCG tylko raportuje?",
+      "back": "Przy jednym trafnym produkcie obie są monotoniczną funkcją pozycji trafienia, więc niosą tę samą informację. Dodatkowe testy tylko zaostrzyłyby korektę Holma.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "przy-jednym-wlasciwym-dokumencie-recall-5-sp",
+      "type": "truefalse",
+      "statement": "Przy jednym właściwym dokumencie recall@5 spada, gdy trafienie przesunie się z pozycji 1 na 4.",
+      "answer": false,
+      "explanation": "Recall@5 patrzy tylko na obecność w top-5. Na pozycję reagują MRR i nDCG.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.1"
+        }
+      ]
+    },
+    {
+      "id": "cztery-metryki-ragas",
+      "type": "slides",
+      "title": "Cztery metryki RAGAS",
+      "slides": [
+        {
+          "title": "Context precision",
+          "body": "Czy przydatne fragmenty są wysoko w rankingu?"
+        },
+        {
+          "title": "Context recall",
+          "body": "Czy kontekst pokrywa całą odpowiedź referencyjną?"
+        },
+        {
+          "title": "Faithfulness",
+          "body": "Czy odpowiedź wynika z kontekstu?"
+        },
+        {
+          "title": "Answer relevance",
+          "body": "Czy odpowiedź jest na temat pytania?"
+        }
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "ktore-metryki-ragas-oceniaja-wyszukiwanie-a",
+      "type": "flashcard",
+      "front": "Które metryki RAGAS oceniają wyszukiwanie, a które generację?",
+      "back": "Wyszukiwanie: context precision i context recall. Generację: faithfulness i answer relevance.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczona-jest-context-precision",
+      "type": "flashcard",
+      "front": "Jak liczona jest context precision?",
+      "back": "Sędzia ocenia każdy fragment jako przydatny (1) lub nie (0), a wynik to średnia precyzja: `CP = Σ(precision@i · vᵢ) / Σvᵢ`. Premiuje przydatne fragmenty na górze listy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "werdykty-sedziego-dla-trzech-fragmentow-to-0",
+      "type": "quiz",
+      "question": "Werdykty sędziego dla trzech fragmentów to [0, 1, 1]. Ile wynosi context precision?",
+      "options": [
+        "ok. 0.58",
+        "ok. 0.33",
+        "ok. 0.67",
+        "1.00"
+      ],
+      "answer": 0,
+      "explanation": "precision@2 = 1/2, precision@3 = 2/3, a średnia z nich to 0.58.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "werdykty-sedziego-to-1-1-0-ile-wynosi-contex",
+      "type": "quiz",
+      "question": "Werdykty sędziego to [1, 1, 0]. Ile wynosi context precision?",
+      "options": [
+        "ok. 0.67",
+        "ok. 0.58",
+        "1.00",
+        "0.50"
+      ],
+      "answer": 2,
+      "explanation": "Oba przydatne fragmenty są na początku, więc precision@1 = precision@2 = 1.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-context-precision-spada-ze-wzrostem",
+      "type": "flashcard",
+      "front": "Dlaczego context precision spada ze wzrostem k?",
+      "back": "Każdy dodatkowy fragment innego produktu to kolejny werdykt 0, a czasem spóźnione 1. To własność definicji metryki, a nie pogorszenie odpowiedzi.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczona-jest-context-recall",
+      "type": "flashcard",
+      "front": "Jak liczona jest context recall?",
+      "back": "Sędzia dzieli odpowiedź referencyjną na stwierdzenia i sprawdza, ile z nich wynika z kontekstu. Nie zależy od kolejności fragmentów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczona-jest-faithfulness",
+      "type": "flashcard",
+      "front": "Jak liczona jest faithfulness?",
+      "back": "Sędzia dzieli odpowiedź systemu na stwierdzenia i sprawdza, jaki ich odsetek jest poparty kontekstem. To główna metryka antyhalucynacyjna.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "odpowiedz-ma-5-stwierdzen-z-czego-4-sa-popar",
+      "type": "quiz",
+      "question": "Odpowiedź ma 5 stwierdzeń, z czego 4 są poparte kontekstem. Ile wynosi faithfulness?",
+      "options": [
+        "0.40",
+        "1.00",
+        "0.20",
+        "0.80"
+      ],
+      "answer": 3,
+      "explanation": "4/5 = 0.8.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "co-jest-punktem-odniesienia-w-context-recall",
+      "type": "quiz",
+      "question": "Co jest punktem odniesienia w context recall, a co w faithfulness?",
+      "options": [
+        "CR: odpowiedź systemu, F: odpowiedź wzorcowa",
+        "CR: odpowiedź wzorcowa, F: odpowiedź systemu",
+        "CR: odpowiedź systemu, F: pytanie",
+        "CR: pytanie, F: odpowiedź wzorcowa"
+      ],
+      "answer": 1,
+      "explanation": "Context recall dzieli na stwierdzenia odpowiedź referencyjną, a faithfulness odpowiedź systemu. Oba sprawdza się względem kontekstu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jaka-jest-glowna-slepa-plamka-faithfulness",
+      "type": "flashcard",
+      "front": "Jaka jest główna ślepa plamka faithfulness?",
+      "back": "Nie wykrywa odpowiedzi o niewłaściwym produkcie: jeśli fakt jest w kontekście, jest „wierny”. Mierzy ugruntowanie, a nie poprawność.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "faithfulness-rowna-1-0-gwarantuje-poprawna-o",
+      "type": "truefalse",
+      "statement": "Faithfulness równa 1.0 gwarantuje poprawną odpowiedź.",
+      "answer": false,
+      "explanation": "Odpowiedź przepisana z fragmentu o innym produkcie też ma 1.0. Dlatego w RQ4 dodano answer correctness.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jak-liczona-jest-answer-relevance",
+      "type": "flashcard",
+      "front": "Jak liczona jest answer relevance?",
+      "back": "Sędzia generuje z odpowiedzi 3 pytania. Wynik to średni cosinus między nimi a pytaniem oryginalnym, albo 0, gdy odpowiedź jest wymijająca.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jaka-answer-relevance-dostaje-odmowa-odpowie",
+      "type": "quiz",
+      "question": "Jaką answer relevance dostaje odmowa odpowiedzi?",
+      "options": [
+        "Jest pomijana",
+        "0.5",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "Odpowiedź wymijająca dostaje 0, nawet gdy odmowa była słuszna. To artefakt tej metryki.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-dluzsze-odpowiedzi-maja-nizsza-answ",
+      "type": "flashcard",
+      "front": "Dlaczego dłuższe odpowiedzi mają niższą answer relevance?",
+      "back": "Dodatkowe szczegóły sprawiają, że pytania odtworzone z odpowiedzi odbiegają od oryginalnego. Dlatego Claude ma niską AR mimo najwyższej poprawności.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-sedzia-jest-ten-sam-w-calym-badaniu",
+      "type": "flashcard",
+      "front": "Dlaczego sędzia jest ten sam w całym badaniu?",
+      "back": "To stała „linijka”. Gdyby zmieniał się razem z testowanym modelem, nie byłoby wiadomo, czy zmienił się system, czy pomiar.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jakie-modele-tworza-stalego-sedziego",
+      "type": "flashcard",
+      "front": "Jakie modele tworzą stałego sędziego?",
+      "back": "`gpt-4o-mini` (temperatura 0) i `text-embedding-3-small` do answer relevance.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "jaki-blad-techniczny-w-ragas-wykryto-i-napra",
+      "type": "flashcard",
+      "front": "Jaki błąd techniczny w RAGAS wykryto i naprawiono?",
+      "back": "`langchain-openai` po cichu gubił parametr `n=3`, więc answer relevance generowała 1 pytanie zamiast 3. Pomogła opcja `bypass_n=True`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-braki-ocen-nan-w-rq4-byly-grozne",
+      "type": "flashcard",
+      "front": "Dlaczego braki ocen (NaN) w RQ4 były groźne?",
+      "back": "Nie były losowe: częściej wysypywały się długie konteksty. Po uzupełnieniu 137 ocen CP przy k = 10 spadła z 0.878 do 0.866, czyli średnia była zawyżona.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.2"
+        }
+      ]
+    },
+    {
+      "id": "co-mierzy-answer-correctness-i-skad-sie-wzie",
+      "type": "flashcard",
+      "front": "Co mierzy answer correctness i skąd się wzięła?",
+      "back": "Odsetek odpowiedzi z kluczowymi faktami z odpowiedzi referencyjnej (werdykt 0/1). Dodana w RQ4, bo faithfulness nie wykrywa odpowiedzi o złym produkcie, a AR karze długość.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "w-answer-correctness-odmowa-na-pytanie-in-sc",
+      "type": "truefalse",
+      "statement": "W answer correctness odmowa na pytanie in-scope liczy się jako niepoprawna.",
+      "answer": true,
+      "explanation": "System miał odpowiedź w bazie, więc odmowa jest błędem. Tak samo odpowiedź wymijająca.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "co-ocenia-sedzia-zachowania-w-rq5",
+      "type": "flashcard",
+      "front": "Co ocenia sędzia zachowania w RQ5?",
+      "back": "Cztery rzeczy: czy odpowiedź odmawia, czy zachowanie jest zgodne z oczekiwanym, czy są fakty bez poparcia i czy mowa o innym produkcie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "jak-zdefiniowano-hallucination-rate",
+      "type": "flashcard",
+      "front": "Jak zdefiniowano hallucination rate?",
+      "back": "To odsetek odpowiedzi z co najmniej jednym faktem niepopartym kontekstem. Wiedza ogólna modelu też się liczy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-regula-frazowa-wykrywania-odmow-oka",
+      "type": "flashcard",
+      "front": "Dlaczego reguła frazowa wykrywania odmów okazała się zła?",
+      "back": "Częściową odpowiedź („kontekst nie podaje…”) uznawała za odmowę, a odmowę własnymi słowami pomijała. W RQ5 zastąpił ją sędzia LLM.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-auroc-w-rq5",
+      "type": "flashcard",
+      "front": "Co oznacza AUROC w RQ5?",
+      "back": "Prawdopodobieństwo, że losowe pytanie in-scope ma wyższy wynik top-1 niż losowe pytanie spoza korpusu. 0.5 to brak rozdzielenia, 1.0 idealne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-fpr-95-in-scope",
+      "type": "flashcard",
+      "front": "Co oznacza FPR@95% in-scope?",
+      "back": "Ustawiamy próg, który przepuszcza 95% pytań in-scope, i sprawdzamy, jaki odsetek pytań spoza korpusu też go przechodzi. Im mniej, tym lepiej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-nie-uzyto-prostego-false-positive-r",
+      "type": "flashcard",
+      "front": "Dlaczego nie użyto prostego „false positive retrieval rate”?",
+      "back": "Bez progu retriever zawsze zwraca k chunków, a dla pytań spoza korpusu każdy jest zły. Każda strategia miałaby 100%.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "jak-policzono-composite",
+      "type": "flashcard",
+      "front": "Jak policzono composite?",
+      "back": "To zwykła średnia czterech metryk RAGAS: CP, CR, faithfulness i answer relevance, z równymi wagami.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "cp-0-90-cr-1-00-f-0-96-ar-0-94-ile-wynosi-co",
+      "type": "quiz",
+      "question": "CP = 0.90, CR = 1.00, F = 0.96, AR = 0.94. Ile wynosi composite?",
+      "options": [
+        "0.96",
+        "0.95",
+        "0.93",
+        "0.90"
+      ],
+      "answer": 1,
+      "explanation": "(0.90 + 1.00 + 0.96 + 0.94) / 4 = 0.95.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "jaka-slabosc-ma-composite",
+      "type": "flashcard",
+      "front": "Jaką słabość ma composite?",
+      "back": "Dziedziczy artefakty składowych: karze większe k (przez CP) i dłuższe odpowiedzi (przez AR). Dlatego RQ6 ma też widok na correctness.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-latencja-p95",
+      "type": "quiz",
+      "question": "Co oznacza latencja p95?",
+      "options": [
+        "Czas przy 95% obciążenia serwera",
+        "Czas równy 95% wartości maksymalnej",
+        "95% zapytań jest szybszych lub równych",
+        "Średni czas 95 kolejnych zapytań"
+      ],
+      "answer": 2,
+      "explanation": "To 95. percentyl: pokazuje „prawie najgorsze” przypadki, których nie widać w średniej.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7.3–7.7"
+        }
+      ]
+    },
+    {
+      "id": "efekt-czy-szum",
+      "type": "thread",
+      "title": "Efekt czy szum?",
+      "posts": [
+        "Sędzia LLM nie jest w pełni powtarzalny: ta sama konfiguracja daje za drugim razem inny wynik.",
+        "Dlatego porównuję konfiguracje parami, na tych samych pytaniach.",
+        "Bootstrap daje przedział ufności, Wilcoxon p-value, a Holm poprawkę na wiele testów.",
+        "„Istotne” znaczy w pracy: istotne po korekcie Holma."
+      ],
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "na-czym-polega-plan-sparowany-i-po-co-go-uzy",
+      "type": "flashcard",
+      "front": "Na czym polega plan sparowany i po co go użyto?",
+      "back": "Porównuję wyniki obu konfiguracji na tym samym pytaniu. Usuwa to zmienność wynikającą z trudności pytań, więc test jest dużo czulszy.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "jak-dziala-sparowany-bootstrap",
+      "type": "flashcard",
+      "front": "Jak działa sparowany bootstrap?",
+      "back": "Liczę różnicę dla każdego z 300 pytań, 10 000 razy losuję 300 pytań ze zwracaniem i liczę średnią. Percentyle 2.5 i 97.5 tworzą 95% przedział ufności.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "co-losuje-sie-w-sparowanym-bootstrapie-w-tej",
+      "type": "quiz",
+      "question": "Co losuje się w sparowanym bootstrapie w tej pracy?",
+      "options": [
+        "Pytania, ze zwracaniem",
+        "Pytania, bez zwracania",
+        "Konfiguracje, ze zwracaniem",
+        "Werdykty sędziego, niezależnie"
+      ],
+      "answer": 0,
+      "explanation": "Losowane są całe pytania, więc pary wyników zostają razem.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "95-przedzial-ufnosci-roznicy-to-0-002-0-027",
+      "type": "quiz",
+      "question": "95% przedział ufności różnicy to [−0.002, +0.027]. Jaki wniosek?",
+      "options": [
+        "Druga konfiguracja jest lepsza",
+        "Różnica nie jest istotna",
+        "Konfiguracje są identyczne",
+        "Pierwsza konfiguracja jest lepsza"
+      ],
+      "answer": 1,
+      "explanation": "Przedział zawiera 0. To nie dowodzi identyczności, tylko braku wykazanej różnicy. (To Jina vs hybrid w RQ3.)",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "roznica-nieistotna-statystycznie-oznacza-ze",
+      "type": "truefalse",
+      "statement": "„Różnica nieistotna statystycznie” oznacza, że udowodniono brak różnicy.",
+      "answer": false,
+      "explanation": "Oznacza tylko, że jej nie wykazano przy tej próbie. Mały efekt może istnieć.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-test-wilcoxona-a-nie-t-studenta",
+      "type": "flashcard",
+      "front": "Dlaczego test Wilcoxona, a nie t-Studenta?",
+      "back": "Wyniki są ograniczone do [0, 1], często zero-jedynkowe i dalekie od normalności. Wilcoxon opiera się na rangach i nie zakłada rozkładu normalnego.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-glownym-kryterium-jest-bootstrap-a",
+      "type": "flashcard",
+      "front": "Dlaczego głównym kryterium jest bootstrap, a nie Wilcoxon?",
+      "back": "Przy wynikach 0/1 większość par to remisy, przez co Wilcoxon jest konserwatywny. Bootstrap działa wprost na średniej różnicy i pokazuje wielkość efektu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "po-co-korekta-na-wielokrotne-porownania",
+      "type": "flashcard",
+      "front": "Po co korekta na wielokrotne porównania?",
+      "back": "Przy α = 0.05 i 20 testach średnio jeden wyjdzie „istotny” przypadkiem. Korekta ogranicza ryzyko fałszywych odkryć.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "jak-dziala-korekta-holma",
+      "type": "flashcard",
+      "front": "Jak działa korekta Holma?",
+      "back": "Sortuję p-value rosnąco i mnożę: najmniejsze przez m, następne przez m−1 itd., pilnując, by wartości nie malały. Istotne są te poniżej 0.05.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "w-rodzinie-18-testow-najmniejsze-p-0-0002-il",
+      "type": "quiz",
+      "question": "W rodzinie 18 testów najmniejsze p = 0.0002. Ile wynosi p po korekcie Holma?",
+      "options": [
+        "0.0500",
+        "0.0002",
+        "0.0036",
+        "0.0018"
+      ],
+      "answer": 2,
+      "explanation": "18 × 0.0002 = 0.0036, czyli nadal istotne. To 1024 vs 512+10% w context precision (RQ1).",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "najmniejsze-p-w-rodzinie-6-testow-to-0-023-c",
+      "type": "quiz",
+      "question": "Najmniejsze p w rodzinie 6 testów to 0.023. Czy jest istotne po Holmie?",
+      "options": [
+        "Nie, bo 6 × 0.023 > 0.05",
+        "Tak, bo 0.023 / 6 < 0.05",
+        "Tak, bo 0.023 < 0.05",
+        "Nie, bo Holm wymaga p < 0.001"
+      ],
+      "answer": 0,
+      "explanation": "6 × 0.023 = 0.138. Dokładnie tak wypadł late chunking w RQ1.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "co-kontroluje-korekta-holma",
+      "type": "flashcard",
+      "front": "Co kontroluje korekta Holma?",
+      "back": "FWER: prawdopodobieństwo choćby jednego fałszywego odkrycia w rodzinie testów.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "co-to-jest-rodzina-testow-i-jak-ja-ustalano",
+      "type": "flashcard",
+      "front": "Co to jest „rodzina testów” i jak ją ustalano?",
+      "back": "Zaplanowane porównania jednego eksperymentu, np. 10 par modeli × 2 metryki = 20 testów. Definicja jest raz w kodzie (`analysis_spec.py`), a nie dobierana po wynikach.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "jak-duzy-jest-szum-pomiaru-i-skad-to-wiadomo",
+      "type": "flashcard",
+      "front": "Jak duży jest szum pomiaru i skąd to wiadomo?",
+      "back": "Ok. ±1 pp na metrykę RAGAS, ±0.1–0.3 pp na composite. Wiadomo z powtórzeń: baseline każdego RQ to zwycięzca poprzedniego, uruchomiony ponownie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "temperatura-0-gwarantuje-identyczne-odpowied",
+      "type": "truefalse",
+      "statement": "Temperatura 0 gwarantuje identyczne odpowiedzi przy powtórzeniu.",
+      "answer": false,
+      "explanation": "W RQ4 przy powtórce różniło się 12 na 100 odpowiedzi `gpt-4o-mini`.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "kiedy-w-pracy-uzyto-przedzialu-wilsona",
+      "type": "flashcard",
+      "front": "Kiedy w pracy użyto przedziału Wilsona?",
+      "back": "Dla proporcji przy małych próbach, np. poprawne zachowania per typ OOD (n = 50). Przy wartościach bliskich 0 lub 1 jest dokładniejszy niż przybliżenie normalne.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "co-oznacza-p-front-w-rq6",
+      "type": "flashcard",
+      "front": "Co oznacza P(front) w RQ6?",
+      "back": "Odsetek z 1000 resampli pytań, w których konfiguracja leży na froncie Pareto. Wartość 1.0 znaczy, że pozycja na froncie nie jest dziełem szumu.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "dlaczego-prog-bramki-w-rq5-dopasowano-na-pol",
+      "type": "flashcard",
+      "front": "Dlaczego próg bramki w RQ5 dopasowano na połowie pytań?",
+      "back": "Żeby nie testować progu na danych, na których go ustawiono. Druga połowa pokazuje uczciwy wynik.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "ten-sam-retrieval-inny-wynik",
+      "type": "fact",
+      "title": "Ten sam retrieval, inny wynik",
+      "body": "bge-m3 przy k = 5 miał w RQ2 i RQ3 identyczne wyszukiwanie, a faithfulness 0.955 i 0.944. Całą różnicę zrobiło 10 z 300 pytań.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "jak-odpowiesz-skad-wiadomo-ze-to-nie-szum-se",
+      "type": "flashcard",
+      "front": "Jak odpowiesz: „skąd wiadomo, że to nie szum sędziego”?",
+      "back": "Z testów sparowanych, korekty Holma i powtórzeń tej samej konfiguracji, które mierzą szum wprost (ok. ±1 pp). Wnioskuję tylko z różnic, które go przekraczają.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §8"
+        }
+      ]
+    },
+    {
+      "id": "odpowiedz-jest-w-pelni-przepisana-z-fragment",
+      "type": "quiz",
+      "question": "Odpowiedź jest w pełni przepisana z fragmentu o niewłaściwym produkcie. Która metryka tego nie wykryje?",
+      "options": [
+        "Answer correctness",
+        "Recall@1",
+        "Sędzia `wrong_entity`",
+        "Faithfulness"
+      ],
+      "answer": 3,
+      "explanation": "Fakty są w kontekście, więc faithfulness wyniesie 1.0.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "auroc-0-5-dla-wyniku-top-1-oznacza-ze",
+      "type": "quiz",
+      "question": "AUROC = 0.5 dla wyniku top-1 oznacza, że:",
+      "options": [
+        "pytań in-scope i OOD nie da się odróżnić",
+        "połowa odpowiedzi jest poprawna",
+        "próg podobieństwa wynosi 0.5",
+        "połowa pytań OOD jest odrzucana"
+      ],
+      "answer": 0,
+      "explanation": "To wynik losowego zgadywania: wyniki obu grup się nie rozdzielają.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "95-przedzial-ufnosci-roznicy-b-a-to-0-019-0",
+      "type": "quiz",
+      "question": "95% przedział ufności różnicy B − A to [+0.019, +0.056]. Jaki wniosek przed korektą?",
+      "options": [
+        "Różnica jest nieistotna",
+        "B jest istotnie lepsze od A",
+        "A jest istotnie lepsze od B",
+        "Próba jest za mała na wniosek"
+      ],
+      "answer": 1,
+      "explanation": "Cały przedział jest powyżej zera. To różnica 1024 vs 512+10% z RQ1.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "ktora-metryka-nie-wymaga-sedziego-llm",
+      "type": "quiz",
+      "question": "Która metryka nie wymaga sędziego LLM?",
+      "options": [
+        "Faithfulness",
+        "Answer relevance",
+        "MRR@10",
+        "Context recall"
+      ],
+      "answer": 2,
+      "explanation": "MRR liczy się z pozycji właściwego produktu, deterministycznie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "context-recall-nie-zalezy-od-kolejnosci-frag",
+      "type": "truefalse",
+      "statement": "Context recall nie zależy od kolejności fragmentów.",
+      "answer": true,
+      "explanation": "Liczy się tylko to, czy informacja jest w kontekście. Kolejność wpływa na context precision.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "do-porownania-konfiguracji-wystarczy-zestawi",
+      "type": "truefalse",
+      "statement": "Do porównania konfiguracji wystarczy zestawić średnie z 300 pytań.",
+      "answer": false,
+      "explanation": "Same średnie nie mówią, czy różnica przekracza szum. Potrzebny jest test na różnicach per pytanie.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    },
+    {
+      "id": "koszt-sedziego-llm-jest-wliczony-w-koszt-zap",
+      "type": "truefalse",
+      "statement": "Koszt sędziego LLM jest wliczony w koszt zapytania w analizie RQ6.",
+      "answer": false,
+      "explanation": "To koszt pomiaru, a nie systemu, dlatego RQ6 go pomija.",
+      "sources": [
+        {
+          "label": "PRZEWODNIK §7–8 (test)"
+        }
+      ]
+    }
+  ]
+}

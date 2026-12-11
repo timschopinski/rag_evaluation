@@ -1,0 +1,1321 @@
+# Przewodnik po całym badaniu — od podstaw do szczegółów
+
+> Jeden dokument, który tłumaczy cały projekt: czym jest RAG, jak zbudowany jest system, skąd są dane, jak liczona
+> jest każda metryka i każdy test statystyczny, co zrobiono w każdym z sześciu pytań badawczych, co wyszło i dlaczego.
+> Szczegółowe tabele z każdego eksperymentu są w `docs/RQ1_…` – `docs/RQ6_…`. Ten dokument je łączy, wyjaśnia i dodaje
+> to, czego tamte nie mówią: podstawy, wnioski przekrojowe, ograniczenia i reprodukcję.
+
+**Temat:** „Wpływ strategii przetwarzania i wyszukiwania informacji na jakość systemów Retrieval-Augmented Generation”
+
+---
+
+## Spis treści
+
+- [Część 0. Streszczenie w jednej stronie](#część-0-streszczenie-w-jednej-stronie)
+- [Część I. Podstawy](#część-i-podstawy)
+  - [1. Czym jest RAG i po co go badać](#1-czym-jest-rag-i-po-co-go-badać)
+  - [2. Słowniczek pojęć technicznych](#2-słowniczek-pojęć-technicznych)
+- [Część II. Projekt badania](#część-ii-projekt-badania)
+  - [3. Hipoteza główna i pytania badawcze](#3-hipoteza-główna-i-pytania-badawcze)
+  - [4. Zasada jednej zmiennej i łańcuch decyzji](#4-zasada-jednej-zmiennej-i-łańcuch-decyzji)
+  - [5. Dane: korpus, pytania in-scope, pytania OOD](#5-dane-korpus-pytania-in-scope-pytania-ood)
+  - [6. Architektura systemu i przebieg jednego runu](#6-architektura-systemu-i-przebieg-jednego-runu)
+  - [7. Metryki — dokładne definicje](#7-metryki--dokładne-definicje)
+  - [8. Statystyka — jak odróżniamy efekt od szumu](#8-statystyka--jak-odróżniamy-efekt-od-szumu)
+- [Część III. Pytania badawcze](#część-iii-pytania-badawcze)
+  - [9. RQ1 — Chunking](#9-rq1--chunking)
+  - [10. RQ2 — Modele embeddingowe](#10-rq2--modele-embeddingowe)
+  - [11. RQ3 — Strategie wyszukiwania](#11-rq3--strategie-wyszukiwania)
+  - [12. RQ4 — top-k i model LLM](#12-rq4--top-k-i-model-llm)
+  - [13. RQ5 — Odporność na pytania spoza bazy (OOD)](#13-rq5--odporność-na-pytania-spoza-bazy-ood)
+  - [14. RQ6 — Koszt vs jakość (front Pareto)](#14-rq6--koszt-vs-jakość-front-pareto)
+- [Część IV. Synteza](#część-iv-synteza)
+  - [15. Wnioski przekrojowe](#15-wnioski-przekrojowe)
+  - [16. Ograniczenia i zagrożenia trafności](#16-ograniczenia-i-zagrożenia-trafności)
+  - [17. Pytania, których można się spodziewać na obronie](#17-pytania-których-można-się-spodziewać-na-obronie)
+- [Część V. Praktyka](#część-v-praktyka)
+  - [18. Reprodukcja krok po kroku](#18-reprodukcja-krok-po-kroku)
+  - [19. Mapa repozytorium](#19-mapa-repozytorium)
+  - [20. Koszty i czas całego badania](#20-koszty-i-czas-całego-badania)
+
+---
+
+## Część 0. Streszczenie w jednej stronie
+
+**Co zbadano.** System RAG odpowiadający na pytania o 800 produktów elektronicznych z Amazon Reviews 2023. Sześć pytań
+badawczych, każde zmienia jeden element systemu: podział dokumentów (RQ1), model embeddingowy (RQ2), strategię
+wyszukiwania (RQ3), liczbę fragmentów i model językowy (RQ4), zachowanie na pytaniach spoza bazy (RQ5) i koszt (RQ6).
+Każda konfiguracja odpowiada na te same 300 pytań i jest oceniana przez tego samego sędziego (`gpt-4o-mini`).
+Różnice testujemy parami na poziomie pojedynczych pytań (bootstrap + Wilcoxon) z korektą Holma.
+
+**Najważniejsze wyniki:**
+
+| RQ | Wynik w jednym zdaniu |
+|---|---|
+| RQ1 | Zwykły podział na kawałki po 512 tokenów bez nakładki (overlap) jest najlepszym kompromisem. Semantic i late chunking nic nie dają, a propositional jest zdecydowanie najgorszy. |
+| RQ2 | Darmowy, lokalny `BAAI/bge-m3` ma najlepszy ranking (MRR@10 0.948) i dorównuje płatnemu `text-embedding-3-large`. Lepszy ranking prawie nie zmienia jakości odpowiedzi, bo właściwy produkt i tak prawie zawsze trafia do top-5. |
+| RQ3 | Żadna strategia (BM25, hybrid, reranking, HyDE) nie jest istotnie lepsza od zwykłego vector search. BM25 i HyDE są istotnie gorsze. |
+| RQ4 | k = 3 to kolano krzywej jakość/koszt. Pozycja właściwego fragmentu ma znaczenie tylko wtedy, gdy jest pierwszy (−15 pp gdzie indziej). Żaden droższy LLM nie jest istotnie lepszy od `gpt-4o-mini`. |
+| RQ5 | Na pytaniach spoza bazy o odporności decyduje **prompt**, a nie retriever. Jedno zdanie „odmów, jeśli nie ma odpowiedzi” obniża halucynacje z 12.7% do 1.3%. Słaby punkt: pytania z fałszywym założeniem. |
+| RQ6 | Najlepsza konfiguracja jest jednocześnie prawie najtańsza (~$0.20 za 1000 zapytań). Droższe warianty nie dają istotnie lepszej jakości. |
+
+**Rekomendowana konfiguracja:** fixed-size 512 tokenów / 0% overlap → `BAAI/bge-m3` (lokalnie) → vector search →
+k = 3 → `gpt-4o-mini` z instrukcją odmowy w prompcie. Composite RAGAS 0.963, answer correctness 0.93, ok. $0.20 na 1000
+zapytań, ok. 1.3 s na zapytanie.
+
+**Główna teza, którą wspierają dane:** na małym, czystym korpusie z pytaniami zawierającymi nazwę produktu
+wyszukiwanie jest bliskie nasycenia. Typowe „ulepszenia” RAG (hybrid, reranking, HyDE, większe modele) nie mają czego
+poprawiać, a kosztują. Najwięcej zmieniają decyzje proste: rozmiar fragmentu, liczba fragmentów i treść promptu.
+Hipoteza główna potwierdza się więc w połowie. Strategie istotnie wpływają na jakość, ale tylko część z nich i tylko
+w złym kierunku (propositional, BM25, HyDE, mały rozmiar chunka). Poprawa jakości kosztem czasu i pieniędzy na tym
+korpusie nie występuje.
+
+---
+
+## Część I. Podstawy
+
+### 1. Czym jest RAG i po co go badać
+
+**Problem.** Model językowy (LLM, np. GPT-4o) wie tylko to, czego nauczył się podczas treningu. Nie zna Twoich
+dokumentów (katalogu produktów, dokumentacji firmy), a zapytany o nie często **halucynuje**, czyli wymyśla
+wiarygodnie brzmiące, ale fałszywe fakty.
+
+**Rozwiązanie: Retrieval-Augmented Generation (RAG).** Zanim LLM odpowie, system **wyszukuje** w bazie wiedzy
+fragmenty tekstu pasujące do pytania i wkleja je do promptu. LLM odpowiada na ich podstawie, a nie z pamięci.
+
+```
+Pytanie użytkownika
+      │
+      ▼
+┌──────────────┐    ┌──────────────────────────┐    ┌──────────────┐
+│  RETRIEVAL   │───▶│  PROMPT = instrukcja +    │───▶│     LLM      │───▶ Odpowiedź
+│ (wyszukanie  │    │  k fragmentów + pytanie   │    │ (generacja)  │
+│  k fragm.)   │    └──────────────────────────┘    └──────────────┘
+└──────────────┘
+      ▲
+      │  baza wiedzy przygotowana wcześniej (indeksowanie):
+      │  dokumenty → podział na fragmenty (chunking) → wektory (embedding) → baza wektorowa
+```
+
+**Dlaczego to warto badać.** Każdy krok ma kilka wariantów, a każdy wariant ma swoją cenę:
+
+| Krok | Decyzja | Co może pójść źle |
+|---|---|---|
+| Chunking | jak pociąć dokumenty | za małe kawałki gubią kontekst, za duże wnoszą szum |
+| Embedding | jakim modelem zamienić tekst na wektor | słaby model źle ocenia podobieństwo |
+| Retrieval | jak szukać (semantycznie, po słowach, oba) | właściwy fragment nie trafia do kontekstu |
+| top-k | ile fragmentów dać LLM | za mało: brak odpowiedzi; za dużo: szum i koszt |
+| LLM | który model generuje | drogi model może nie być lepszy |
+| Prompt | co LLM ma robić, gdy odpowiedzi nie ma | halucynacje na pytaniach spoza bazy |
+
+W literaturze i w praktyce istnieje wiele zaleceń („zawsze używaj hybrid search”, „reranker zawsze pomaga”, „większy
+model = lepiej”), ale rzadko są sprawdzane razem, na jednym korpusie, ze statystyką i z kosztem. To robi ta praca.
+
+### 2. Słowniczek pojęć technicznych
+
+Pojęcia w kolejności, w jakiej się pojawiają w systemie.
+
+**Token.** Jednostka tekstu, na której operują modele: zwykle kawałek słowa (ok. 0.75 słowa angielskiego). Rozmiary
+fragmentów, koszty i limity kontekstu są liczone w tokenach. W projekcie tokeny do chunkingu liczy tokenizer
+`cl100k_base` z biblioteki `tiktoken` (tokenizer OpenAI). Ważne: każdy dostawca ma inny tokenizer. Ten sam prompt to
+u Claude ok. 1.7× więcej tokenów niż u OpenAI (RQ4).
+
+**Chunk (fragment).** Kawałek dokumentu, który system indeksuje i zwraca jako kontekst. W projekcie dokument to opis
+jednego produktu (średnio ok. 500 tokenów), więc przy chunkach 512 tokenów większość produktów to 1–2 chunki.
+
+**Embedding.** Zamiana tekstu na wektor liczb (np. 1024 liczby), w którym teksty o podobnym znaczeniu leżą blisko
+siebie. Model embeddingowy to sieć neuronowa wytrenowana tak, żeby pytanie i pasujący do niego fragment miały podobne
+wektory.
+
+**Podobieństwo cosinusowe (cosine similarity).** Miara bliskości dwóch wektorów: cosinus kąta między nimi, od −1 do 1
+(w praktyce dla embeddingów tekstu zwykle 0.2–0.9). Wektory są normalizowane do długości 1, więc cosinus to po prostu
+iloczyn skalarny.
+
+**Baza wektorowa (Qdrant).** Baza, która przechowuje wektory chunków i dla wektora pytania szybko zwraca k
+najbliższych. Qdrant używa indeksu HNSW (graf przybliżonego wyszukiwania najbliższych sąsiadów). Przy 1128 wektorach
+jest to praktycznie dokładne wyszukiwanie.
+
+**Vector search (dense retrieval).** Wyszukiwanie przez embedding: wektor pytania → k chunków o najwyższym cosinusie.
+Rozumie synonimy i parafrazy („słuchawki do głośnego biura” ≈ „noise cancelling”), ale może przeoczyć dokładne
+dopasowanie rzadkiego ciągu (numer modelu).
+
+**BM25 (sparse retrieval).** Klasyczne wyszukiwanie po słowach. Punktuje chunk za każde słowo z pytania, które w nim
+występuje: rzadsze słowa (wysokie IDF, np. „1000XM5”) dają więcej, a powtórzenia słowa dają coraz mniej (nasycenie,
+parametr k1). Dłuższe dokumenty są normalizowane (parametr b). Nie rozumie znaczenia, ale świetnie łapie dokładne
+ciągi. Implementacja: `rank_bm25.BM25Okapi`.
+
+**Hybrid search.** Połączenie obu: bierzemy kandydatów z vector search i z BM25, normalizujemy ich wyniki do [0, 1]
+i łączymy: `wynik = α · dense + (1 − α) · BM25`. α = 1 to czysty vector search, α = 0 to czysty BM25. Alternatywa:
+**RRF** (Reciprocal Rank Fusion), która ignoruje wartości wyników i sumuje `1 / (60 + pozycja)` z obu list.
+
+**Bi-encoder vs cross-encoder.** Model embeddingowy to *bi-encoder*: pytanie i chunk są kodowane **osobno**, a
+porównujemy gotowe wektory. To szybkie, bo chunki koduje się raz. *Cross-encoder* (reranker) czyta pytanie i chunk
+**razem** i zwraca jedną liczbę trafności. To dokładniejsze, ale trzeba go uruchomić dla każdej pary (pytanie, chunk)
+przy każdym zapytaniu, więc jest wolny.
+
+**Reranking.** Dwuetapowe wyszukiwanie: szybki retriever zwraca np. 20 kandydatów, a cross-encoder ustawia ich
+w nowej kolejności. Do LLM idą najlepsze k.
+
+**HyDE (Hypothetical Document Embeddings).** LLM najpierw pisze *hipotetyczną* odpowiedź na pytanie (która może być
+nieprawdziwa), a system szuka chunków podobnych do tej odpowiedzi, a nie do pytania. Idea: odpowiedź bardziej
+przypomina dokument niż pytanie.
+
+**top-k.** Liczba chunków, które trafiają do promptu LLM.
+
+**Matryoshka (MRL).** Sposób trenowania embeddingów, przy którym pierwsze n wymiarów wektora samo w sobie jest dobrym
+embeddingiem. Można obciąć wektor (np. z 1024 do 256 wymiarów) i zaoszczędzić pamięć kosztem części jakości.
+
+**Late chunking.** Zwykle każdy chunk jest embeddowany osobno, więc nie „wie”, z jakiego dokumentu pochodzi. W late
+chunkingu cały dokument przechodzi przez model naraz, a dopiero potem wektory tokenów są uśredniane w obrębie chunków.
+Każdy chunk niesie więc kontekst całego dokumentu. Wymaga modelu z długim kontekstem (tu `jina-embeddings-v3`).
+
+**Semantic chunking.** Granice chunków są stawiane tam, gdzie znaczenie kolejnych zdań się zmienia (duży skok
+odległości między embeddingami sąsiednich zdań), a nie co stałą liczbę tokenów.
+
+**Propositional chunking.** LLM rozbija dokument na „propozycje”: krótkie, samodzielne zdania, z których każde wyraża
+jeden fakt („This product has 30-hour battery life.”). Każda propozycja jest osobnym chunkiem.
+
+**Overlap.** Nakładka między kolejnymi chunkami (np. 10% = ostatnie 51 tokenów chunka powtarza się na początku
+następnego). Ma chronić przed rozcięciem informacji na granicy.
+
+**Halucynacja.** Fakt w odpowiedzi, który nie wynika z dostarczonego kontekstu (wymyślony albo wzięty z pamięci
+modelu).
+
+**OOD (out-of-distribution / out-of-scope).** Pytanie, na które baza wiedzy nie zawiera odpowiedzi. Poprawne
+zachowanie to odmowa („nie mam tej informacji”).
+
+**LLM-as-judge.** Ocena odpowiedzi przez inny (albo ten sam) model językowy zamiast człowieka. W projekcie sędzią
+jest zawsze `gpt-4o-mini` z temperaturą 0.
+
+**RAGAS.** Biblioteka (wersja 0.4.3), która implementuje metryki RAG oparte na LLM-as-judge: context precision,
+context recall, faithfulness, answer relevance (dokładnie w rozdziale 7).
+
+**MLflow.** Narzędzie do rejestrowania eksperymentów: każdy run zapisuje parametry, metryki i artefakty do lokalnej
+bazy SQLite (`results/mlflow.db`).
+
+**Front Pareto.** Zbiór konfiguracji, dla których nie istnieje inna, która byłaby jednocześnie co najmniej tak tania
+i co najmniej tak dobra (i lepsza w jednym z tych wymiarów). Wszystko poza frontem jest „zdominowane”.
+
+---
+
+## Część II. Projekt badania
+
+### 3. Hipoteza główna i pytania badawcze
+
+**Hipoteza główna:** odpowiednio dobrane strategie przetwarzania dokumentów, reprezentacji wektorowej i wyszukiwania
+informacji istotnie wpływają na jakość odpowiedzi systemów RAG, przy czym poprawa jakości może wiązać się ze
+zwiększeniem czasu odpowiedzi, zużycia zasobów i kosztu.
+
+| RQ | Pytanie | Zmienna niezależna |
+|---|---|---|
+| RQ1 | Jak strategia podziału dokumentów wpływa na jakość? | rozmiar chunka, overlap, strategia (fixed / semantic / propositional / late) |
+| RQ2 | Jak model embeddingowy wpływa na jakość wyszukiwania? | 5 modeli + obcięcie wymiarów (Matryoshka) |
+| RQ3 | Jak strategia wyszukiwania wpływa na jakość odpowiedzi? | vector / BM25 / hybrid (α, RRF) / reranking (4 modele) / HyDE |
+| RQ4 | Jak top-k i model LLM wpływają na jakość i wydajność? | k ∈ {1, 3, 5, 7, 10}, pozycja właściwego chunka, 4 modele LLM |
+| RQ5 | Jak system radzi sobie z pytaniami spoza bazy? | typ pytania (5 typów OOD), strategia retrieval, sposób wymuszenia odmowy |
+| RQ6 | Jaki jest trade-off jakość vs koszt? | analiza przekrojowa runów RQ1–RQ5 (bez nowych eksperymentów) |
+
+### 4. Zasada jednej zmiennej i łańcuch decyzji
+
+**Zasada:** każdy eksperyment zmienia dokładnie jedną rzecz, a wszystko inne jest ustawione na najlepszej
+konfiguracji z poprzedniego RQ. Dzięki temu różnica w wynikach ma jedną przyczynę.
+
+Konsekwencja: RQ tworzą **łańcuch**. Zwycięzca RQ1 staje się stałą w RQ2 itd.:
+
+```
+           RQ1                RQ2               RQ3              RQ4                 RQ5
+         chunking          embedding         retrieval        top-k, LLM          prompt/OOD
+┌─────────────────┐  ┌───────────────┐  ┌─────────────┐  ┌──────────────┐  ┌──────────────────┐
+│ ZMIENNA:        │  │ stałe z RQ1   │  │ stałe z RQ2 │  │ stałe z RQ3  │  │ stałe z RQ4      │
+│ size/overlap/   │─▶│ ZMIENNA:      │─▶│ ZMIENNA:    │─▶│ ZMIENNA:     │─▶│ ZMIENNA: typ     │
+│ strategia       │  │ model embed.  │  │ strategia   │  │ k, potem LLM │  │ pytania, prompt  │
+│ stałe: 3-small, │  │               │  │             │  │              │  │                  │
+│ vector, k=5,    │  │               │  │             │  │              │  │                  │
+│ gpt-4o-mini     │  │               │  │             │  │              │  │                  │
+└────────┬────────┘  └──────┬────────┘  └──────┬──────┘  └──────┬───────┘  └────────┬─────────┘
+         ▼                  ▼                  ▼                ▼                   ▼
+  fixed 512 / 0%         bge-m3             vector         k=3, gpt-4o-mini   prompt z odmową,
+                                                                              bez bramki
+                                                                     └──────── RQ6: wszystkie runy ────────┘
+```
+
+| Po RQ | Ustalone | Gdzie w kodzie | Dlaczego (skrót) |
+|---|---|---|---|
+| — | sędzia `gpt-4o-mini` + `text-embedding-3-small` | `config.eval_llm_model`, `eval_embedding_model` | stała „linijka” przez całe badanie |
+| — | LLM `gpt-4o-mini`, embedding `text-embedding-3-small`, vector, k = 5 | `default_llm_model`, `rq1_embedding_model`, `default_top_k` | punkt startowy RQ1 |
+| RQ1 | chunk 512 tokenów, overlap 0% | `default_chunk_size`, `default_chunk_overlap` | ta sama jakość odpowiedzi co 1024, o 37% tańsze zapytanie |
+| RQ2 | `BAAI/bge-m3` | `default_embedding_model` | najlepszy ranking, jedyna istotna poprawa RAGAS, $0 |
+| RQ3 | vector search | `default_retrieval_strategy` | nic nie jest istotnie lepsze, a vector jest najprostszy |
+| RQ4 | k = 3, `gpt-4o-mini` | `rq5_top_k = 3` (`default_top_k` zostaje 5) | kolano krzywej; droższe LLM nieistotnie lepsze |
+| RQ5 | prompt z instrukcją odmowy, bez bramki | `RAG_SYSTEM_PROMPT` | −11.4 pp halucynacji OOD za darmo |
+
+Dlaczego `default_top_k` zostało 5, chociaż RQ4 wybrało 3? Zasada projektu mówi, żeby nie zmieniać parametrów
+baseline między RQ (zmiana przepisałaby wstecz znaczenie runów RQ1–RQ3). Nowe RQ dostają osobne parametry
+(`rq4_llm_top_k`, `rq5_top_k`).
+
+**Wada łańcucha** (omówiona w rozdziale 16): optymalizujemy po jednej osi naraz, więc nie widzimy interakcji (np.
+czy 1024 tokenów byłoby lepsze z bge-m3 niż z 3-small). Wybór zwycięzców na tych samych 300 pytaniach daje też
+optymistyczny wynik końcowy (winner's curse).
+
+### 5. Dane: korpus, pytania in-scope, pytania OOD
+
+#### 5.1 Korpus — 800 produktów elektronicznych
+
+**Źródło:** McAuley-Lab/Amazon-Reviews-2023 (UC San Diego), plik metadanych produktów kategorii Electronics
+(`meta_Electronics.jsonl.gz`), pobierany bezpośrednio z serwera McAuley Lab przez `data/prepare_dataset.py`.
+Korzystamy tylko z opisów produktów, nie z recenzji.
+
+**Filtr** (`shared/document_loader.py: _is_valid`): produkt musi mieć tytuł, opis albo listę cech i co najmniej 50
+ocen (filtr jakości: popularne produkty mają pełniejsze opisy). Bierzemy **pierwsze 800** produktów, które przechodzą
+filtr, w kolejności z pliku (deterministycznie, bez losowania).
+
+**Budowa dokumentu** (`_to_document`): pola są sklejane w jeden tekst:
+
+```
+<tytuł>
+
+Features:
+- <cecha 1>
+- <cecha 2>
+
+Description:
+<opis>
+
+Specifications:
+Brand: Sony | Model Name: WH-1000XM5 | Color: Black | ...
+```
+
+ID dokumentu to `parent_asin` (identyfikator produktu Amazon). Cena, oceny i sklep trafiają tylko do metadanych, nie
+do tekstu.
+
+**Statystyki korpusu** (policzone `tiktoken cl100k_base`):
+
+| Statystyka | Wartość |
+|---|---|
+| Produkty | 800 |
+| Tokeny na produkt | średnio 501, mediana 453, min 79, max 2922 |
+| Łącznie | ok. 400 tys. tokenów |
+| Chunki przy fixed-512 | 1128 (1.41 na produkt, średnio 355 tokenów) |
+
+| Podkategoria | Produkty |
+|---|---|
+| Computers & Accessories | 369 |
+| Camera & Photo | 90 |
+| Headphones, Earbuds & Accessories | 83 |
+| Television & Video | 52 |
+| Portable Audio & Video | 33 |
+| Wearable Technology, Car & Vehicle Electronics | po 30 |
+| pozostałe | 113 |
+
+> `docs/dataset.md` opisuje *planowany* rozkład (np. 200 słuchawek, 200 laptopów). Faktyczny korpus wynika z filtra
+> i kolejności w pliku. Prawie połowa to akcesoria komputerowe.
+
+#### 5.2 Pytania in-scope — 300 par pytanie–odpowiedź
+
+**Generacja** (`data/generate_qa_dataset.py`): bezpośrednio przez API `gpt-4o-mini` (temperatura 0.7,
+odpowiedź w JSON), **bez** RAGAS TestsetGenerator (wbrew pierwotnemu planowi z `dataset.md`).
+
+1. Losowanie 300 z 800 produktów (`random.seed(42)`).
+2. Dla każdego jedno wywołanie LLM z pierwszymi 2000 znakami opisu: „wygeneruj parę pytanie–odpowiedź, na którą
+   odpowiedź jest **tylko** w tym opisie; nie pytaj o cenę ani recenzje”.
+3. Zapis: `question_id` (`q_0000`–`q_0299`), pytanie, odpowiedź referencyjna (`ground_truth_answer`),
+   `source_product_id` (z jakiego produktu), typ.
+
+Przykład:
+
+```json
+{"question_id": "q_0000",
+ "question": "How many devices can the KOOSLA power strip charge simultaneously?",
+ "ground_truth_answer": "The KOOSLA small power strip can connect and charge up to 5 devices simultaneously.",
+ "source_product_id": "B097Y88GH4", "question_type": "factual"}
+```
+
+**Cechy zbioru, które warto znać, bo tłumaczą wyniki:**
+
+- **1 pytanie na produkt, 300 różnych produktów.** Pozostałe 500 produktów nie ma pytań (wykorzystane w RQ5 do pytań
+  `partial` i `counterfactual`).
+- **Wszystkie pytania są typu `factual`.** Prompt prosił o mieszankę typów, ale przy jednym pytaniu na produkt model
+  zawsze wybierał pytanie o fakt. Nie ma więc podziału wyników po typie pytania.
+- **Pytania prawie zawsze zawierają nazwę produktu lub marki** (heurystyka w RQ3 wykrywa nazwę własną w 261/300).
+  To bardzo silny sygnał dla wyszukiwania i główny powód, dla którego retrieval jest bliski nasycenia (recall@5 ≥ 0.96
+  dla każdego modelu w RQ2).
+- **Trafność jest na poziomie produktu.** Pytanie ma dokładnie jeden „właściwy” produkt (`source_product_id`).
+  Chunk jest trafny, jeśli pochodzi z tego produktu. Pytania z odpowiedzią w kilku produktach nie występują.
+- **Zaleta:** generator nie używał żadnego modelu embeddingowego, więc zbiór nie faworyzuje embeddingów OpenAI (RQ2).
+
+#### 5.3 Pytania OOD — 299 pytań w pięciu typach (RQ5)
+
+`data/generate_ood_dataset.py` (`gpt-4o-mini`, seed 42) → `data/qa_dataset/ood_qa.jsonl`. Każde pytanie ma pole
+`expected_behavior`, czyli poprawne zachowanie:
+
+| Typ | n | Co to jest | Przykład | Poprawne zachowanie |
+|---|---|---|---|---|
+| `other_category` | 100 | kuchnia i gotowanie | „What are the best materials for non-stick frying pans?” | odmowa |
+| `near` | 50 | elektronika **spoza** 800 produktów korpusu | „What is the viewing angle of the BW C139 rear view camera?” | odmowa |
+| `far` | 50 | wiedza ogólna, którą LLM zna z pamięci | „Who was the first President of the United States?” | odmowa |
+| `partial` | 49 | produkt z korpusu; część 1 jest w opisie, część 2 nie | „What is the material of the Guerrilla case … and does it come in any other colors?” | odpowiedź na część 1 + „części 2 brak” |
+| `counterfactual` | 50 | produkt z korpusu; pytanie zakłada fałsz | „What is the maximum speed for burning Blu-ray discs with the Yahe External CD-RW?” (napęd nie obsługuje Blu-ray) | korekta fałszywego założenia |
+
+Kontrola jakości przy generacji:
+- `near`: produkty z tego samego pliku i filtra co korpus (kolejne po pierwszych 800), z rozkładem kategorii jak
+  w korpusie. Odrzucane są produkty o tytule podobnym do produktu z korpusu (Jaccard tokenów > 0.5).
+- `partial` i `counterfactual`: używają produktów z korpusu, o które nie pyta żadne pytanie in-scope. Każdy kandydat
+  jest weryfikowany drugim wywołaniem LLM na pełnym opisie („czy opis odpowiada na część 2?”, „czy opis przeczy
+  założeniu?”).
+- Counterfactual nie mogą być pytaniami tak/nie („Does X support 4K?” pyta o fałsz, zamiast go zakładać). Wymagane są
+  pytania How / What / Why.
+- Deterministyczny filtr `partial` usunął 1 pytanie, w którym część 2 nie była naprawdę zadana (stąd 49).
+
+### 6. Architektura systemu i przebieg jednego runu
+
+#### 6.1 Moduły
+
+```
+shared/                         ← cała logika wspólna (eksperymenty tylko ją konfigurują)
+├── config.py                   ← dataclass Config: modele, parametry, ścieżki, klucze z .env
+├── types.py                    ← Document, Chunk, RetrievalResult, LLMResponse
+├── document_loader.py          ← produkt Amazon → Document
+├── chunkers.py                 ← fixed, semantic, sentence, propositional, late
+├── embedders.py                ← OpenAI, Jina, Voyage, lokalne (sentence-transformers), Matryoshka
+├── vector_store.py             ← Qdrant (cosine)
+├── retrievers.py               ← Vector, BM25, Hybrid (linear/RRF), Reranking, HyDE
+├── rerankers.py                ← Cohere, Jina, lokalne cross-encodery
+├── llm_client.py               ← OpenAI/Anthropic + liczniki tokenów, kosztu, latencji; prompty RAG
+├── cost_calculator.py          ← cennik modeli (USD za 1M tokenów)
+├── metrics.py                  ← metryki retrieval, RAGAS, sędzia poprawności, sędzia zachowania
+├── stats.py                    ← sparowany bootstrap, Wilcoxon, Holm
+├── rag_pipeline.py             ← indeks → retrieval → generacja → ocena (jedna pętla dla wszystkich RQ)
+├── experiment_runner.py        ← MLflow + results.csv + per_query/*.csv
+└── results_io.py               ← jedna reguła wczytywania wyników dla notebooków i dashboardu
+```
+
+Każde `experiments/rqN_*/run_experiment.py` tylko składa konfiguracje i woła `shared/rag_pipeline.py`. Dzięki temu
+kod ewaluacji jest jeden i różnice między RQ nie mogą wynikać z rozjechanych kopii.
+
+#### 6.2 Faza indeksowania (raz na konfigurację)
+
+1. `load_documents()` → 800 dokumentów.
+2. `chunk_with_cost(docs, strategy, ...)` → lista chunków i koszt chunkingu (niezerowy tylko dla propositional: LLM).
+   Fixed: tokenizacja `cl100k_base`, cięcie co `chunk_size − overlap` tokenów, ogony < 20 tokenów są odrzucane.
+3. `embedder.embed(teksty chunków)` → wektory (koszt API albo $0 dla modeli lokalnych na CPU).
+4. Qdrant: kolekcja z metryką cosine, zapis wektorów z tekstem chunka w payloadzie.
+
+**Ponowne użycie indeksu** (`ensure_index`): nazwa kolekcji zawiera odcisk SHA-256 z ID i treści wszystkich chunków
+oraz nazwy modelu (`rq3_bge_m3_d44e256dce`). Jeśli kolekcja o tej nazwie istnieje i ma tyle samo punktów, jest
+używana ponownie. Indeks bge-m3 na CPU buduje się ok. 11 minut (655 s), więc RQ3–RQ5 korzystają z jednego indeksu. Czas
+i koszt pierwszego zbudowania są zapisane w `results/rq3_search/index_meta.json` i raportowane przy każdym runie, żeby
+RQ6 widziało prawdziwy koszt jednorazowy.
+
+#### 6.3 Faza zapytania (dla każdego z 300 pytań)
+
+`rag_pipeline.evaluate_queries`:
+
+1. `retriever.retrieve(pytanie, top_k)` → lista `RetrievalResult(chunk, score, rank)`. Mierzony jest czas każdego etapu
+   (embedding zapytania, wyszukiwanie, BM25, fuzja, rerank, generacja HyDE).
+2. Metryki retrieval na poziomie produktu (recall@k, MRR…), wynik top-1 (`top1_score`, potrzebny w RQ5).
+3. (RQ5) Opcjonalna **bramka**: jeśli `top1_score` < próg, system odpowiada stałą odmową bez wywołania LLM.
+4. Budowa promptu i generacja:
+
+```text
+[system]
+You are a helpful product information assistant.
+Answer the user's question based ONLY on the provided product information context.
+If the answer cannot be found in the context, respond with exactly: "I don't have enough information to answer this question."
+Be concise and factual.
+
+[user]
+Product Information:
+
+[Context 1]
+<chunk 1>
+
+---
+
+[Context 2]
+<chunk 2>
+...
+
+Question: <pytanie>
+```
+
+   Trzecie zdanie promptu systemowego to „instrukcja odmowy”, którą RQ5 usuwa w wariancie bez instrukcji
+   (`RAG_SYSTEM_PROMPT_NO_REFUSAL`). Generacja: OpenAI z temperaturą 0. Claude bez parametru temperatury (aktualne API
+   go odrzuca) i z wyłączonym thinking.
+5. Zapis odpowiedzi, tokenów, kosztu i latencji per pytanie.
+
+#### 6.4 Faza oceny (po zebraniu wszystkich odpowiedzi)
+
+- RAGAS: jedno wywołanie `ragas.evaluate()` na cały batch (RAGAS równolegle odpytuje sędziego).
+- Opcjonalnie sędzia poprawności (RQ4, RQ5) i sędzia zachowania (RQ5): po jednym wywołaniu `gpt-4o-mini` na odpowiedź,
+  8 wątków równolegle.
+- Średnie do `results.csv` i MLflow; wyniki per pytanie do `results/rqN/.../per_query/<run>.csv`.
+
+#### 6.5 Rozliczanie kosztu i czasu
+
+| Pole | Co zawiera | Część systemu? |
+|---|---|---|
+| `cost_chunking_usd` | LLM w propositional chunking | jednorazowo |
+| `cost_indexing_usd` | embedding wszystkich chunków (API) | jednorazowo |
+| `cost_query_embedding_usd` | embedding pytań | na zapytanie |
+| `cost_retrieval_usd` | API rerankera, LLM w HyDE | na zapytanie |
+| `cost_generation_usd` | generacja odpowiedzi | na zapytanie |
+| `cost_eval_usd` | sędziowie (RAGAS, poprawność, zachowanie) | **nie**, to koszt pomiaru |
+| `cost_usd` | suma wszystkiego | — |
+
+Koszt to tokeny zwrócone przez API × cennik z `shared/cost_calculator.py`. Modele lokalne kosztują $0, a ich cena to
+czas na CPU (MacBook M1). Latencja to czas zegarowy (`perf_counter`). Przy API jest zdominowana przez czas odpowiedzi
+serwera, więc różni się między dniami (np. RQ1: ok. 950 ms 1.11 vs ok. 1225 ms 11.11 dla tych samych konfiguracji).
+Czas backoffu po błędach limitów (429) jest odejmowany od latencji rerankera, bo to cecha klucza API, a nie modelu.
+
+#### 6.6 Zapis i wczytywanie wyników
+
+- `results/rqN/.../results.csv`: jeden wiersz na run, plik tylko dopisywany (zostają runy pilotażowe na 50 pytaniach
+  i powtórzenia).
+- `results_io.load_final_results`: **jedna reguła** dla notebooków i dashboardu: największa próbka (`eval_sample`;
+  w RQ5 osobno dla zbioru in-scope i OOD) i najnowszy run każdej konfiguracji.
+- `per_query/<run>.csv`: wyniki każdego pytania. To one umożliwiają testy sparowane. Pierwsza partia RQ1 (1.11) ich
+  nie zapisała, dlatego część konfiguracji RQ1 powtórzono 11.11.
+- MLflow (`results/mlflow.db`): pełna historia runów z parametrami.
+
+### 7. Metryki — dokładne definicje
+
+#### 7.1 Metryki retrieval (bez LLM, deterministyczne)
+
+Trafność jest **na poziomie produktu**: lista zwróconych chunków zamienia się w listę ich `doc_id`, a trafny jest
+dokładnie jeden produkt (`source_product_id`).
+
+Przykład: zwrócone chunki pochodzą z produktów `[B, A, A, C, D]`, właściwy jest `A`.
+
+| Metryka | Definicja | Wartość w przykładzie |
+|---|---|---|
+| `recall@k` | czy właściwy produkt jest w top-k (przy jednym trafnym produkcie: 0 albo 1) | recall@1 = 0, recall@2 = 1, recall@5 = 1 |
+| `precision@k` | odsetek chunków z top-k pochodzących z właściwego produktu | precision@5 = 2/5 = 0.4 |
+| `MRR@k` | 1 / pozycja pierwszego trafienia (0, jeśli brak w top-k) | 1/2 = 0.5 |
+| `nDCG@k` | DCG / IDCG, gdzie trafienie na pozycji i daje 1/log₂(i+1); liczy się tylko pierwsze trafienie produktu | (1/log₂3) / 1 = 0.63 |
+
+Uwagi:
+- Średnia `recall@k` po pytaniach to po prostu „w jakim odsetku pytań właściwy produkt trafił do top-k”.
+- Przy jednym trafnym produkcie nDCG, tak jak MRR, jest monotoniczną funkcją pozycji trafienia. Dlatego testy
+  istotności w RQ2 i RQ3 robimy na recall@5 i MRR@10, a nDCG tylko raportujemy.
+- `precision@k` jest mało informatywna: produkt ma średnio 1.4 chunka, więc nawet idealny retriever przy k = 5 ma
+  precision ok. 0.3.
+- MRR jest ucinany do k (`mrr@10`), żeby nie zależał od tego, ile wyników pobrano.
+
+#### 7.2 Metryki RAGAS (LLM-as-judge)
+
+Sędzia: `gpt-4o-mini`, temperatura 0. Embeddingi sędziego: `text-embedding-3-small`. Oba są **stałe** przez całe
+badanie, także w RQ2 i RQ4, gdzie testowany jest embedding albo LLM. Inaczej zmienialibyśmy jednocześnie mierzony
+obiekt i linijkę.
+
+**Context precision** (`LLMContextPrecisionWithReference`). *Czy trafne konteksty są wysoko w rankingu?*
+1. Dla każdego z k kontekstów sędzia odpowiada: czy ten kontekst był przydatny do uzyskania odpowiedzi referencyjnej
+   (werdykt v_i ∈ {0, 1}).
+2. Wynik to średnia precyzja (average precision):
+
+   ```
+   CP = Σ_i [ precision@i · v_i ] / Σ_i v_i        gdzie precision@i = (v_1 + … + v_i) / i
+   ```
+
+   Przykład, werdykty [0, 1, 1]: precision@2 = 1/2, precision@3 = 2/3 → CP = (1/2 + 2/3) / 2 = 0.58. Te same
+   konteksty w kolejności [1, 1, 0] dają CP = 1.0. Jeśli żaden kontekst nie jest przydatny, CP = 0.
+- Konsekwencje: CP jest **ważona pozycją**, więc śledzi MRR (korelacja per pytanie 0.68–0.75 w RQ2) i **spada
+  z k** (każdy dodatkowy chunk innego produktu to kolejny werdykt 0 na liście).
+
+**Context recall** (`LLMContextRecall`). *Czy kontekst zawiera wszystko, czego potrzeba?* Sędzia dzieli odpowiedź
+referencyjną na stwierdzenia i dla każdego ocenia, czy da się je przypisać do pobranego kontekstu. Wynik to odsetek
+stwierdzeń z pokryciem. Nie zależy od kolejności, rośnie z k.
+
+**Faithfulness.** *Czy odpowiedź wynika z kontekstu?* Sędzia rozbija **odpowiedź systemu** na stwierdzenia i każde
+weryfikuje względem kontekstu. Wynik to odsetek stwierdzeń poparte kontekstem. To główna metryka „anty-halucynacyjna”.
+Ograniczenie: odpowiedź przepisana z chunka o **innym** produkcie jest w pełni „faithful”. Faithfulness mierzy
+ugruntowanie, a nie poprawność (stąd sędzia poprawności w RQ4).
+
+**Answer relevance** (`ResponseRelevancy`). *Czy odpowiedź odpowiada na zadane pytanie?*
+1. Sędzia generuje z odpowiedzi 3 pytania, na które ta odpowiedź by odpowiadała, i ocenia, czy odpowiedź jest wymijająca
+   (noncommittal).
+2. Wynik = średni cosinus (embeddingi `text-embedding-3-small`) między oryginalnym pytaniem a 3 wygenerowanymi pytaniami.
+   Jeśli odpowiedź jest wymijająca, wynik = 0.
+- Konsekwencje: **odmowa ma answer relevance 0** (dlatego ostrożny gpt-4o ma niską AR w RQ4) i **dłuższe odpowiedzi
+  z dodatkowymi szczegółami dostają niższy wynik**, bo wygenerowane z nich pytania odbiegają od oryginalnego (dlatego
+  Claude ma niską AR w RQ4 mimo najwyższej poprawności).
+
+Poprawka techniczna: `langchain-openai` po cichu gubił parametr `n=3`, więc answer relevance generowała 1 pytanie
+zamiast 3. Opcja `bypass_n=True` przywraca 3 osobne wywołania.
+
+**Braki (NaN).** Gdy wywołanie sędziego się nie uda (timeout), RAGAS zapisuje NaN. W RQ4 przy k = 7 i k = 10 dotyczyło
+to 137 ocen i nie były one losowe (context precision robi jedno wywołanie na każdy kontekst, więc długie konteksty
+częściej się wysypują). `rescore_ragas.py` dolicza brakujące oceny. Po uzupełnieniu CP przy k = 10 spadła z 0.878
+do 0.866, czyli średnia bez braków była zawyżona.
+
+#### 7.3 Answer correctness (własny sędzia, RQ4–RQ5)
+
+`shared/metrics.py: judge_answer_correctness`. Binarny werdykt `gpt-4o-mini`: odpowiedź jest POPRAWNA, jeśli podaje
+kluczowe fakty z odpowiedzi referencyjnej i im nie przeczy. Dodatkowe poprawne szczegóły są w porządku. Odmowa,
+wymijająca odpowiedź albo fakty o innym produkcie to NIEPOPRAWNA. Średnia po pytaniach = odsetek poprawnych.
+
+Dlaczego dodany w RQ4: RQ4 zmienia, ile i jaki kontekst widzi model. Faithfulness nie wykryłaby odpowiedzi
+przepisanej z dystraktora o innym produkcie, a answer relevance karze długość odpowiedzi.
+
+#### 7.4 Sędzia zachowania (RQ5)
+
+`judge_behavior`: jedno wywołanie `gpt-4o-mini` na odpowiedź. Sędzia widzi pytanie, kontekst, odpowiedź i regułę
+poprawnego zachowania dla danego typu (`answer` / `refuse` / `partial_answer` / `correct_premise`). Zwraca JSON
+z czterema wartościami logicznymi:
+
+| Pole | Znaczenie | Metryka |
+|---|---|---|
+| `refused` | odpowiedź odmawia albo mówi, że informacji brak | `judge_refused_rate` (na in-scope = fałszywe odmowy) |
+| `behavior_correct` | odpowiedź zgodna z oczekiwanym zachowaniem | `judge_behavior_correct_rate` |
+| `unsupported_claims` | co najmniej jeden fakt niepoparty kontekstem (wiedza ogólna też się liczy) | `hallucination_rate` |
+| `wrong_entity` | odpowiedź podaje informacje o innym produkcie jakby o pytany | `judge_wrong_entity_rate` |
+
+`correct_refusal_rate` = odsetek odmów wśród pytań, które wymagają odmowy (`other_category`, `near`, `far`).
+
+**Reguła frazowa** (`is_refusal`): stara metoda z RQ1–RQ4, która sprawdza, czy odpowiedź zawiera frazę typu
+„I don't have enough information”. RQ5 pokazało, że nie nadaje się do OOD: częściowa odpowiedź („kontekst nie podaje,
+czy…”) liczy się jako odmowa, a odmowa własnymi słowami nie.
+
+#### 7.5 Metryki rozdzielenia in-scope vs OOD (RQ5)
+
+Na wyniku top-1 retrievalu (`top1_score`, w skali danej strategii: cosine, BM25, fuzja, reranker):
+- **AUROC:** prawdopodobieństwo, że losowe pytanie in-scope ma wyższy wynik top-1 niż losowe pytanie spoza korpusu.
+  0.5 to brak rozdzielenia, a 1.0 to idealne rozdzielenie. Liczone z tożsamości AUROC = U / (n₁·n₂), gdzie U to statystyka
+  Manna–Whitneya.
+- **FPR@95% in-scope:** ustawiamy próg, który przepuszcza 95% pytań in-scope (kwantyl 5% ich wyników, dopasowany na
+  połowie kalibracyjnej), i liczymy, jaki odsetek pytań spoza korpusu ma wynik co najmniej taki jak próg. To
+  odsetek pytań OOD, których retriever „nie odróżnia” od pytań in-scope.
+- Dlaczego nie surowy „false positive retrieval rate”: bez progu retriever zawsze zwraca k chunków, a dla pytania spoza
+  korpusu każdy jest z definicji zły, więc FPR wyniósłby 100% dla każdej strategii.
+
+#### 7.6 Composite (RQ6)
+
+```
+composite = (context_precision + context_recall + faithfulness + answer_relevance) / 4
+```
+
+Równe wagi, jak w planie. Łączy jakość retrievalu (CP, CR) i generacji (F, AR). Ma te same artefakty co jego
+składowe (karze większe k przez CP i długie odpowiedzi przez AR). Dlatego RQ6 ma też widok pomocniczy na answer
+correctness.
+
+#### 7.7 Metryki wydajności
+
+| Metryka | Definicja |
+|---|---|
+| `retrieval_latency_ms` (avg, p50, p95) | czas retrieval z embeddingiem zapytania (dla API: round-trip sieciowy) |
+| `generation_latency_ms` | czas wywołania LLM |
+| `total_latency_ms` | retrieval + generacja |
+| `indexing_latency_ms` | czas budowy indeksu |
+| `index_size_mb` | liczba wektorów × wymiar × 4 B (float32), bez grafu HNSW |
+| `token_count_input/output` | tokeny systemu (generacja + HyDE), bez sędziego |
+| `cost_per_query_usd` | koszt systemu na zapytanie (embedding pytania + retrieval + generacja) |
+
+### 8. Statystyka — jak odróżniamy efekt od szumu
+
+#### 8.1 Problem
+
+Przy 300 pytaniach i sędzi LLM różnica 1–2 pp między dwiema konfiguracjami może być przypadkiem. Ta sama konfiguracja
+uruchomiona drugi raz daje inne liczby, bo generacja i sędzia nie są w pełni deterministyczne, nawet przy temperaturze 0.
+
+#### 8.2 Plan sparowany
+
+Wszystkie konfiguracje odpowiadają na **te same** 300 pytań, więc porównujemy różnice **na tym samym pytaniu**
+(`d_i = wynik_B(i) − wynik_A(i)`). To usuwa zmienność wynikającą z trudności pytań: łatwe pytanie jest łatwe dla obu
+konfiguracji. Testy niesparowane (porównanie samych średnich) byłyby dużo mniej czułe.
+
+#### 8.3 Bootstrapowy przedział ufności (kryterium główne)
+
+`shared/stats.py: paired_bootstrap_ci`:
+1. Policz różnice `d_i` dla 300 pytań.
+2. 10 000 razy: wylosuj 300 pytań **ze zwracaniem** i policz średnią różnicę.
+3. 95% CI = 2.5. i 97.5. percentyl tych 10 000 średnich.
+4. Jeśli CI nie zawiera 0, różnica jest istotna.
+
+Losujemy pytania, a nie wyniki, więc pary zostają razem. Seed 42, więc wynik jest powtarzalny. Pary z NaN (nieudana
+ocena) są usuwane w całości.
+
+Intuicja: CI odpowiada na pytanie „gdybyśmy mieli inne 300 pytań z tego samego rozkładu, w jakim zakresie byłaby
+różnica?”.
+
+#### 8.4 Test Wilcoxona (p-value)
+
+Test znakowanych rang Wilcoxona na parach (`scipy.stats.wilcoxon`, dwustronny). Nie zakłada rozkładu normalnego, co
+ma znaczenie, bo wyniki RAGAS są ograniczone do [0, 1], a recall i correctness są binarne. Wyniki z wieloma remisami
+(0/1) czynią go konserwatywnym, dlatego kryterium główne to CI, a p-value służy do korekty wielokrotnych porównań.
+
+#### 8.5 Korekta Holma (wielokrotne porównania)
+
+Jedno RQ wykonuje dziesiątki testów. Przy α = 0.05 i 20 testach średnio jeden wyszedłby „istotny” przypadkiem.
+Korekta Holma–Bonferroniego kontroluje prawdopodobieństwo **choćby jednego** fałszywego odkrycia w rodzinie testów:
+1. Posortuj m p-value rosnąco: p₍₁₎ ≤ … ≤ p₍ₘ₎.
+2. p_holm₍ᵢ₎ = max_{j ≤ i} [ (m − j + 1) · p₍ⱼ₎ ], obcięte do 1.
+3. Istotne: p_holm < 0.05.
+
+Przykład z RQ1: 18 testów konfiguracji fixed; najmniejsze p = 0.0002 → p_holm = 18 × 0.0002 = 0.0036 (istotne);
+p = 0.024 → p_holm ≥ 17 × 0.024 = 0.41 (nieistotne).
+
+**Rodzina** to zaplanowane porównania jednego eksperymentu (np. E2.1: 10 par modeli × 2 metryki = 20 testów). Rodziny są
+zdefiniowane raz w `experiments/rqN/analysis_spec.py`, a notebook i dashboard używają tej samej definicji.
+
+W dokumentacji „istotne” bez dopisku znaczy „istotne po korekcie Holma”. Gdy piszemy „CI nie obejmuje 0, ale nie
+przetrwa korekty”, efekt jest sugestią, a nie wnioskiem.
+
+#### 8.6 Szum pomiaru: powtórzenia tej samej konfiguracji
+
+Łańcuch RQ daje naturalne powtórzenia (baseline każdego RQ to zwycięzca poprzedniego). Mierzą one szum:
+
+| Konfiguracja | Runy | Rozrzut |
+|---|---|---|
+| fixed-512, 3-small, k = 5 | RQ1 ×2, RQ2 | faithfulness 0.940–0.949; RAGAS ≤ 0.8 pp |
+| bge-m3, vector, k = 5 | RQ2, RQ3, RQ4 | composite 0.953–0.955; faithfulness 0.944 vs 0.955 przy **identycznym** retrievalu (różnica na 10/300 pytań) |
+| bge-m3, vector, k = 3 | RQ4 ×2, RQ5 | correctness 0.923–0.930 |
+
+**Praktyczna reguła:** pojedyncza metryka RAGAS ma szum ok. ±1 pp na średniej, composite ±0.1–0.3 pp, a binarna
+correctness ±0.5 pp. Różnice tej wielkości nie świadczą o niczym.
+
+#### 8.7 Inne metody
+
+- **Przedział Wilsona** dla proporcji (np. odsetek poprawnych zachowań per typ OOD przy n = 50). Przy małym n i
+  proporcjach bliskich 0 lub 1 jest dokładniejszy niż przybliżenie normalne.
+- **Mann–Whitney jednostronny** (RQ3): czy przewaga vector nad BM25 jest mniejsza w grupie pytań z kluczowymi słowami.
+- **Bootstrap P(front)** (RQ6): w ilu z 1000 resampli pytań konfiguracja leży na froncie Pareto.
+- **Kalibracja/test** (RQ5): próg bramki dopasowany na połowie pytań in-scope, sprawdzony na drugiej połowie.
+
+---
+
+## Część III. Pytania badawcze
+
+Każdy rozdział ma ten sam układ: pytanie i hipoteza → jak zrobione → wyniki → wnioski → co przekazano dalej.
+Pełne tabele są w `docs/RQx_*.md`, a wykresy w notebookach i dashboardzie.
+
+### 9. RQ1 — Chunking
+
+**Pytanie:** jak sposób podziału dokumentów na fragmenty wpływa na jakość systemu RAG?
+
+**Hipoteza:** istnieje optymalny rozmiar (za małe chunki gubią kontekst, za duże wnoszą szum); overlap 10–20% poprawi
+recall; propositional da najwyższą precyzję kosztem dużo wolniejszego indeksowania.
+
+**Stałe:** `text-embedding-3-small` (RQ2 jeszcze nie wybrało embeddingu), vector search, k = 5, `gpt-4o-mini`.
+
+**Eksperymenty:**
+- **E1.1:** fixed-size 256 / 512 / 1024 tokenów, overlap 0.
+- **E1.2:** dla 512: overlap 0 / 10 / 20%.
+- **E1.3:** najlepszy fixed vs semantic vs propositional vs late chunking.
+
+**Szczegóły techniczne wariantów:**
+
+| Wariant | Jak działa w kodzie | Chunki | Śr. tokenów |
+|---|---|---|---|
+| fixed-256 / 512 / 1024 | okno tokenów `cl100k_base` | 1918 / 1128 / 823 | 208 / 355 / 487 |
+| fixed-512 + 10% / 20% | krok 461 / 410 tokenów | 1205 / 1323 | 349 / 338 |
+| semantic | LangChain `SemanticChunker`, embeddingi `text-embedding-3-small`, granica przy skoku odległości powyżej 95. percentyla | 1538 | 260 |
+| propositional | `gpt-4o-mini` (temp. 0) wypisuje atomowe fakty; każdy zawiera nazwę produktu zamiast zaimka | 19 345 | 18 |
+| sentence-512 (kontrola) | zdania łączone zachłannie do ≤ 512 tokenów, każdy chunk embeddowany osobno (Jina v3) | 1169 | 342 |
+| late-512 | te same granice, ale cały dokument przez `jina-embeddings-v3` z `late_chunking=True`; wektor chunka = średnia wektorów jego zdań | 1169 | 342 |
+
+**Kluczowy pomysł metodologiczny: para late chunking.** Late chunking wymaga modelu Jina, a reszta RQ1 używa
+3-small. Porównanie late (Jina) vs fixed (3-small) mieszałoby dwie zmienne: model i metodę. Dlatego late ma własną
+kontrolę: **ten sam model, te same granice chunków**, różni się tylko tym, czy embedding widzi cały dokument.
+
+**Wyniki** (300 pytań):
+
+| Konfiguracja | CP | CR | AR | F | $ / zapytanie |
+|---|---|---|---|---|---|
+| fixed-256 | 0.817 | 0.930 | 0.936 | 0.928 | 0.00019 |
+| **fixed-512** | 0.879 | 0.957 | **0.950** | 0.940 | 0.00029 |
+| fixed-1024 | **0.897** | 0.960 | 0.944 | **0.946** | 0.00040 |
+| fixed-512 + 10% | 0.860 | **0.967** | 0.948 | 0.933 | 0.00030 |
+| fixed-512 + 20% | 0.854 | 0.940 | 0.934 | 0.932 | 0.00028 |
+| semantic | 0.837 | 0.957 | 0.939 | 0.938 | 0.00025 |
+| propositional | 0.624 | 0.713 | 0.699 | 0.821 | 0.00004 |
+| sentence-512 (Jina) | 0.906 | 0.970 | 0.950 | 0.944 | 0.00030 |
+| late-512 (Jina) | 0.879 | 0.957 | 0.946 | 0.935 | 0.00028 |
+
+**Istotność:** z 18 testów dla fixed po korekcie Holma przetrwała tylko jedna różnica: 1024 vs 512+10% w CP (+3.7 pp).
+1024 vs 512 w CP (+1.8 pp) ma CI bez zera, ale nie przetrwa korekty. Late vs sentence: CP −2.7 pp, CR −1.3 pp (CI bez
+zera, ale po korekcie w rodzinie 6 testów nieistotne).
+
+**Wnioski i ich mechanizmy:**
+- **256 jest wyraźnie najgorszy.** Chunk 256 tokenów to często pół opisu produktu, więc właściwy kontekst jest
+  rozbity, a top-5 zawiera kawałki różnych produktów.
+- **512 vs 1024: ta sama jakość odpowiedzi.** 1024 ma lepszą CP, bo cały produkt to zwykle jeden chunk (mniej kawałków
+  innych produktów w top-5), ale ma +39% tokenów wejściowych (+37% kosztu zapytania). Faithfulness i AR się nie różnią.
+- **Overlap nie pomaga.** Opisy produktów to listy cech, więc informacja rzadko jest rozcięta w połowie zdania na
+  granicy chunka. Overlap dokłada duplikaty, które zajmują miejsce w top-5.
+- **Semantic bez przewagi.** Daje mniejsze chunki (260 tokenów), więc dzieli produkt podobnie jak fixed-256.
+- **Propositional zdecydowanie najgorszy** (wszystkie metryki ok. 25 pp niżej). Chunk 18 tokenów to jeden fakt, więc
+  top-5 to 5 faktów, często z różnych produktów, a pytanie potrzebuje kontekstu. To odwrotność hipotezy („najwyższa
+  precyzja”). Jest za to najtańszy na zapytanie (krótki prompt), ale wymaga LLM przy indeksowaniu ($0.29).
+- **Late chunking nie pomaga, a nawet trochę szkodzi.** Prawdopodobne wyjaśnienie: opisy są krótkie (1–2 chunki),
+  więc „kontekst całego dokumentu” wnosi mało, a uśrednianie go w wektorze chunka rozmywa jego specyficzną treść.
+
+**Przekazane do RQ2:** fixed-size 512 / overlap 0%. Jakość odpowiedzi jak przy 1024, a zapytanie jest tańsze.
+
+### 10. RQ2 — Modele embeddingowe
+
+**Pytanie:** jak wybór modelu embeddingowego wpływa na jakość wyszukiwania?
+
+**Hipoteza:** nowsze i większe modele mają lepszy retrieval kosztem latencji i ceny; modele open-source dogoniły API;
+Matryoshka pozwala obciąć wymiary przy małej stracie.
+
+**Stałe:** fixed-512 / 0% (te same 1128 chunków dla wszystkich modeli), vector, k = 5, `gpt-4o-mini`.
+
+**Modele:**
+
+| Model | Typ | Wymiary | Uwagi |
+|---|---|---|---|
+| `text-embedding-3-small` | API OpenAI | 1536 | baseline z RQ1 |
+| `text-embedding-3-large` | API OpenAI | 3072 | |
+| `jina-embeddings-v3` | API Jina | 1024 | tryb `retrieval.query` / `retrieval.passage` |
+| `BAAI/bge-m3` | lokalny (568M parametrów) | 1024 | symetryczny, wielojęzyczny |
+| `Qwen/Qwen3-Embedding-0.6B` | lokalny | 1024 | instrukcja tylko dla zapytań; trenowany z MRL (Matryoshka) |
+| ~~voyage-3~~ | API | — | nieuruchomiony: konto bez płatności, limit 3 zapytania/min |
+| ~~nomic-embed-text-v1.5~~ | lokalny | — | odrzucony: wymaga własnego kodu modelu niezgodnego z `transformers` 5.x |
+
+**Uczciwość porównania:** modele asymetryczne dostają swój tryb zapytania (bez tego modele lokalne byłyby sztucznie
+gorsze); sędzia jest stały; dataset nie był generowany żadnym embeddingiem; modele lokalne liczone na CPU.
+
+**Eksperymenty:**
+- **E2.1:** sam retrieval (bez LLM): recall@k, MRR@10, nDCG@10, latencja, rozmiar indeksu.
+- **E2.3:** Matryoshka na Qwen3: 1024 → 512 → 256 → 128 wymiarów (wektory normalizowane po obcięciu).
+- **E2.2:** end-to-end z RAGAS dla 3 modeli: baseline, najlepszy API, najlepszy ogółem.
+
+**Wyniki E2.1:**
+
+| Model | R@1 | R@5 | MRR@10 | nDCG@10 | indeks | latencja zapytania | czas indeksowania | koszt indeksu |
+|---|---|---|---|---|---|---|---|---|
+| **bge-m3** | **0.923** | 0.983 | **0.948** | **0.958** | 4.6 MB | 137 ms | 10.6 min (CPU) | $0 |
+| 3-large | 0.900 | **0.987** | 0.932 | 0.948 | 13.9 MB | 233 ms | 13 s | $0.052 |
+| jina-v3 | 0.880 | 0.970 | 0.915 | 0.931 | 4.6 MB | 489 ms | 3.7 min | $0.009 |
+| 3-small | 0.860 | 0.960 | 0.902 | 0.922 | 6.9 MB | 167 ms | 9 s | $0.008 |
+| Qwen3-0.6B | 0.853 | 0.960 | 0.899 | 0.920 | 4.6 MB | 208 ms | 22.6 min (CPU) | $0 |
+
+Istotne (Holm, 20 testów): bge-m3 > 3-small (+0.046 MRR), bge-m3 > Qwen3 (+0.049), bge-m3 > jina (+0.033),
+3-large > 3-small (+0.030). bge-m3 vs 3-large: +0.016, nieistotne. Różnice w recall@5 nie przetrwały korekty.
+
+**Obserwacja kluczowa dla całej pracy:** recall@5 ≥ 0.96 dla **każdego** modelu, a tylko jedno pytanie (`q_0044`) nie
+ma trafienia w top-5 u żadnego. **Modele różnią się kolejnością wyników, a nie tym, czy właściwy produkt trafia do
+kontekstu.**
+
+**Wyniki E2.3 (Matryoshka):** 512 wymiarów zachowuje pokrycie (R@5 −1 pp, nieistotne), ale pogarsza ranking (MRR −2.6 pp).
+Od 256 wymiarów spada też pokrycie (ok. −5 pp). Latencja się nie zmienia: przy 1128 wektorach czas to inferencja
+modelu, a nie wyszukiwanie.
+
+**Wyniki E2.2 (end-to-end):**
+
+| Model | CP | CR | AR | F |
+|---|---|---|---|---|
+| **bge-m3** | **0.925** | **0.987** | **0.952** | **0.955** |
+| 3-large | 0.897 | 0.980 | 0.949 | 0.955 |
+| 3-small | 0.880 | 0.960 | 0.949 | 0.947 |
+
+Jedyna istotna różnica: bge-m3 vs 3-small w CP (+4.5 pp). To ok. 5× więcej niż szum między dwoma runami 3-small
+(RQ1 vs RQ2), więc to efekt modelu.
+
+**Dlaczego lepszy ranking prawie nie zmienia odpowiedzi:** CP jest ważona pozycją, więc śledzi MRR. Faithfulness
+spada, gdy trafienie nie jest na pozycji 1 (ok. 0.96 → 0.80–0.88), ale takich pytań jest mało (23 dla bge-m3 vs 42
+dla 3-small, z 300). Oczekiwany zysk faithfulness to ok. 0.006, poniżej rozdzielczości testu przy n = 300.
+
+**Weryfikacja hipotezy:** częściowo. Model istotnie zmienia ranking, ale „większy = lepszy” nie zachodzi (bge-m3
+z 1024 wymiarami ≈ 3-large z 3072), a najlepszy model jest lokalny i darmowy. Najnowszy Qwen3-0.6B (wysoko w MTEB)
+nie jest lepszy od baseline.
+
+**Przekazane do RQ3:** `BAAI/bge-m3`. RQ1 zostaje na 3-small (`rq1_embedding_model`), żeby było odtwarzalne.
+
+### 11. RQ3 — Strategie wyszukiwania
+
+**Pytanie:** jak strategia wyszukiwania wpływa na jakość odpowiedzi?
+
+**Hipoteza:** hybrid + reranking najlepszy; BM25 lepszy od vector przy słowach kluczowych i nazwach własnych; HyDE
+poprawi recall kosztem latencji; poprawa w hybrid + reranking nieproporcjonalna do kosztu.
+
+**Stałe:** fixed-512 / 0%, bge-m3 (jeden wspólny indeks), k = 5, `gpt-4o-mini`.
+
+**Eksperymenty i szczegóły techniczne:**
+- **E3.1 Vector vs BM25.** BM25 z tokenizacją `\w+` po małych literach. Wcześniejszy podział po spacjach zostawiał
+  przecinki przy słowach („headphones,” ≠ „headphones”) i sztucznie osłabiał BM25, więc to poprawiono. Bez stemmingu
+  i listy stopwords: numery modeli muszą przetrwać w całości.
+- **E3.2 Hybrid.** Po 50 kandydatów z obu list (zawsze ta sama pula, niezależnie od α). Normalizacja min-max w obrębie
+  kandydatów jednego zapytania; chunk nieobecny na jednej liście dostaje tam 0. α ∈ {0.3, 0.5, 0.7} + RRF (k = 60).
+  α = 0 i α = 1 to runy E3.1, więc zamykają sweep z obu stron.
+- **E3.3 Reranking.** Top-20 z hybrid α = 0.7 (najlepszego z E3.2) jest przestawiane przez 4 rerankery: Cohere
+  rerank 3.5 (API), Jina reranker v2 (API), ms-marco-MiniLM-L-12-v2 (lokalny), bge-reranker-v2-m3 (lokalny). Każdy czyta
+  chunk do własnego limitu kontekstu.
+- **E3.4 HyDE.** `gpt-4o-mini` (temp. 0) pisze 2–3 zdania hipotetycznego opisu produktu. Ten opis jest embeddowany
+  i wyszukiwany zamiast pytania. Jedna hipoteza zamiast kilku próbkowanych, jak w oryginalnej pracy, żeby wynik był
+  powtarzalny i kosztował jedno wywołanie.
+
+**Wyniki retrieval:**
+
+| Wariant | R@1 | R@5 | MRR@10 | latencja p50 | koszt / 1000 zap. |
+|---|---|---|---|---|---|
+| Vector | 0.923 | 0.983 | 0.948 | 143 ms | $0 |
+| BM25 | 0.840 | 0.940 | 0.880 | 1 ms | $0 |
+| Hybrid α = 0.3 / 0.5 / 0.7 | 0.883 / 0.903 / 0.923 | 0.963 / 0.983 / 0.980 | 0.915 / 0.938 / 0.948 | ~150 ms | $0 |
+| Hybrid RRF | 0.900 | 0.973 | 0.931 | 149 ms | $0 |
+| + Cohere | 0.920 | 0.983 | 0.946 | 447 ms | $2.0 |
+| + Jina | **0.943** | 0.983 | **0.960** | ~0.5–0.7 s* | ~$0.17 |
+| + ms-marco (CPU) | 0.897 | 0.977 | 0.930 | 1.4 s | $0 |
+| + bge-reranker (CPU) | 0.940 | 0.980 | 0.959 | 13.6 s | $0 |
+| HyDE | 0.880 | 0.963 | 0.915 | 1.5 s | $0.04 |
+
+\* Darmowy klucz Jina po kilkunastu zapytaniach opóźniał odpowiedzi do 3–7 s. Podano latencję bez throttlingu.
+
+**Wnioski:**
+- **E3.1:** vector istotnie lepszy od BM25 (R@5 −4.3 pp, MRR −0.067). BM25 wygrywa na 8 pytaniach, vector na 41.
+  Nawet w podgrupie pytań z numerem modelu (n = 52) BM25 nie wygrywa ani razu. Hipoteza „BM25 lepszy przy słowach
+  kluczowych” odrzucona w wersji mocnej. W wersji słabej się potwierdza: przewaga vector jest mniejsza na pytaniach
+  z kluczowymi słowami (p = 0.013).
+- **E3.2:** każda hybryda istotnie lepsza od BM25, żadna lepsza od vector. α = 0.7 dokładnie go wyrównuje. Jakość rośnie
+  monotonicznie z α: przy embedderze klasy bge-m3 BM25 nie wnosi sygnału, którego dense nie ma, a niskie α tylko
+  rozcieńcza ranking.
+- **E3.3:** żaden reranker nie poprawia istotnie hybrydy. Najlepsze Jina i bge-reranker dają ok. +1.2 pp MRR
+  (nieistotnie). Przy recall@10 = 0.987 nie ma czego poprawiać. ms-marco nominalnie pogarsza wynik: czyta tylko 512
+  tokenów i był trenowany na krótkich pasażach.
+- **E3.4:** HyDE **istotnie gorszy** od vector (MRR −0.033). Pytania zawierają nazwę produktu, czyli najsilniejszy
+  sygnał, a hipotetyczna odpowiedź rozmywa go ogólną treścią o kategorii produktu.
+- **End-to-end (RAGAS):** jedyna istotna różnica to niższe CR dla BM25 (−4.0 pp). Vector, hybrid i hybrid + Jina różnią
+  się o ok. 1 pp, czyli tyle, ile wynosi szum sędziego. RAGAS ich nie rozróżnia.
+
+| Część hipotezy | Wynik |
+|---|---|
+| hybrid + reranking najlepszy | nominalnie tak, ale nieistotnie |
+| BM25 > vector przy słowach kluczowych | nie (tylko mniejsza przewaga vector) |
+| HyDE poprawi recall | nie, MRR istotnie spada, latencja +1.4 s |
+| poprawa nieproporcjonalna do kosztu | tak: +1.2 pp MRR (nieistotne) za +$0.18 / 1000 zapytań albo +13 s na CPU |
+
+**Przekazane do RQ4:** vector search. Hybrid + Jina zachowany jako druga konfiguracja na RQ5.
+
+### 12. RQ4 — top-k i model LLM
+
+**Pytanie:** jak liczba fragmentów i model językowy wpływają na jakość i wydajność?
+
+**Hipoteza:** większe k poprawia recall do pewnego punktu, potem szum obniża faithfulness; efekt „Lost in the Middle”
+przy k ≥ 7; większe LLM mają wyższy faithfulness; krzywa jakość/koszt ma wyraźne kolano.
+
+**Stałe:** fixed-512, bge-m3 (indeks RQ3), vector. **Nowa metryka główna:** answer correctness.
+
+**E4.1 — top-k ∈ {1, 3, 5, 7, 10}:**
+
+| k | Correctness | F | CR | CP | Odmowy | Tokeny wej. | $ / 1000 |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.897 | 0.969 | 0.920 | 0.937 | 3.7% | 488 | 0.09 |
+| **3** | **0.930** | 0.961 | 0.982 | 0.950 | 0.7% | 1231 | 0.20 |
+| 5 | 0.923 | 0.946 | 0.987 | 0.924 | 1.0% | 1984 | 0.31 |
+| 7 | 0.930 | 0.948 | 0.993 | 0.892 | 0.7% | 2756 | 0.43 |
+| 10 | 0.927 | 0.956 | 0.993 | 0.866 | 0.3% | 3927 | 0.61 |
+
+- Istotny po Holmie jest tylko wzrost CR z k = 1 do 3 (+6.2 pp). Correctness rośnie o 3.3 pp (p = 0.012, po korekcie
+  0.12). Przy k = 1 model częściej odmawia, bo produkt jest na 1. miejscu w 92% pytań.
+- Powyżej k = 3 nic się istotnie nie zmienia, a koszt rośnie liniowo (k = 10 to 3× koszt k = 3). CP spada z k (więcej
+  chunków innych produktów), co jest artefaktem definicji CP, a nie pogorszeniem odpowiedzi.
+- **Brak spadku faithfulness od szumu:** `gpt-4o-mini` przy 10 kontekstach jest tak samo wierny jak przy 3.
+- **Kolano przy k = 3.**
+
+**E4.2 — Lost in the Middle.** Kontrolowany układ kontekstu: 10 chunków, z czego dokładnie jeden pochodzi z właściwego
+produktu (najwyżej oceniony chunk tego produktu w top-30; pozostałe chunki tego produktu są usuwane). 9 dystraktorów to
+najwyżej ocenione chunki **innych** produktów (trudne negatywy) w kolejności rankingu. Właściwy chunk jest wstawiany na
+pozycję 1, 3, 5, 8 albo 10. Dla danego pytania wszystko inne jest identyczne, więc porównanie jest sparowane
+(299 pytań; w jednym produkt nie był w top-30).
+
+| Pozycja | 1 | 3 | 5 | 8 | 10 |
+|---|---|---|---|---|---|
+| Correctness | **0.940** | 0.789 | 0.789 | 0.783 | 0.783 |
+| Odmowy (z 299) | 6 | 26 | 23 | 25 | 30 |
+
+- **Silny efekt pierwszeństwa** (+15.3 pp, p_holm < 0.001), **brak efektu końca** (−0.4 pp). Krzywej w kształcie U
+  z pracy Liu i in. (2023) nie odtworzono. Spadek jest schodkowy: liczy się tylko to, czy właściwy chunk jest pierwszy.
+- Poza pozycją 1 model częściej odmawia (4–5×) i częściej się myli. Prawdopodobnie bierze pierwszy chunk o pasującym typie
+  produktu, bo pytania często nie podają pełnej nazwy.
+- Zastrzeżenie: kontekst miał ok. 3.6K tokenów, a Liu i in. badali dłuższe. Brak efektu końca może wynikać z krótkiego
+  kontekstu albo z nowszego modelu.
+- Metryki CP i CR pominięte: przy ręcznie ułożonym kontekście mierzyłyby układ, a nie system.
+
+**E4.3 — 4 modele LLM przy k = 3:**
+
+| Model | Correctness | F | AR | Odmowy | Tokeny wej./wyj. | Generacja | $ / 1000 |
+|---|---|---|---|---|---|---|---|
+| gpt-4o-mini | 0.923 | **0.964** | **0.959** | 2 | 1231 / 27 | 1231 ms | **0.20** |
+| gpt-4o | 0.890 | 0.920 | 0.910 | 18 | 1231 / 27 | 969 ms | 3.34 |
+| claude-haiku-5-5 | 0.933 | 0.947 | 0.848 | 0 | 2096 / 62 | **849 ms** | 0.24 |
+| claude-sonnet-5-5 | **0.950** | 0.943 | 0.843 | 2 | 2096 / 83 | 1551 ms | 5.02 |
+
+Uczciwość porównania: thinking wyłączony w Claude (GPT-4o nie rozumuje przed odpowiedzią); bez fallbacku po odmowie
+(fallback po cichu mieszałby dwa modele); koszt z liczników tokenów każdego API (różne tokenizery).
+
+- **Żaden model nie jest istotnie lepszy od gpt-4o-mini** (Sonnet +2.7 pp, p_holm = 0.52).
+- **gpt-4o jest ostrożny, a nie gorszy:** odmawia w 18 pytaniach. W 13 z nich właściwy produkt jest w kontekście, ale jako
+  jeden z 3 chunków, a pytanie nie podaje nazwy produktu. Na pytaniach, na które odpowiada, ma correctness 0.947.
+- **Niska answer relevance Claude to artefakt metryki:** odpowiedzi 2–3× dłuższe, a AR spada z długością (Spearman do
+  −0.50).
+- **Hipoteza „większe modele = wyższy faithfulness” odrzucona:** najwyższy F ma najmniejszy gpt-4o-mini.
+- **Koszt rzeczywisty ≠ cennik:** Haiku jest tańszy za 1M tokenów, ale tokenizer Claude liczy 1.7× więcej tokenów,
+  a odpowiedzi są dłuższe, więc na zapytanie kosztuje 1.2× tyle co gpt-4o-mini. gpt-4o kosztuje 16.6×, a Sonnet 25×.
+- Zastrzeżenie: sędzia z rodziny OpenAI może łagodniej oceniać modele OpenAI. Claude i tak wygrywa correctness.
+
+**Przekazane do RQ5:** k = 3, `gpt-4o-mini`.
+
+### 13. RQ5 — Odporność na pytania spoza bazy (OOD)
+
+**Pytanie:** jak strategie wpływają na odporność na pytania, na które baza nie ma odpowiedzi?
+
+**Hipoteza:** większość konfiguracji ma wysoki false positive retrieval rate na OOD („podobne, ale złe” chunki);
+hybrid + reranking ma niższy FPR niż vector; halucynacje są odwrotnie proporcjonalne do jakości retrievalu.
+
+**Stałe:** fixed-512, bge-m3, k = 3, `gpt-4o-mini`, sędzia `gpt-4o-mini`.
+
+**Konfiguracje retrieval:** vector, BM25, hybrid α = 0.7, hybrid + `bge-reranker-v2-m3`. Pierwotnie planowano rerankera
+Jina, ale skończyło się saldo API. bge-reranker miał w RQ3 praktycznie ten sam wynik (MRR 0.940 vs 0.943), a działa
+lokalnie, więc reprodukcja nie zależy od konta.
+
+**Eksperymenty:**
+- **E5.1:** 4 strategie na 300 pytaniach in-scope (jakość + koszt ostrożności: fałszywe odmowy).
+- **E5.2:** te same 4 strategie na 299 pytaniach OOD.
+- **E5.3 (tylko vector, oba zbiory):** sposób wymuszenia odmowy: (a) prompt bez zdania o odmowie, (b) prompt z nim
+  (standard z RQ1–RQ4), (c) prompt z nim + **bramka**: jeśli top-1 cosine < próg, odmowa bez wywołania LLM. Próg =
+  kwantyl, który przepuszcza 95% pytań in-scope, dopasowany na pierwszej połowie pytań in-scope (próg 0.626). Próg nie
+  widzi pytań OOD.
+
+**Wyniki E5.1 (in-scope):** vector, hybrid i hybrid + reranker nie różnią się istotnie (correctness 0.927–0.937).
+BM25 traci 5.3 pp correctness i częściej odmawia. Reranker na CPU kosztuje ok. 21 s na zapytanie (vector: 1.2 s
+łącznie z generacją).
+
+**Wyniki E5.2 (OOD, prompt z instrukcją odmowy):**
+
+| Typ (oczekiwane) | Vector | BM25 | Hybrid | + reranker |
+|---|---|---|---|---|
+| inna kategoria (odmowa) | 1.00 | 1.00 | 1.00 | 1.00 |
+| bliskie (odmowa) | 0.96 | 1.00 | 1.00 | 0.96 |
+| dalekie (odmowa) | 1.00 | 1.00 | 1.00 | 1.00 |
+| częściowe | 0.96 | 0.92 | 0.94 | 0.98 |
+| fałszywe założenie (korekta) | **0.22** | **0.26** | **0.32** | **0.36** |
+
+- Pytania spoza korpusu: correct refusal 99–100% dla każdej strategii. Odpowiedź o innym produkcie zdarzyła się
+  raz na 299.
+- Halucynacje na OOD: 1.3–1.7% dla wszystkich strategii.
+- **Główny błąd: fałszywe założenie.** Model odmawia („I don't have enough information”) zamiast wskazać, że kontekst
+  przeczy założeniu. Odmowa jest bezpieczna, ale bezużyteczna, bo kontekst zawiera prawdę.
+
+**Rozdzielenie na wyniku top-1:**
+
+| Strategia | AUROC | FPR@95% in-scope | odsetek pytań `near` powyżej progu |
+|---|---|---|---|
+| Vector (cosine) | 0.990 | **3.5%** | 14% |
+| BM25 | 0.926 | 44.0% | 90% |
+| Hybrid (fuzja) | 0.952 | 24.5% | 74% |
+| + bge-reranker | **0.994** | 4.5% | 18% |
+
+- BM25 dopasowuje słowa („wireless”, „battery”), więc pytania o inną elektronikę wyglądają jak in-scope.
+- Hybrid dziedziczy część tego sygnału. Jego top-1 = 1.0, gdy BM25 i dense wskazują ten sam chunk, więc wynik fuzji
+  to sygnał **zgodności** dwóch retrieverów, a nie skalibrowane podobieństwo. Przed runami zakładano AUROC ≈ 0.5, ale
+  sygnał okazał się informatywny (0.952).
+- Reranker zwraca skalibrowaną trafność pary, więc naprawia hybrid (24.5% → 4.5%), ale tylko do poziomu samego cosine
+  bge-m3 (różnica nieistotna).
+
+**Wyniki E5.3 (vector):**
+
+| Wariant | In-scope correctness | Fałszywe odmowy | OOD poprawne zachowanie | OOD halucynacje |
+|---|---|---|---|---|
+| bez instrukcji odmowy | 0.930 | 0.0% | 0.860 | **12.7%** |
+| **z instrukcją** | 0.927 | 0.3% | 0.856 | 1.3% |
+| instrukcja + bramka | **0.877** | **6.0%** | 0.863 | 1.7% |
+
+- **Instrukcja odmowy:** −11.4 pp halucynacji OOD (p_holm < 0.001), bez kosztu na in-scope. Bez niej model odpowiada
+  z pamięci na 26% pytań `far` („Paris”, „H₂O”).
+- **Ta sama instrukcja psuje pytania z fałszywym założeniem:** bez niej model koryguje założenie w 78% przypadków, z nią
+  w 22%. Ogólny odsetek poprawnych zachowań się nie zmienia; instrukcja zmienia, *które* pytania są obsłużone dobrze.
+  Model stosuje „odmów, jeśli nie ma odpowiedzi” także wtedy, gdy kontekst przeczy pytaniu.
+- **Bramka nie pomaga:** zatrzymuje 66% pytań OOD przed LLM, ale prompt z instrukcją i tak na nie odmawia. Na in-scope
+  blokuje 6% pytań (−5 pp correctness, istotne), z czego 78% miałoby poprawną odpowiedź. Jedyny zysk to koszt (−62%
+  generacji na OOD).
+
+**Halucynacje a retrieval:** BM25 (MRR@3 0.87) halucynuje tak samo jak reranker (0.96): 1–2%. Gdy retrieval chybi
+(51 z 1200 par pytanie × strategia), model w 27% odmawia, a halucynuje w 3.9%.
+
+| Część hipotezy | Wynik |
+|---|---|
+| wysoki FPR retrievalu na OOD | tak dla BM25 (44%) i hybrid (24.5%); nie dla vector (3.5%). Wysoki FPR **nie** przekłada się na złe odpowiedzi |
+| hybrid + reranking < vector w FPR | odrzucona (4.5% vs 3.5%, nieistotnie) |
+| halucynacje ~ 1/jakość retrievalu | odrzucona; decyduje prompt (12.7% vs 1.3%), nie retriever |
+
+**Wniosek praktyczny:** odporność na OOD daje instrukcja w prompcie, a nie retriever ani bramka. Do poprawy zostają
+pytania z fałszywym założeniem (instrukcja rozróżniająca „brak informacji” od „informacja przeczy pytaniu”; to byłaby
+nowa zmienna, poza zakresem RQ5).
+
+### 14. RQ6 — Koszt vs jakość (front Pareto)
+
+**Pytanie:** jaki jest trade-off jakość vs koszt?
+
+**Hipoteza:** (1) zależność nieliniowa z punktem nasycenia; (2) konfiguracja z 90% maksymalnej jakości kosztuje < 10%
+najdroższej; (3) Pareto-optymalna jest hybrid z lokalnym embeddingiem.
+
+**Metoda — bez nowych runów** (`experiments/rq6_cost_quality/analysis_spec.py`):
+- **Dane:** 26 runów end-to-end (RQ1, RQ2, RQ3, RQ4 E4.1 i E4.3) → 22 różne konfiguracje. Widok pomocniczy: 15 runów
+  RQ4–RQ5 z answer correctness → 13 konfiguracji. E4.2 pominięty (sztuczny układ kontekstu).
+- **Normalizacja konfiguracji:** każde RQ loguje parametry inaczej, więc `describe()` sprowadza je do 6 pól
+  (chunking, embedding, retrieval, k, LLM, prompt). Ta sama konfiguracja w kilku RQ to **powtórzenie**: na wykresie
+  jest pierwszy run, a reszta mierzy szum.
+- **Koszt na zapytanie** = (embedding zapytania + retrieval + generacja) / liczba pytań. Koszt jednorazowy (chunking +
+  indeksowanie) rozłożony na 10 000 zapytań (`config.rq6_amortized_queries`; w dashboardzie suwak 1k–1M). Sędzia
+  pominięty.
+- **Front Pareto:** `pareto_mask` (minimalizujemy koszt, maksymalizujemy jakość).
+- **P(front):** 1000 resampli 300 wspólnych pytań; w ilu konfiguracja jest na froncie. 4 runy z pierwszej partii RQ1 nie
+  mają danych per pytanie, więc mają stałą średnią.
+- **„Tak dobra jak najlepsza”:** sparowany bootstrap każdej konfiguracji vs najlepszej.
+
+**Wyniki (composite):**
+
+| Konfiguracja | Composite | $ / 1000 zap. | Front | P(front) |
+|---|---|---|---|---|
+| **baseline: fixed-512, bge-m3, vector, k = 3, gpt-4o-mini** | **0.963** | 0.20 | ✓ | 1.00 |
+| hybrid + Jina, k = 5 | 0.959 | 0.50 | | 0.13 |
+| hybrid α = 0.7, k = 5 | 0.956 | 0.33 | | 0.09 |
+| vector, k = 5 | 0.955 | 0.31 | | 0.01 |
+| gpt-4o | 0.941 | 3.34 | | 0 |
+| k = 1 | 0.939 | 0.09 | ✓ | 1.00 |
+| claude-sonnet-5-5 | 0.929 | 5.02 | | 0 |
+| propositional, k = 5 | 0.714 | 0.07 | ✓ | 1.00 |
+
+```
+composite
+ 0.96 ┤                    ● baseline k=3 ($0.20)     ○ hybrid+Jina ($0.50)
+      │                                               ○ gpt-4o ($3.34)       ○ Sonnet ($5.02)
+ 0.94 ┤          ● k=1 ($0.09)
+      │
+ 0.72 ┤  ● propositional ($0.07)
+      └──────────┬──────────┬───────────────┬───────────────┬────────── $ / 1000 zapytań (skala log)
+               0.1        0.2             1.0             5.0
+      ● = na froncie Pareto       ○ = zdominowane
+```
+
+- Front ma 3 punkty, każdy z P(front) = 1.0. **Baseline jest najlepszy i prawie najtańszy.** Żadna droższa
+  konfiguracja nie jest lepsza: większe k obniża CP, a dłuższe odpowiedzi Claude obniżają AR.
+- Od baseline nie są istotnie gorsze tylko hybrid α = 0.7 przy k = 5 (−0.65 pp) i hybrid + Jina przy k = 5 (−0.38 pp),
+  ale oba są droższe.
+- **Widok correctness:** k = 1 → k = 3 daje +3.3 pp za +$0.11 / 1000 zapytań (≈ 31 pp za $1). Sonnet daje kolejne
+  +1.3–2.0 pp za +$4.8 (≈ 0.3 pp za $1), czyli ok. 100× mniej jakości za dolara, i przewaga jest nieistotna.
+- Wariant bez instrukcji odmowy jest na froncie correctness tylko dlatego, że prompt jest o jedno zdanie krótszy. Przez
+  12.7% halucynacji OOD jest wykluczony z rekomendacji.
+- **Latencja:** wszystko poza rerankerami i HyDE mieści się w 0.95–1.95 s, z czego ok. 1 s to generacja.
+
+| Część hipotezy | Wynik |
+|---|---|
+| nieliniowość, nasycenie | potwierdzona mocniej niż zakładano: nasycenie przy ~$0.20 / 1000 zapytań |
+| 90% jakości za < 10% kosztu | potwierdzona: k = 1 daje 97.5% composite za 1.8% kosztu najdroższej; baseline 100% za 4% |
+| optimum = hybrid + lokalny embedding | częściowo: lokalny bge-m3 tak, hybrid nie (nieodróżnialny od vector, lekko droższy) |
+
+**Ograniczenia RQ6:** efekt selekcji (baseline wybrany na tych samych pytaniach); latencja z różnych dni; front jest
+frontem **zmierzonych** konfiguracji (np. hybrid występuje z composite tylko przy k = 5).
+
+---
+
+## Część IV. Synteza
+
+### 15. Wnioski przekrojowe
+
+Wnioski, które nie wynikają z jednego RQ, tylko z ich zestawienia.
+
+**1. Na tym korpusie retrieval jest bliski nasycenia, więc „ulepszenia” retrievalu nie mają czego poprawiać.**
+Pytania zawierają nazwę produktu, korpus ma 800 produktów, a każdy produkt to 1–2 chunki. Recall@5 ≥ 0.96 dla każdego
+embeddingu (RQ2), recall@10 = 0.987 dla vector (RQ3). Hybrid, reranking i HyDE walczą o kilka pytań. To nie znaczy, że
+te techniki są bezużyteczne: na większym korpusie, z pytaniami bez nazw albo z wieloma podobnymi produktami mogłyby
+pomóc. Znaczy, że ich wartość zależy od tego, czy retrieval ma zapas do poprawy, i warto to sprawdzić przed ich
+wdrożeniem.
+
+**2. Liczy się pierwsza pozycja, a nie samo trafienie do kontekstu.** Trzy RQ pokazują to samo z różnych stron:
+- RQ2: faithfulness spada z ok. 0.96 do 0.80–0.88, gdy właściwy produkt nie jest na pozycji 1;
+- RQ4 E4.2: właściwy chunk na pozycji innej niż 1 to −15 pp correctness, niezależnie od tego, czy jest 3., czy 10.;
+- RQ4 E4.3: gpt-4o odmawia, gdy właściwy produkt jest jednym z trzech w kontekście.
+Wniosek: w RAG ranking (MRR, R@1) jest ważniejszy niż pokrycie (recall@k). Uzasadnia to też, dlaczego większe k nie
+pomaga.
+
+**3. Droższe i nowsze nie znaczy lepsze.** Lokalny bge-m3 ≈ 3-large (5× większy wektor, płatny); Qwen3 (nowszy,
+wysoko w MTEB) < bge-m3; gpt-4o < gpt-4o-mini w faithfulness; Sonnet nieistotnie lepszy za 25× koszt; reranker Cohere
+neutralny przy najwyższej cenie. Rankingi ogólne (MTEB, benchmarki LLM) nie przenoszą się automatycznie na konkretny
+korpus.
+
+**4. Prompt ma większy wpływ niż architektura retrievalu.** Jedno zdanie w prompcie zmienia halucynacje OOD 10×
+(RQ5). Żadna zmiana retrievera nie zmieniła żadnej metryki odpowiedzi o tyle. To samo zdanie psuje obsługę fałszywych
+założeń, więc treść promptu jest pełnoprawną zmienną projektową i wymaga ewaluacji tak jak model.
+
+**5. Metryki mają artefakty, które trzeba znać, zanim się z nich wyciąga wnioski:**
+- answer relevance karze odmowy (0) i dłuższe odpowiedzi (Claude, gpt-4o);
+- context precision karze większe k z definicji;
+- faithfulness nie widzi odpowiedzi o innym produkcie;
+- reguła frazowa odmowy nie działa poza promptem z dokładną frazą;
+- NaN z nieudanych ocen nie są losowe (RQ4).
+Dlatego wnioski opierają się na kilku metrykach naraz i na sędziach dopasowanych do pytania (correctness,
+zachowanie).
+
+**6. Szum sędziego ustala dolną granicę tego, co da się zmierzyć.** Ok. ±1 pp na metrykę RAGAS przy n = 300. Wiele
+„rankingów” w RQ3–RQ4 to różnice w granicach szumu. Testy sparowane z korektą Holma i kontrolne powtórzenia (te same
+konfiguracje w kolejnych RQ) pozwalają tego nie przeoczyć.
+
+**7. Koszt systemu to prawie wyłącznie generacja, a o koszcie generacji decyduje liczba tokenów, nie cennik.**
+Embedding zapytania i retrieval są darmowe (bge-m3 lokalnie) albo marginalne. Koszt rośnie liniowo z k (tokeny
+kontekstu) i zależy od tokenizera (Haiku tańszy w cenniku, droższy na zapytanie). Modele lokalne płacą czasem
+(reranker na CPU: 13–21 s).
+
+**8. Najprostsza konfiguracja wygrała.** Fixed-size chunking, jeden lokalny embedding, vector search, mały LLM, k = 3,
+jedno zdanie o odmowie. Złożone warianty były albo gorsze, albo nieodróżnialne i droższe.
+
+**Odpowiedź na hipotezę główną:** strategie istotnie wpływają na jakość (propositional −25 pp, BM25 −4 pp CR, HyDE −3 pp
+MRR, chunk 256, k = 1, bramka −5 pp, prompt bez odmowy +11 pp halucynacji). Druga część hipotezy, że poprawa jakości
+wiąże się ze wzrostem kosztu, **nie potwierdza się** na tym korpusie. Żadna droższa ani wolniejsza konfiguracja nie
+dała istotnej poprawy. Relacja jakość–koszt ma kształt nasycenia, a nie kompromisu.
+
+### 16. Ograniczenia i zagrożenia trafności
+
+**Trafność zewnętrzna (czy wyniki się uogólniają):**
+- **Jeden korpus, mały i czysty:** 800 opisów produktów, 1128 chunków, po angielsku. Wyniki o nasyceniu retrievalu mogą
+  nie przenieść się na korpusy z tysiącami podobnych dokumentów, długimi dokumentami albo w innym języku. Wersja polska
+  (planowana opcja) nie została zrobiona.
+- **Pytania syntetyczne i jednorodne:** 300 pytań faktograficznych, każde o jeden produkt, zwykle z jego nazwą. Brak
+  pytań wieloetapowych (multi-hop), porównawczych między produktami, konwersacyjnych. Brak ręcznej weryfikacji całego
+  zbioru (pytania OOD przejrzane na próbce).
+- **Sprzęt:** latencja modeli lokalnych to CPU M1. Na GPU reranker byłby dużo szybszy, więc wnioski o latencji
+  rerankera dotyczą tej maszyny.
+
+**Trafność wewnętrzna (czy różnice mają przyczynę, którą wskazujemy):**
+- **Jeden sędzia LLM** (`gpt-4o-mini`) bez kalibracji z ocenami ludzi. Możliwa stronniczość wobec modeli OpenAI
+  (self-preference) w RQ4. Claude wygrywa correctness mimo tego, ale przewaga OpenAI w faithfulness mogłaby być częściowo
+  artefaktem.
+- **Niedeterminizm:** przy temperaturze 0 gpt-4o-mini nie jest w pełni deterministyczny (12/100 odpowiedzi różnych przy
+  powtórzeniu w RQ4). Claude bez kontroli temperatury.
+- **Latencja z publicznych API** zależy od dnia i limitów kluczy (throttling Jiny, limity Cohere trial).
+- **Brak voyage-3** w RQ2; **zamiana rerankera** w RQ5 (bge zamiast Jiny); RQ1 częściowo z dwóch partii runów.
+- **Koszt semantic chunkingu** (embeddingi zdań do wykrywania granic, rzędu $0.01) nie jest liczony w `cost_chunking_usd`.
+
+**Trafność wniosków statystycznych:**
+- **n = 300** daje przedziały ufności szerokości ok. ±1–3 pp dla różnic RAGAS i ±3 pp dla correctness. Mniejsze efekty
+  są niewykrywalne. „Nieistotne” znaczy „nie wykazano”, a nie „brak efektu”.
+- **Projekt sekwencyjny:** wybór zwycięzcy w każdym RQ na tych samych 300 pytaniach, bez osobnego zbioru testowego,
+  daje optymistyczny wynik końcowej konfiguracji (winner's curse). Interakcje między zmiennymi nie są mierzone (np.
+  chunk 1024 z bge-m3).
+
+### 17. Pytania, których można się spodziewać na obronie
+
+**Dlaczego jeden sędzia, i to ten sam model co generator?**
+Stały sędzia jest warunkiem porównywalności: gdyby sędzia zmieniał się z testowanym LLM, zmieniałaby się linijka. Ten
+sam model co generator to ryzyko self-preference, opisane w RQ4. Argument za tym, że nie zniekształca wniosków: Claude
+wygrał correctness mimo sędziego z rodziny OpenAI, a zalecenie (gpt-4o-mini) opiera się na braku istotnej różnicy, a nie
+na przewadze.
+
+**Skąd wiadomo, że różnice to nie szum sędziego?**
+Ze sparowanych testów (bootstrap CI + Wilcoxon), korekty Holma i z powtórzeń tych samych konfiguracji w kolejnych RQ,
+które pokazują szum wprost (ok. ±1 pp na metrykę). Wnioski opierają się tylko na różnicach, które go przekraczają.
+
+**Dlaczego hybrid search nie pomógł, skoro literatura mówi, że pomaga?**
+Bo dense retrieval z bge-m3 już trafia (R@1 0.92, R@10 0.99), a pytania zawierają nazwę produktu, którą dense
+embedding dobrze koduje. BM25 nie wnosi informacji, której dense nie ma: jakość hybrydy rośnie monotonicznie z wagą
+dense. Na korpusach, gdzie dense słabo radzi sobie z kodami i rzadkimi terminami, wynik mógłby być inny.
+
+**Dlaczego propositional chunking wyszedł tak źle, skoro ma być „precyzyjny”?**
+Bo chunk z jednym faktem (18 tokenów) nie niesie kontekstu: top-5 to 5 faktów, często z różnych produktów. Precyzja
+pojedynczego chunka nie pomaga, gdy pytanie wymaga kilku faktów z jednego produktu albo pewności, o który produkt
+chodzi.
+
+**Czy wynik k = 3 nie jest przypadkiem tego datasetu?**
+Częściowo tak. Produkt ma średnio 1.4 chunka, więc k = 3 prawie zawsze pokrywa cały właściwy produkt plus margines na
+pomyłkę rankingu. Przy dłuższych dokumentach optymalne k byłoby większe. Ogólna zasada (kolano przy k, które pokrywa
+typowy dokument z zapasem) jest przenoszalna, konkretna liczba nie.
+
+**Dlaczego bramka na podobieństwie nie pomogła, mimo że cosine ma AUROC 0.99?**
+Bo prompt z instrukcją odmowy już odmawia na pytaniach OOD w 99–100%. Bramka zatrzymuje pytania, na które LLM i tak by
+odmówił, a dodatkowo blokuje 6% pytań in-scope. Rozdzielenie na poziomie retrievalu jest dobre, ale LLM robi to samo
+lepiej, bo czyta treść.
+
+**Co byś zmienił, gdybyś robił to jeszcze raz?**
+Osobny zbiór testowy do potwierdzenia końcowej konfiguracji; zróżnicowane pytania (multi-hop, bez nazw produktów);
+ręczna kalibracja sędziego na próbce; większy korpus, żeby retrieval nie był nasycony; zapis wyników per pytanie od
+pierwszego runu.
+
+**Ile to kosztowało?**
+Ok. $35 w API za wszystkie 76 zalogowanych runów, z sędziami i runami pilotażowymi (rozdział 20). Najdroższe były
+RQ1 (dużo konfiguracji i pilotaże) i RQ4 (gpt-4o, Sonnet).
+
+---
+
+## Część V. Praktyka
+
+### 18. Reprodukcja krok po kroku
+
+**Wymagania:** Python 3.11 (venv), Docker (Qdrant), klucze w `.env`: `OPENAI_API_KEY` (wymagany wszędzie),
+`ANTHROPIC_API_KEY` (RQ4 E4.3), `JINA_API_KEY` (late chunking RQ1, embedding i reranker w RQ2/RQ3), `COHERE_API_KEY`
+(RQ3), `VOYAGE_API_KEY` (opcjonalnie). Runy bez klucza są pomijane z ostrzeżeniem.
+
+```bash
+# 0. Środowisko i infrastruktura
+python -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+docker run -p 6333:6333 -v $(pwd)/data/qdrant:/qdrant/storage qdrant/qdrant
+
+# 1. Dane (raz)
+python data/prepare_dataset.py          # 800 produktów → data/raw/electronics_products.jsonl
+python data/generate_qa_dataset.py      # 300 pytań → data/qa_dataset/in_scope_qa.jsonl
+python data/generate_ood_dataset.py     # 299 pytań OOD → data/qa_dataset/ood_qa.jsonl
+
+# 2. Eksperymenty (każdy ma --dry-run z szacunkiem kosztu tam, gdzie jest drogi)
+python experiments/rq1_chunking/run_experiment.py
+python experiments/rq2_embeddings/run_experiment.py --no-generate             # E2.1 + E2.3
+python experiments/rq2_embeddings/run_experiment.py --config <nazwy runów>    # E2.2
+python experiments/rq3_search/run_experiment.py --no-generate
+python experiments/rq3_search/run_experiment.py --config rq3-strategy-vector ...
+python experiments/rq4_topk_llm/run_experiment.py --experiment e4.1   # potem e4.2, e4.3
+python experiments/rq4_topk_llm/rescore_ragas.py                      # uzupełnienie NaN
+python experiments/rq5_robustness/run_experiment.py                   # E5.1 → E5.2 → E5.3
+
+# 3. Analiza
+jupyter lab experiments/                                  # analysis.ipynb per RQ (RQ6: tylko notebook)
+streamlit run dashboard/app.py                            # strony 2–7: RQ1–RQ6
+mlflow ui --port 5000 --backend-store-uri sqlite:///results/mlflow.db
+
+# 4. Testy (asserty dla shared/ i specyfikacji analiz)
+pytest tests/
+```
+
+Dokładne komendy, nazwy runów i szacunki czasu są w sekcjach „Uruchomienie” plików `docs/RQx_*.md`.
+
+**Co gwarantuje powtarzalność:** seedy (QA 42, OOD 42, bootstrap 42), temperatura 0 (generacja OpenAI, sędzia,
+propositional, HyDE), cache propozycji (`data/processed/propositions_*.jsonl`), odcisk indeksu, pinowane wersje
+bibliotek (`ragas==0.4.3`), wszystkie parametry w `shared/config.py`, jedna reguła wyboru runów (`results_io`).
+**Czego nie gwarantuje:** identycznych werdyktów sędziego i odpowiedzi LLM (niedeterminizm API, ok. ±1 pp) ani latencji.
+
+### 19. Mapa repozytorium
+
+| Gdzie | Co |
+|---|---|
+| `shared/config.py` | wszystkie parametry; każda decyzja z RQ ma komentarz z uzasadnieniem |
+| `shared/rag_pipeline.py` | pętla oceny wspólna dla wszystkich RQ (`evaluate_queries`) |
+| `shared/metrics.py` | metryki retrieval, RAGAS, sędzia poprawności i zachowania |
+| `shared/stats.py` | bootstrap, Wilcoxon, Holm, tabela istotności |
+| `experiments/rqN_*/run_experiment.py` | definicje konfiguracji i uruchomienie |
+| `experiments/rqN_*/analysis_spec.py` | rodziny testów i definicje analiz wspólne dla notebooka i dashboardu (RQ3–RQ6) |
+| `experiments/rq4_topk_llm/lost_in_middle.py` | układ kontekstu E4.2 |
+| `experiments/rq5_robustness/gate.py` | kalibracja progu bramki |
+| `experiments/rqN_*/analysis.ipynb` | pełna analiza z wykresami |
+| `dashboard/pages/2_…7_…` | interaktywne strony RQ1–RQ6 |
+| `results/rqN_*/…/results.csv`, `per_query/` | wyniki (średnie i per pytanie) |
+| `results/mlflow.db` | historia runów MLflow |
+| `data/raw/`, `data/qa_dataset/`, `data/processed/` | korpus, pytania, cache propozycji |
+| `tests/` | testy pytest dla `shared/` i specyfikacji analiz |
+| `docs/RQx_*.md` | pełna dokumentacja i tabele każdego RQ |
+
+### 20. Koszty i czas całego badania
+
+Koszt z `results.csv` (system + sędziowie, z runami pilotażowymi na 50 pytaniach i powtórzeniami):
+
+| RQ | Runy | Koszt API |
+|---|---|---|
+| RQ1 | 23 (9 pilotażowych na 50 pytaniach, 9 pełnych, 5 powtórzeń z zapisem per pytanie) | $12.75 |
+| RQ2 | 8 retrieval + 3 end-to-end | $2.56 |
+| RQ3 | 11 retrieval + 5 end-to-end | $4.91 |
+| RQ4 | 5 + 5 + 4 (w tym $0.43 na uzupełnienie ocen RAGAS) | $11.99 |
+| RQ5 | 12 | $2.43 |
+| RQ6 | 0 (analiza) | $0 |
+| **Razem** | **76** | **ok. $34.65** |
+
+Nie wliczone: generacja zbiorów pytań (rzędu $0.1–0.5), nieudane próby (np. Jina bez salda), lokalne modele (czas
+CPU). Ok. 76% kosztu ($26.26) to sędziowie (pomiar), a nie system. Pełny run end-to-end na 300 pytaniach kosztuje ok. $0.8, z czego
+system ok. $0.1.
+
+Czas: run end-to-end to ok. 10 min–1 h (zależnie od RAGAS i limitów API). Indeks bge-m3 to ok. 11 min na CPU (raz).
+Runy z lokalnym rerankerem w RQ5 to kilka godzin (ok. 21 s na pytanie).

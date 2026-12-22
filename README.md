@@ -1,6 +1,6 @@
 # RAG Evaluation — Badanie Jakości Systemów Retrieval-Augmented Generation
 
-> Praca magisterska | Politechnika / Uniwersytet | 2025–2026
+> Praca magisterska |  Uniwersytet WSB | 2025–2026
 
 ## Temat
 

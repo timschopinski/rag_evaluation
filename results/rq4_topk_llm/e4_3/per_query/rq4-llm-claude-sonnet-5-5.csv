@@ -1,0 +1,671 @@
+question_id,precision@3,recall@3,mrr,ndcg@3,precision@1,recall@1,ndcg@1,mrr@1,mrr@3,precision@5,recall@5,ndcg@5,mrr@5,precision@10,recall@10,ndcg@10,mrr@10,retrieval_latency_ms,query_embedding_ms,dense_search_ms,generation_latency_ms,input_tokens,output_tokens,refusal,provider_refusal,answer,total_latency_ms,context_precision,context_recall,answer_relevance,faithfulness,answer_correctness
+q_0000,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,3874.6149170001445,3844.6902920004504,29.911790999904042,1534.4241250022606,1709,50,0.0,0.0,"The KOOSLA power strip can connect and charge up to 5 devices simultaneously, using its 2 AC outlets and 3 USB ports.",5409.039042002405,0.9999999999,1.0,0.9659324110843078,1.0,1.0
+q_0001,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,225.18066599877784,215.18345799995586,9.981625000364147,1202.1958750010526,2187,68,0.0,0.0,"The WisFox keyboard and mouse combo uses 2.4G wireless technology, connected through a micro USB receiver (plug and play, no drivers needed) with an effective range of up to 33 feet.",1427.3765409998305,0.8333333332916666,1.0,0.93960629473403,1.0,1.0
+q_0002,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,182.42258399914135,172.10383299971,10.301958998752525,1407.9817499987257,2590,150,0.0,0.0,"The BENTOBEN case is designed for the following iPad models (10.2 inch):
+
+- **iPad 9th Generation (2021)** – Models A2602 / A2603 / A2604 / A2605
+- **iPad 8th Generation (2020)** – Models A2270 / A2428 / A2429 / A2430
+- **iPad 7th Generation (2019)** – Models A2197 / A2198 / A2200
+
+It is not compatible with any other models.",1590.404333997867,0.99999999995,1.0,0.9255123240131115,1.0,1.0
+q_0003,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,165.78279200257384,153.70145800261525,12.065958999301074,1774.8662079975475,2294,37,0.0,0.0,The Kasa Cam Outdoor Extension Cable (KA200E) has a 15-foot cable.,1940.6490000001213,0.9999999999,1.0,0.9263763921189864,1.0,1.0
+q_0004,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,183.40195900236722,173.52470900004846,9.858165998593904,1127.0044580014655,2613,71,0.0,0.0,"The Amzer Neoprene Sleeve is made of shock-absorbing, weather-resistant neoprene. It has a non-abrasive, smooth, non-scratch interior lining to protect your device's screen.",1310.4064170038328,0.8333333332916666,1.0,0.9314560403580713,1.0,1.0
+q_0005,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,1.0,0.31546487678572877,0.125,176.44724999991013,168.6336669990851,7.789040999341523,3019.454624998616,2609,383,0.0,0.0,"The context describes three different cases, each with its own compatibility:
+
+**iCasso case (Serenity Blue):** Compatible only with the MacBook Pro 13 inch, 2016-2020 releases: A2338 (M1), A2251, A2289, A2159, A1989, A1706 (with Touch Bar), and A1708 (without Touch Bar).
+
+**Batianda case (Creative Brain):** Compatible with the MacBook Pro 13 inch with Touch Bar, 2020-2022 (M2 chip) releases: A2338 (M1), A2289, A2251. The case itself also fits the 2016-2019 models A2159, A1989, A1706, and A1708 (with Type-C ports), but the keyboard cover does not fit those models.
+
+**CiSoo Hydrangea case:** Compatible only with the MacBook Pro 16 inch with Retina Display, Touch Bar, and Touch ID, 2019 release (A2141). It is not compatible with the 13 or 15 inch models.
+
+If you are asking about a specific case, let me know which one. You should also check the model number (""Axxxx"") on the back of your MacBook before purchasing.",3195.901874998526,0.3333333333,1.0,0.0,0.9166666666666666,1.0
+q_0006,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,185.1600839981984,180.19770800310653,4.933624997647712,1454.0205420016719,1167,40,0.0,0.0,"The Fire HD 10 Tablet has a 10.1"" HD display (1280 x 800, 149 ppi).",1639.1806259998702,0.9999999999,1.0,0.8609242371727767,1.0,1.0
+q_0007,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,152.82779100016342,148.6544999970647,4.157667000981746,1811.3842079983442,2343,207,0.0,0.0,"The maximum compatible screen display size depends on the specific RICHEN case:
+
+- **Neoprene case (Context 1):** Listed with a 13.3-inch standing screen display size, and described as compatible with 11–13.3 inch laptops.
+- **Case in Context 2:** Listed with a 13-inch standing screen display size.
+- **Canvas shoulder bag (Context 3):** Compatible with 11–13 inch laptops, and it also lists a 12.9-inch iPad Pro as compatible.
+
+Overall, the largest screen size across the RICHEN cases is **13.3 inches** (the neoprene case).",1964.2119989985076,0.9999999999666667,1.0,0.9837501840143744,0.875,1.0
+q_0008,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,1.0,0.38685280723454163,0.2,0.1,1.0,0.38685280723454163,0.2,176.0896670020884,168.01683300218428,8.059457999479491,2877.0836670009885,2038,193,0.0,0.0,"The answer depends on which product you mean, since the context covers three:
+
+- **Ceeyali Hook and Loop Cable Ties (Context 1):** The 30-pack contains 15 straps about 8 inches long and 15 straps about 12-13 inches long.
+- **TNP Products Universal Power Cord (Context 2):** Each cable is 1 foot long (2-pack).
+- **Security-01 DC Power Splitter Cable (Context 3):** Each cable is 0.33 meters long (2-pack).
+
+If you meant a specific product, let me know and I can narrow it down.",3053.173334003077,0.0,0.0,0.0,0.8,0.0
+q_0009,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.77904199968907,160.87612499904935,5.886625000130152,1061.3419590008561,2316,38,0.0,0.0,"The Apevia Aura-P-BK case supports ATX, Micro ATX, and ITX motherboards.",1228.1210010005452,0.9999999999,1.0,0.9785481405826725,1.0,1.0
+q_0010,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.42970799977775,161.5760409986251,9.83829200049513,884.3787500009057,1479,18,0.0,0.0,The kwmobile case is made of soft silicone.,1055.8084580006835,0.9999999999,1.0,0.9999995365180002,1.0,1.0
+q_0011,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,175.14804099846515,169.74433300129022,5.386791999626439,889.5986249990528,2554,25,0.0,0.0,The GTSE zip ties have a tensile strength of 40 lb.,1064.746665997518,0.9999999999,1.0,0.9972265975960043,1.0,1.0
+q_0012,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.8766249998298,157.69975000148406,6.161291999887908,1503.2291669995175,2504,164,0.0,0.0,"The ZtotopCase is designed for the iPad 10.2 Inch models from 2021/2020/2019:
+
+- **iPad 9th Generation (2021):** Models A2603, A2604, A2605
+- **iPad 8th Generation (2020):** Models A2270, A2428, A2429, A2430
+- **iPad 7th Generation (2019):** Models A2200, A2197, A2198
+
+The listing advises checking the back of your iPad to verify the ""Axxx"" model number before purchase.",1667.1057919993473,0.9999999999,1.0,0.9109183081406815,1.0,1.0
+q_0013,0.3333333333333333,1.0,0.3333333333333333,0.5,0.0,0.0,0.0,0.0,0.3333333333333333,0.4,1.0,0.5,0.3333333333333333,0.2,1.0,0.5,0.3333333333333333,178.3666249975795,173.2821250006964,5.065374996775063,1251.9761670009757,2032,88,0.0,0.0,"The Dteck case is made from premium PU (synthetic) leather for the exterior, with a soft silicone gel interior/back shell. The Fire HD 10 version also describes a textured fabric combined with the PU leather and a soft TPU back shell for shock protection.",1430.3427919985552,0.5833333333041666,1.0,0.8997014184244195,1.0,1.0
+q_0014,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,173.37612499977695,165.40529100166168,7.955541997944238,959.3466660007834,1893,36,0.0,0.0,The battery playing lead time of the OhO Bluetooth Sunglasses is up to 10 hours.,1132.7227910005604,0.9999999999,1.0,0.9103542729835908,1.0,1.0
+q_0015,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,165.4499169999326,156.87883300051908,8.5575000011886,1362.980374997278,2041,55,0.0,0.0,"The exterior of the KIQ case is made of soft silicone rubber gel that wraps around the hard plastic outer layer, adding protection and a comfortable grip.",1528.4302919972106,0.9999999999,1.0,0.7760469071318484,1.0,1.0
+q_0016,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,1.0,0.38685280723454163,0.2,0.1,1.0,0.38685280723454163,0.2,161.92962499917485,156.86820799965062,5.042125001637032,1502.83754100019,2002,55,0.0,0.0,The AOFOTO backdrop is 8x8 ft (2.5 x 2.5 meters). Its listed product dimensions are 96 x 96 inches.,1664.7671659993648,0.9999999999666667,1.0,0.7452671175475126,1.0,1.0
+q_0017,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.23083299823338,158.86858299927553,9.346541999548208,1137.2526660015865,2402,67,0.0,0.0,"The Plugable USB C to HDMI Adapter supports up to 4K at 30Hz. It also supports other resolutions, such as 1920x1080 and 2560x1440, at 60Hz.",1305.4834989998199,0.9999999999,1.0,0.8502126122899513,1.0,1.0
+q_0018,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,157.48479099784163,150.11829100330942,7.352624998020474,1073.5185839985206,1860,64,0.0,0.0,"The Plantronics .Audio 645 USB headset offers a choice between analog and USB connectivity, making it easy to plug and play. (The specifications also list its connectivity technology as wired.)",1231.0033749963623,0.9999999999,1.0,0.9767013224380513,1.0,1.0
+q_0019,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.86124999978347,159.57212500143214,7.275874999322696,1063.3704169995326,2041,57,0.0,0.0,The TEMLOCK Dust Cover is designed for the Audio-Technica AT-LP120XUSB turntable. It is not compatible with the AT-LP120.,1230.231666999316,0.9999999999,1.0,0.882088625985924,1.0,1.0
+q_0020,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.84308400243754,170.11387499951525,8.7147090016515,2615.3410420010914,1440,360,0.0,0.0,"The ASURION protection plans described cover the following:
+
+- **Accidental damage:** Drops, spills, and cracked screens due to normal use are covered from day one (for portable products).
+- **Malfunctions:** Covered after the manufacturer's warranty ends.
+- **Power surges:** The 4 Year Housewares plan covers these from day one.
+- **Repairs and costs:** The 4 Year Housewares plan includes repairs, parts, labor, and transport. The Toy and Camera plans have no additional cost for repairs, with parts, labor, and shipping included.
+- **Start date:** Coverage begins on the date of purchase.
+
+**Claims:** If a covered product can't be repaired, Asurion may send an Amazon e-gift card for the purchase price or replace/repair it. The 2 Year Toy and 3 Year Camera plans also include 24/7 expert tech help for setup, connectivity, and troubleshooting.
+
+Coverage details vary slightly by plan (Housewares, Toy, or Camera), and full terms are in the ""User Guide"" under ""Product guides and documents.""",2794.184126003529,0.9999999999666667,1.0,0.9794499127594719,1.0,1.0
+q_0021,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,166.61962500074878,156.98862499993993,9.617625000828411,1038.884583998879,1551,35,0.0,0.0,The maximum speed of the Punoge Small USB Desk Fan is up to 3300 RPM.,1205.5042089996277,0.9999999999,1.0,0.9999996569356177,1.0,1.0
+q_0022,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.22820799905458,158.96595899903332,4.245957999955863,1197.8116249993036,2083,42,0.0,0.0,"The HARBORY Protective Silicone Case Cover is made from premium silicone, which is soft and smooth to the touch.",1361.0398329983582,0.9999999999666667,1.0,0.9999996110835648,1.0,1.0
+q_0023,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,174.40466699918034,166.98104099850752,7.408750003378373,1739.3997920007678,1453,172,0.0,0.0,"Based on the XIAOXI Cable Clips (Context 1), each clip measures:
+
+- **Length:** 29mm / 1.16 inch
+- **Width:** 11mm / 0.45 inch
+- **Height:** 11mm / 0.45 inch
+
+They fit cables up to a maximum diameter of 7mm / 0.27 inch.
+
+For the BlackVue clips (Context 2), the context lists only package dimensions (6.75 x 4.2 x 0.2 inches), not the size of each individual clip.",1913.804458999948,0.99999999995,1.0,0.7407997556385059,1.0,1.0
+q_0024,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,180.7983750004496,173.03937500037136,7.745417002297472,1876.219707999553,1927,108,0.0,0.0,"Based on the product information, Wekin replacement bands are compatible with:
+
+- **Fitbit Charge 2 and Charge 2 HR** (Wekin silicone bands)
+- **Fitbit Alta, Alta HR, and Ace** (Wekin TPU bands)
+
+The trackers themselves are not included with either product.",2057.0180830000027,0.49999999995,1.0,0.8462546001452093,0.6,1.0
+q_0025,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.64687500230502,163.10637499918812,10.524458000872983,1755.6083330018737,1840,51,0.0,0.0,"The Novoflex MFT/LER Adapter is designed for Leica R lenses, allowing them to be used on Micro Four Thirds cameras.",1929.2552080041787,0.9999999999,1.0,0.7037307227625108,1.0,1.0
+q_0026,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,160.06012499929057,151.05512499940232,8.989958001620835,1714.8822080016544,2127,88,0.0,0.0,"The Letton Wireless Keyboard and Mouse Combo uses a 2.4GHz wireless connection. It is plug and play, needs no software or driver, and offers a range of up to 33 feet. The USB receiver is stored at the bottom of the mouse.",1874.942333000945,0.9999999999666667,1.0,0.8223381239723105,1.0,1.0
+q_0027,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.91154099965934,171.82937499819673,9.06754099924001,978.2927920023212,1138,24,0.0,0.0,The Amazon Fire TV Omni Series is 65 inches.,1159.2043330019806,0.9999999999,1.0,0.9828643556273532,1.0,1.0
+q_0028,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,167.74520800026949,160.59704199869884,7.1335419997922145,1714.8452500005078,1824,119,0.0,0.0,"The Xhwykzz adapter provides a one-way HDMI male to VGA male connection. It transmits video from an HDMI-compatible device (such as a laptop, PC, Xbox, DVD player, or TV box) to a VGA-compatible display (such as a monitor, projector, or HDTV). It does not support reverse use (VGA to HDMI).",1882.5904580007773,0.9999999999,1.0,0.7161226246613769,1.0,1.0
+q_0029,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,179.61245799961034,172.4839590024203,7.114374999218853,2994.2676669998036,2437,442,0.0,0.0,"The provided information covers three different DTTO cases, each with its own compatibility:
+
+1. **DTTO Kindle Paperwhite Case (Blossom):** Designed for the Amazon 6.8"" Kindle Paperwhite (11th Generation, 2021). It does not fit the 6"" Kindle Paperwhite 10th Generation (2018), any Paperwhite generations prior to 2021, the standard Kindle, or the Kindle Touch.
+
+2. **DTTO iPad Mini 6 Case (Sandy Wave):** Designed for the Apple iPad Mini 6th Generation 8.3"" (2021), model numbers A2567/A2568/A2569. It is not compatible with any other iPad model.
+
+3. **DTTO iPad Air Case (Black):** Designed for the Apple iPad Air 5th/4th Generation 10.9"" (2022/2020), model numbers A2588/A2589/A2591/A2316/A2324/A2325/A2072. It also fits the iPad Pro 11"" (2021/2020/2018, 1st/2nd/3rd Gen), model numbers A2377/A2459/A2301/A2228/A2068/A2230/A1980/A2013/A1934. It is not compatible with any other iPad model.
+
+If you tell me which specific case you're asking about, I can give you more detail.",3173.880124999414,0.9999999999,1.0,0.0,0.9375,1.0
+q_0030,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,162.86775000116904,154.47924999898532,8.374291999643901,1683.1966249992547,1359,24,0.0,0.0,"The Fire HD 8 Tablet has an 8"" HD display.",1846.0643750004238,0.9999999999,1.0,0.7793222767579323,1.0,1.0
+q_0031,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,158.46483299901593,144.29949999976088,14.142708998406306,1285.2607079985319,2394,92,0.0,0.0,"The input voltage range is AC 100-240V (with a frequency of 50-60Hz). This applies to each of the listed chargers, though the Chromebook Charger 45W (UNAWUDOH) lists its input as AC 100-240V~1.3A 56-60Hz.",1443.7255409975478,0.9999999999,1.0,0.7592323403580084,0.6666666666666666,1.0
+q_0032,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,160.06349999952363,153.55999999883352,6.484958001237828,1057.9647080012364,2417,52,0.0,0.0,"The AMAFACE Skull Wireless Earbuds feature a skeleton/skull design, giving them a unique appearance aimed at skull lovers.",1218.02820800076,0.9999999999,1.0,0.9333339063311651,1.0,1.0
+q_0033,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.97812500226428,158.73295799974585,9.2261249992589,1701.6947090014582,1946,28,0.0,0.0,The AJA U-TAP SDI supports frame rates up to 1080p60.,1869.6728340037225,0.9999999999,1.0,0.9004900492259008,1.0,1.0
+q_0034,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,163.69641600249452,158.17741700084298,5.498499998793704,1548.165541000344,2388,62,0.0,0.0,The Canon EOS 4000D / Rebel T100 has an 18.0 megapixel (18MP) APS-C CMOS sensor. It also records Full HD 1080p video.,1711.8619570028386,0.9999999999666667,1.0,0.8571969730843346,1.0,1.0
+q_0035,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.90045800007647,160.0319999997737,7.8517920010199305,1356.383000002097,2144,49,0.0,0.0,"The eForCity Leather Case with Stand is compatible with the Samsung Galaxy Tab 2 P3100 7.0"" tablet.",1524.2834580021736,0.9999999999,1.0,0.8095085381364409,1.0,1.0
+q_0036,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,178.34445900007267,169.78758300319896,8.541583996702684,3518.393583002762,2470,524,0.0,0.0,"The question refers to ""this case,"" but the context describes three different cases, and compatibility varies slightly between them:
+
+**LEDNICEKER case (Light Blue+Black):**
+- iPad 9.7"" 2018 (6th Gen, A1893, A1954)
+- iPad 9.7"" 2017 (5th Gen, A1822, A1823)
+- iPad Air 2 (A1566, A1567)
+- *Not* compatible with iPad Air 10.5"" (3rd Gen, 2019) or iPad mini models.
+
+**LTROP case (Turquoise):**
+- iPad 9.7"" 2018 (6th Gen, A1893, A1954)
+- iPad 9.7"" 2017 (5th Gen, A1822, A1823)
+- iPad Air 2 (A1566, A1567)
+- iPad Air (A1474, A1475, A1476)
+- iPad Pro 9.7"" 2016 (A1673, A1674, A1675)
+
+**Pefcase (Brown PU Leather Folio):**
+- iPad 9.7"" 2018 (6th Gen, A1893, A1954)
+- iPad 9.7"" 2017 (5th Gen, A1822, A1823)
+- iPad Air 2 (A1566, A1567)
+- iPad Air (A1474, A1475, A1476)
+- *Not* compatible with iPad Pro 9.7"" 2016 or iPad 2/3/4.
+
+All three fit the iPad 6th Gen, 5th Gen, and iPad Air 2. If you tell me which specific case you're asking about, I can narrow it down.",3696.738042002835,0.0,0.0,0.0,0.9166666666666666,0.0
+q_0037,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,169.93612499936717,163.60599999825354,6.312292000075104,3058.232167000824,2514,64,0.0,0.0,"The HP Slim Desktop Tower PC uses an Intel Celeron G5905 processor (2 cores, 2 threads, 4MB cache, 3.5GHz base frequency).",3228.1682920001913,0.99999999995,1.0,0.9999995644010737,1.0,1.0
+q_0038,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,182.8678329984541,177.14479200003552,5.706208001356572,2012.2275409994472,2057,60,0.0,0.0,"The VAESIDA case is compatible with the 12-inch MacBook with Retina Display (2015-2017), model number A1534. It is not compatible with any previous MacBook models.",2195.0953739979013,0.99999999995,1.0,0.9514811817562551,1.0,1.0
+q_0039,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,164.4302909990074,158.59754100165446,5.817499997647246,1737.2611249993497,1861,164,0.0,0.0,"The Vimorco case is compatible with:
+
+- **iPad 9.7 inch, 2018 (6th Generation)**: Model numbers A1893, A1954
+- **iPad 9.7 inch, 2017 (5th Generation)**: Model numbers A1822, A1823
+- **iPad Air 2**: Model numbers A1566, A1567
+- **iPad Air (1st Generation)**: Model numbers A1474, A1475, A1476
+
+It is not compatible with other iPad models.",1901.6914159983571,0.9999999999,1.0,0.9635670033227685,0.8,1.0
+q_0040,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.77254200112657,158.1116249981278,8.647292001114693,1425.0636249998934,1864,42,0.0,0.0,The PRUNUS J-982 Pocket Radio measures 1.65 x 0.68 x 3.26 inches.,1591.83616700102,0.9999999999,1.0,0.999999756724038,1.0,1.0
+q_0041,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,162.58233299959102,154.57354099999066,7.995834002940683,1130.058624999947,1711,54,0.0,0.0,"The TEAMGROUP GO Card has a storage capacity of 256GB per card. The listing is for a 2-pack, so you receive two 256GB cards.",1292.640957999538,0.9999999999,1.0,0.922074660329813,1.0,1.0
+q_0042,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,156.9549170017126,150.4285000009986,6.506790999992518,2238.2474160003767,2071,44,0.0,0.0,"The FDUCE USB PC microphone uses a USB connector (Connector Type: USB, Connectivity Technology: USB).",2395.2023330020893,0.99999999995,1.0,0.9999996470029678,1.0,1.0
+q_0043,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.58650000198395,169.56691599989426,9.002000002510613,1144.6089999990363,1637,31,0.0,0.0,The Kindle Fire Skin Kit has a special non-glare matte/satin finish.,1323.1955000010203,0.9999999999,1.0,0.9219910421122383,1.0,1.0
+q_0044,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,188.03787499928148,178.27466699964134,9.750208002515137,3120.836917001725,2178,484,0.0,0.0,"The answer depends on which case you mean, since the context covers three:
+
+**ESR Case (Context 1)** is compatible with:
+- iPad 9th Generation 2021 (A2602, A2604, A2603, A2605)
+- iPad 8th Generation 2020 (A2270, A2428, A2429, A2430)
+- iPad 7th Generation 2019 (A2197, A2200, A2198)
+
+**Wenlaty Case (Context 2)** is compatible with iPad 9th/8th/7th Generation (10.2 inch, 2021/2020/2019), models A2602, A2603, A2604, A2605, A2270, A2428, A2429, A2430, A2197, A2200, A2198. It is not compatible with any other devices.
+
+**SUPLIK Kids Case (Context 3)** is compatible with:
+- iPad 9.7"" 2018 (6th Gen: A1893, A1954)
+- iPad 9.7"" 2017 (5th Gen: A1822, A1823)
+- iPad Air 1 (A1474, A1475, A1476)
+- iPad Air 2 (A1566, A1567)
+- iPad Pro 9.7 (A1673, A1674, A1675)
+
+It does not work with iPad Air 3 (10.5""), Air 4/5 (10.9""), iPad 7/8 (10.2""), or iPad 1/2/3/4 (9.7"").
+
+If you tell me which case you're asking about, I can narrow it down.",3308.8747920010064,0.3333333333,1.0,0.0,0.875,1.0
+q_0045,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.71662500186358,160.99012500126264,10.712415998568758,2046.942749999289,2516,117,0.0,0.0,The Metra TYTO-01 JBL Amplifier Interface Harness is designed for select 2005-2007 Toyota vehicles with a JBL or JBL Synthesis amplified audio system. The product description also lists it as a wiring harness for select 2003-2008 Toyota vehicles with JBL/JBL Synthesis audio systems.,2218.6593750011525,0.9999999999,1.0,0.9100044662709554,1.0,1.0
+q_0046,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,171.35012499784352,163.0191250005737,8.316790997923817,957.2824170027161,1999,47,0.0,0.0,The Dakine Prom 25L woman's backpack can accommodate a laptop up to 14 inches in its padded laptop sleeve.,1128.6325420005596,0.9999999999,1.0,0.957375919009095,1.0,1.0
+q_0047,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.2205830028397,154.96908299974166,8.238042002631119,970.7764170016162,1883,42,0.0,0.0,The SMSL Q5 Pro's maximum output power at 4 ohms is 45W + 45W (45W per channel).,1133.997000004456,0.9999999999,1.0,0.9815916740268206,1.0,1.0
+q_0048,0.3333333333333333,1.0,0.3333333333333333,0.5,0.0,0.0,0.0,0.0,0.3333333333333333,0.2,1.0,0.5,0.3333333333333333,0.1,1.0,0.5,0.3333333333333333,176.34850000104052,172.32099999819184,4.010374999779742,1763.1518749985844,1291,162,0.0,0.0,"The maximum output power depends on which product you mean:
+
+- **12V 2A DC Power Supply (Context 3):** 24W max (12V DC, 2A).
+- **Wall mount adapter (Context 2):** 65 watts (3.25 Amps output current).
+- **TROOX Nintendo Switch adapter (Context 1):** The output is listed as 5.0V at 2.6A, but a wattage isn't stated.
+
+If you tell me which product you're asking about, I can be more specific.",1939.500374999625,0.8333333332916666,1.0,0.0,0.7142857142857143,1.0
+q_0049,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,181.29195800065645,173.64104199805297,7.634249999682652,1250.9500419982942,1684,55,0.0,0.0,"The Adjustable Universal Backdrop Board Bracket pack includes 4 adjustable brackets, which fit 2 or 3 boards for a background setup.",1432.2419999989506,0.99999999995,1.0,0.6546957652658013,1.0,1.0
+q_0050,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,185.43641599899274,173.5441249984433,11.87466700139339,1968.6416250006005,1845,196,0.0,0.0,"Based on the product information, KECC offers cases for different MacBook Pro models:
+
+**MacBook Pro 13 inch (2016-2020 release)**: Compatible with model numbers A2159, A1989, A1706, and A1708 (2020/2019/2018/2017/2016, with or without Touch Bar).
+
+**MacBook Pro Retina 13 inch (2012-2015 release)**: Compatible with model numbers A1502 and A1425 (2015/2014/2013/2012, with Retina Display).
+
+The listings advise checking your model number before ordering to ensure you get the correct size.",2154.078040999593,0.49999999995,1.0,0.9707063941697242,1.0,1.0
+q_0051,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.34641600042232,152.42183299778844,10.909625001659151,1061.8212080007652,2368,41,0.0,0.0,"The maximum rotational speed of the Zalman CPU Fan (CNPS2X) is 2,600 RPM.",1225.1676240011875,0.9999999999,1.0,0.9605173925340745,1.0,1.0
+q_0052,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,162.2723340005905,153.13454200077103,9.123708001425257,1890.2167080013896,2337,247,0.0,0.0,"The Metra GMOS-LAN-04 interface fits the following vehicles:
+
+- **Chevrolet Cobalt** (2007-2010)
+- **Chevrolet HHR** (2006-2011)
+- **Chevrolet Malibu** (2008-2012)
+- **Pontiac G5** (2007-2009)
+- **Pontiac G6** (2009-2010)
+- **Pontiac Solstice** (2006-2009)
+- **Saturn Aura** (2007-2009)
+- **Saturn Sky** (2007-2009)
+
+It is also described as compatible with amplified 2006-07 Chevrolet HHR, Pontiac Solstice, and Saturn Sky vehicles that use the GMLAN data bus system.",2052.48904200198,0.9999999999,1.0,0.8792100728286624,0.5833333333333334,1.0
+q_0053,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.2,1.0,0.6309297535714575,0.5,177.683916001115,170.56933399726404,7.100000002537854,1661.1799169986625,2002,29,0.0,0.0,The backdrop is 8x8 ft (2.5 x 2.5 meters).,1838.8638329997775,0.49999999995,0.5,0.9227082210125305,1.0,0.0
+q_0054,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.11229100232595,163.18587499699788,9.911917000863468,1260.2120000010473,1981,38,0.0,0.0,The Interlogix TX-E221 Recessed Door/Window Sensor operates at 319.5MHz.,1433.3242910033732,0.9999999999,1.0,0.9490550466580797,1.0,1.0
+q_0055,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.12695799712674,159.26649999892106,10.8446250014822,956.2661669988302,1493,42,0.0,0.0,The KZ ZSX has six drivers: one dynamic driver and five balanced armature drivers (1DD+5BA).,1126.393124995957,0.99999999995,1.0,0.80459006222861,1.0,1.0
+q_0056,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,179.90800000188756,171.7580420008744,8.135832998959813,2275.9672089996457,1407,116,0.0,0.0,"The color depends on the product:
+
+- **KS K-STORM Silicone Mushroom Earbud EarTips**: Transparent
+- **Replacement Eartips for Beats Powerbeats 3 (Sqrmekoko)**: White
+- **Plantronics 89037-03 Ear Tips Kit (Voyager Legend)**: Black",2455.875209001533,0.49999999995,1.0,0.6968618091880594,0.75,0.0
+q_0057,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.9941660008335,160.46558399830246,9.513624998362502,2858.4071660006884,2026,28,0.0,0.0,The ICE 100mm ND1000 Square Filter is made of optical glass.,3028.401332001522,0.9999999999666667,1.0,0.9359490481738771,1.0,1.0
+q_0058,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.4089170008083,155.20824999839533,11.175875002663815,1213.0599170013738,2509,62,0.0,0.0,"The Universal Travel Adapter can charge 5 devices at the same time. It has 3 Micro USB ports, 1 USB Type-C port, and 1 Universal AC socket.",1379.4688340021821,0.9999999999,1.0,0.9573622261044945,1.0,1.0
+q_0059,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,165.18304100100067,155.66070799832232,9.505458001513034,1570.6315419993189,2075,135,0.0,0.0,"The Newmowa AGR2 Attachment Grip is compatible with the following Sony cameras:
+
+- Sony DSC-RX100
+- Sony DSC-RX100M2 (RX100 II)
+- Sony DSC-RX100M3 (RX100 III)
+- Sony DSC-RX100M4 (RX100 IV)
+- Sony DSC-RX100M5 (RX100 V)",1735.8145830003195,0.9999999999,1.0,0.8980729091849459,1.0,1.0
+q_0060,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.55095900167362,173.55466699882527,8.980458002042724,906.7912499995145,1851,28,0.0,0.0,The OLED module has a resolution of 128 x 64 pixels (128x64).,1089.3422090011882,0.9999999999,1.0,0.9999995676046748,1.0,1.0
+q_0061,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,161.7242920001445,153.4449169994332,8.263957999588456,2024.198166000133,2289,270,0.0,0.0,"The BRAECNstock case fits the Apple MacBook Pro 13-inch **with Retina display** (no CD-ROM drive), models **A1502** and **A1425**:
+
+- **A1502** (2015, 2014, 2013 releases): MF843LL/A, MF841LL/A, MF840LL/A, MF839LL/A, MGX72LL/A, MGX82LL/A, MGX92LL/A, ME864LL/A, ME865LL/A, ME866LL/A
+- **A1425** (October 2012 release): MD212LL/A, MD213LL/A, ME662LL/A, ME664LL/A
+
+It does **not** fit the standard MacBook Pro 13-inch with a CD-ROM drive. Check the ""A1xxx"" model number on the back of your laptop before purchasing.",2185.9224580002774,0.99999999995,1.0,0.9119843769795649,1.0,1.0
+q_0062,0.3333333333333333,1.0,0.3333333333333333,0.5,0.0,0.0,0.0,0.0,0.3333333333333333,0.2,1.0,0.5,0.3333333333333333,0.1,1.0,0.5,0.3333333333333333,168.36987500209943,164.0633329989214,4.289417000109097,2357.650833997468,2544,273,0.0,0.0,"The answer depends on which MoKo case you mean, since the context lists two iPad cases:
+
+- **MoKo iPad Mini case (Blue, silicone back cover):** Compatible with iPad Mini 1 (2012), iPad Mini 2 (2013), and iPad Mini 3 (2014) 7.9"" tablets only. It will NOT fit the iPad Mini 4 (2015).
+- **MoKo iPad Air case (Dreamy Nebula, trifold stand):** Compatible with iPad Air 5th Generation 10.9"" (2022; models A2588, A2589, A2591) and iPad Air 4th Generation 10.9"" (2020; models A2324, A2325, A2072, A2316).
+
+The third product (Indigo) is for Kindle Fire HD 10 tablets, not iPads.",2526.0207089995674,0.3333333333,1.0,0.0,1.0,1.0
+q_0063,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,178.47054199955892,173.89175000062096,4.562124999210937,1351.4822090000962,1846,52,0.0,0.0,"The Midland T31VP walkie talkies feature 22 channels (the standard 22 FRS channels), along with 38 CTCSS privacy codes.",1529.952750999655,0.99999999995,1.0,0.8667366144277917,1.0,1.0
+q_0064,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,186.79183399945032,177.92687499968451,8.84987500103307,1696.3999170002353,2772,67,0.0,0.0,The MPD Digital RG58U-SO239-SMA-FEMALE-10 jumper/adapter features an SMA Female connector on one end and a UHF SO-239 Female connector on the other.,1883.1917509996856,0.9999999999,1.0,0.9421899089221909,1.0,1.0
+q_0065,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.78854200069327,166.17187499650754,7.603792000736576,3406.375165999634,857,46,0.0,0.0,The Apple iMac has a 21.5-inch (diagonal) Retina 4K display with a resolution of 4096-by-2304.,3580.1637080003275,0.9999999999,1.0,0.8135729535318204,1.0,1.0
+q_0066,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,184.5787090023805,175.34908300149255,9.215291996952146,1458.7508750009874,1916,144,0.0,0.0,"There are two DisplayPort to DVI products in the provided information:
+
+**StarTech.com DP2DVID2 (Active Adapter):**
+- Dual-link: up to 2560x1600 at 60Hz
+- Single-link: up to 1920x1080 (the features also list 1920x1200/1080p at 120Hz)
+
+**C2G Display Port to DVI Cable (54328):**
+- Single-link: up to 1920x1200",1643.329584003368,0.99999999995,1.0,0.7311561397209635,1.0,1.0
+q_0067,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,166.02037500342703,156.93020799881197,9.075458001461811,5087.307375000819,2223,199,0.0,0.0,"The answer depends on the model:
+
+- **LENRUE Adjustable Laptop Stand (Context 2):** fits laptops up to **17.3 inches** (11-17.3"" range).
+- **Newaner stand (Context 3):** fits most laptops up to **17 inches**, though the front stop is about 15 mm/0.5 inch high, so a thicker laptop may not fit.
+- **Newaner Height Adjustable Aluminum stand (Context 1):** compatible with notebooks of **10-16 inches**.
+
+The largest size accommodated is **17.3 inches** (LENRUE model).",5253.327750004246,0.5833333333041666,1.0,0.7902006401838287,0.5,1.0
+q_0068,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,150.22416599822463,144.456292000541,5.7473329979984555,1766.8924999998126,2386,41,0.0,0.0,The maximum load capacity of the CAVIX Metal Ball Head Mount is 33 lbs (15 kg).,1917.1166659980372,0.99999999995,1.0,0.9999996210476313,1.0,1.0
+q_0069,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.55720900234883,154.66162499797065,11.877958000695799,1877.5621659988246,1628,43,0.0,0.0,"The item model number for the Garmin Replacement Band (Forerunner 610, Multi Color) is **010-11251-25**.",2044.1193750011735,0.9999999999,1.0,0.848702280676089,1.0,1.0
+q_0070,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.12187499878928,165.8832090033684,5.21491600011359,1480.2354169987666,2309,146,0.0,0.0,"The defean ear pads are made of different materials depending on the model:
+
+- **HD4.50BTNC (for Sennheiser HD 4.50BT/4.40BT/4.30BT):** Sheepskin leather and memory foam, with high-density noise-cancelling foam.
+- **A50 Gen 4 Mod Kit (for Astro A50 Gen 4):** Leather (black protein), with high-density noise-cancelling foam.",1651.3572919975559,0.99999999995,1.0,0.8067067965379088,0.4,1.0
+q_0071,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,181.1685419997957,172.58329099786351,8.572083999752067,1043.3874170012132,1968,16,0.0,0.0,The Arlo Camera Housing is white.,1224.555959001009,0.9999999999,1.0,0.9999995457124321,1.0,1.0
+q_0072,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,161.8169579996902,153.18479200141155,8.6175420001382,1478.0219580025005,1895,47,0.0,0.0,The Lenovo ThinkCentre M58 has an Intel Core 2 Duo processor with a speed of 3.0 GHz.,1639.8389160021907,0.9999999999,1.0,0.848853814117036,1.0,1.0
+q_0073,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,164.2859999992652,157.8078339989588,6.463207999331644,5052.687041999889,2589,53,0.0,0.0,"The Freewell Bright Day Filter Kit includes four filters: ND8/PL, ND16/PL, ND32/PL, and ND64/PL.",5216.973041999154,0.9999999999,1.0,0.983188758954841,1.0,1.0
+q_0074,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.22812499958673,163.10375000102795,5.104457999550505,1508.7463750023744,2349,56,0.0,0.0,"The AOKLANT Wire Organizer Cord ties are made of nylon fabric (listed in the specifications as plastic and nylon), with hook and loop closures.",1676.9745000019611,0.8333333332916666,1.0,0.9599507486603497,1.0,1.0
+q_0075,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.3983749971958,158.46349999992526,9.9204580001242,1734.6848330016655,1998,40,0.0,0.0,The Samsung EVO Micro SDXC card (MB-MC64) has a storage capacity of 64 GB.,1903.0832079988613,0.9999999999,1.0,0.9209994062769319,1.0,1.0
+q_0076,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,179.4541660019604,170.84083299778285,8.599917000537971,1463.1118340003013,2225,142,0.0,0.0,"The maximum reception range depends on the antenna model:
+
+- **HDTV Antenna Amplified Digital Outdoor TV Antenna (BEFORE):** 150 miles
+- **Claev HDTV Antenna (White Indoor):** 330 miles (if there are no obstructions)
+- **ANTIER TV Antenna:** 450 miles
+
+The ANTIER antenna has the longest stated range at 450 miles.",1642.5660000022617,0.49999999995,1.0,0.7416774614915193,1.0,0.0
+q_0077,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,165.5639999989944,157.7684159965429,7.777959002851276,1471.9378749978205,1989,140,0.0,0.0,"The materials depend on which case you mean, since the context includes two iPad Air 5th Generation cases:
+
+- **Snugg iPad Air 5th Generation Case:** A combination of faux leather, nubuck, and rigid TPU plastic.
+- **INFILAND iPad Air 5th Generation Case:** A durable PU leather exterior, a soft TPU frame with enhanced corners, and a crystal clear back.",1637.5018749968149,0.8333333332916666,1.0,0.9519581549279317,1.0,1.0
+q_0078,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,170.25275000196416,160.12395800134982,10.114666998561006,1534.1576250029902,1924,26,0.0,0.0,The iFlash tempered glass screen protector is 0.3mm thick.,1704.4103750049544,0.9999999999,1.0,0.9999995176050126,1.0,1.0
+q_0079,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.61270799988415,162.1993749977264,9.398541998962173,891.2167089983996,1491,51,0.0,0.0,The item model number of the Gylint Kobo Libra H2O Origami Case is **Y-CY-BLEALIBRAH2O-TA**.,1062.8294169982837,0.9999999999,1.0,1.0000000000000002,1.0,1.0
+q_0080,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,162.88062500098022,154.32333400167408,8.540625000023283,2482.9920409974875,2424,219,0.0,0.0,"The SUPFIVES case provides military-grade protection, including:
+
+- **Drop protection:** Certified for a 15ft drop test, with an anti-collision, impact-absorbing angle structure that disperses severe shocks.
+- **Multi-layered construction:** Rigid polycarbonate from Germany combined with flexible silicone rubber, described as providing enhanced 10X protection.
+- **Raised edge protection:** 5 mm raised bezels over the screen and camera for extra protection.
+
+It also includes a liquid silicone exterior, a pen holder, hand and shoulder straps, and a 360-degree rotating stand, along with a 6-month warranty.",2645.8726659984677,0.9999999999,1.0,0.7153599975377419,1.0,1.0
+q_0081,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,205.26979100031895,183.71549999937997,21.505166998394998,1749.7586669996963,2182,51,0.0,0.0,"The WINONLY Bluetooth headband serves three functions: sleep headphones, a sleep eye mask, and a sports headband (3 in 1).",1955.0284580000152,0.99999999995,1.0,0.9399467629791819,1.0,1.0
+q_0082,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,188.4608330001356,181.4403329990455,6.997584001510404,1667.8380419980385,2121,85,0.0,0.0,"The EDJO combo uses a 2.4 GHz wireless connection. A single USB receiver (stored in the mouse's battery compartment) connects both the keyboard and mouse, with plug-and-play setup and a range of up to 33 feet (10m).",1856.2988749981741,0.8333333332916666,1.0,0.8259864896396943,1.0,1.0
+q_0083,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.01279200040153,155.79016599804163,10.205917002167553,1666.6939579990867,2060,191,0.0,0.0,"The Infiland Ultra Slim Tri-Fold Smart Case is specifically designed for the Samsung Galaxy Tab A 7.0 (7-inch, 2016 release) only and does not fit other Samsung tablets. It is intended to protect the tablet from knocks, dust, damage, and scratches, using premium synthetic leather with a microfiber cloth lining and a rigid polycarbonate back shell. It also provides precise openings for the cameras, ports, and buttons, and a strong magnetic connection that creates a stable viewing stand for reading or typing.",1832.7067499994882,0.9999999999,1.0,0.6017732412661663,1.0,1.0
+q_0084,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,172.6968749972002,162.18433300309698,10.495167000044603,1159.123040997656,2343,53,0.0,0.0,The tesplus screen swivel mount is compatible with the Tesla Model 3 (2017-2022) and the Tesla Model Y (2020-2022).,1331.8199159948563,0.9999999999,1.0,0.9265039686927717,1.0,1.0
+q_0085,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,171.44733299937798,161.42429200044717,10.009082998294616,1204.2869590004557,2540,41,0.0,0.0,"According to the product information, the Epson Home Cinema 5030UBe can project a 122-inch screen from 12 feet.",1375.7342919998337,0.9999999999,1.0,0.9166099104452883,1.0,1.0
+q_0086,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.4536659993464,159.02129100140883,8.416124997893348,1025.6807499972638,1430,27,0.0,0.0,The total capacity of the Kipling Micah Backpack is 20 liters.,1193.1344159966102,0.9999999999,1.0,0.9999996262863915,1.0,1.0
+q_0087,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.74679200150422,157.4120839977695,9.320332999777747,1155.361625002115,1727,25,0.0,0.0,The item model number of the Topsky protective case is **NTECeaq**.,1322.1084170036193,0.9999999999,1.0,0.9999997167727294,1.0,1.0
+q_0088,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,195.62412499726634,191.50400000216905,4.10258400006569,1748.3219579989964,1889,82,0.0,0.0,"The VIZIO Sound Bar (SB2920-C6) is 29 inches long, with product dimensions of 29 x 3 x 3 inches. It weighs 4.5 pounds and is designed to pair with 32""+ class TVs.",1943.9460829962627,0.9999999999,1.0,0.8170203405967961,1.0,1.0
+q_0089,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.84575000221957,160.62800000145216,8.202124998206273,1486.8220419994032,1622,56,1.0,0.0,The provided product information only lists the Baby Blue color for the KeyBudz Elevate Series AirPods Case. I don't have enough information to say whether other colors are available.,1655.6677920016227,0.9999999999,1.0,0.0,1.0,1.0
+q_0090,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.6018330003426,161.04237499894225,8.54550000076415,1727.2864170008688,2219,56,0.0,0.0,"The BridgeCom BCS-200 Shoulder Speaker Mic is IP-54 rated, meaning it is dust, wind, water, and shock resistant.",1896.8882500012114,0.9999999999,1.0,0.9905142987304524,1.0,1.0
+q_0091,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.29300000044168,167.27908400207525,9.001624999655178,1390.7932090005488,2597,34,0.0,0.0,Each antistatic bag is 22 x 24 cm (8.6 x 9.4 inches).,1567.0862090009905,0.9999999999,1.0,0.9435103644619182,1.0,1.0
+q_0092,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,177.0660410002165,167.13129200070398,9.91829199847416,1137.4073340011819,1605,90,0.0,0.0,"The WirelessFinest headset is compatible only with Avaya telephones: the 9608, 9620, 1608, J139, J169, and J179 models. The listing also names the 9608g, 9620L, and A1608-i variants and stresses checking compatibility before purchase.",1314.4733750013984,0.9999999999,1.0,0.7225010502083076,0.5,1.0
+q_0093,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.8119590000715,158.0105410030228,11.782292000134476,1372.5584169987997,1791,33,0.0,0.0,The MSI Z87-G43 motherboard uses an LGA 1150 CPU socket.,1542.3703759988712,0.9999999999,1.0,0.9999994321309837,1.0,1.0
+q_0094,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,172.10720799994306,162.91624999939813,9.17512500018347,1066.1559590007528,2005,47,0.0,0.0,"The Lightning to Dual 6.35mm 1/4"" TS Mono Y-Cable Splitter is 3.3 feet long.",1238.2631670006958,0.9999999999,1.0,0.8435905497097561,1.0,1.0
+q_0095,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,181.66033400120796,171.6532089994871,9.99187499837717,1764.8727090017928,2011,157,0.0,0.0,"The XIWMIX Keyboard Case is designed for the **Amazon All-New Fire HD 10 and Fire HD 10 Plus tablets (10.1 inch)**, and is **only compatible with the 11th Generation, 2021 release**.
+
+Additionally, the detachable Bluetooth keyboard can be used with other Bluetooth-enabled devices. You can switch between Android, Windows, and iOS modes by pressing ""fn"" with the corresponding key.",1946.5330430030008,0.9999999999,1.0,0.9999997533987667,1.0,1.0
+q_0096,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.64587500074413,160.15770800004248,7.469042000593618,1374.0756660008628,2876,113,0.0,0.0,"The context doesn't give a specific maximum charging speed (such as a wattage or amperage) for the Long iPhone Fast Charger Cable. It states that when used with a USB-C PD charger, the cable can charge an iPhone to 50% in 30 minutes, and that this is 3 times the speed of the original USB A to iPhone cable.",1541.721541001607,0.9999999999,1.0,0.0,0.75,1.0
+q_0097,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.07000000134576,165.75937499874271,10.296791999280686,913.3066670001426,2244,19,0.0,0.0,The SODI AirPods Pro Case is Green.,1089.3766670014884,0.99999999995,1.0,1.0,1.0,1.0
+q_0098,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,162.23679199902108,157.17495799981407,5.041791999246925,1180.4025410019676,2075,71,0.0,0.0,"The Kaito KA331 covers AM, FM, and all 7 NOAA weather channels. Its frequency ranges are FM: 88 - 108 MHz and AM: 520 - 1710 kHz.",1342.6393330009887,0.99999999995,1.0,0.8837746948690967,1.0,1.0
+q_0099,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,174.05112499909592,164.75675000037882,9.27758299803827,972.7645829989342,2340,28,0.0,0.0,The impedance of the iFrogz Animatones headphones is 16 ohms.,1146.8157079980301,0.9999999999,1.0,0.9999995223188781,1.0,1.0
+q_0100,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,175.32525000206078,167.8524169983575,7.4583329987945035,1462.4306250007066,1638,38,0.0,0.0,The maximum screen resolution of the ASUS VivoBook is 1366 x 768 pixels (HD).,1637.7558750027674,0.49999999995,1.0,0.9999995578982251,1.0,1.0
+q_0101,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,184.67579100251896,175.78333300116356,8.877958000084618,1354.0208750018792,1847,31,0.0,0.0,The Lightdow lens has a focal length range of 420-800mm (F8.3-16).,1538.6966660043981,0.9999999999,1.0,0.9999996160996077,1.0,1.0
+q_0102,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.41562500043074,172.3836669989396,10.013083003286738,2789.6959999998217,2228,171,0.0,0.0,"The Fintie Rotating Case is compatible with the following iPad Pro 12.9-inch models:
+
+- **6th Generation (2022)**
+- **5th Generation (2021)**: A2378/A2379/A2461/A2462
+- **4th Generation (2020)**: A2229/A2069/A2232/A2233
+- **3rd Generation (2018)**: A1876/A2014/A1895
+
+It does not fit any other iPad models. You can check the model number on the back bottom of your iPad to confirm compatibility.",2972.1116250002524,0.9999999999,1.0,0.8969538942047269,1.0,1.0
+q_0103,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,166.82508300073096,158.28220800176496,8.52712499909103,1262.7338749989576,2221,73,0.0,0.0,"The Newaner Laptop Stand can be adjusted from 155mm (6.1"") to 205mm (8.1""), which is a 50mm height adjustment range. The maximum height is 205mm (8.1 inches).",1429.5589579996886,0.9999999999,1.0,0.9412808793393629,1.0,1.0
+q_0104,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,191.7619999985618,187.42774999918765,4.315792000852525,1648.4895409994351,2248,153,0.0,0.0,"The context describes two different laptops, so the processor depends on which one you mean:
+
+- **2016 HP 15.6"" Premium Laptop:** AMD Quad-Core A6-5200 APU, 2.0GHz, with 2MB L2 Cache.
+- **HP 17.3"" Laptop (Series 17.3'' HD):** Intel Core i3-1115G4, 3 GHz.
+
+If you tell me which model you're asking about, I can be more specific.",1840.251540997997,0.9999999999,1.0,0.0,1.0,1.0
+q_0105,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,160.94054100176436,155.3057919991261,5.617917002382455,1326.9536670013622,2175,84,0.0,0.0,"The LFOTPP Glass Screen Protector is listed as 0.26MM thick in the features. Note that the description section lists it as 0.25MM thickness, so the product information contains a slight inconsistency (0.26MM vs. 0.25MM).",1487.8942080031266,0.9999999999,1.0,0.9999996542056974,1.0,1.0
+q_0106,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.67220800102223,160.1845000004687,7.471875000192085,1042.4144589997013,1402,43,0.0,0.0,"The SAMSUNG QN65Q60TA has a screen size of 64.5 inches (marketed as a 65"" TV).",1210.0866670007235,0.9999999999,1.0,0.999999578167453,1.0,1.0
+q_0107,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.54841700114775,157.77320900087943,10.760000001027947,1673.3697919989936,2151,59,0.0,0.0,"The OCEBEEC bands are compatible with the Fitbit Inspire 2, Fitbit Inspire HR, and Fitbit Inspire fitness trackers.",1841.9182090001414,0.9999999999,1.0,0.977274452920235,1.0,1.0
+q_0108,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.3658749977185,159.83595799843897,11.489042000903282,1335.5975829981617,1988,33,0.0,0.0,"The Meffort Inc skin sticker fits laptops up to 15.6"" wide screen size.",1506.9634579958802,0.9999999999666667,1.0,0.881551782244823,1.0,1.0
+q_0109,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,177.02316699796938,169.14433300189557,7.864125000196509,2178.809832999832,2102,231,0.0,0.0,"The question doesn't specify which product, so here are the sizes of the backdrops provided:
+
+- **Funnytree Happy Wedding Anniversary Backdrop Banner:** 70.8 inch x 43.3 inch
+- **8x8ft Pink Rose Flower Theme Photography Backdrop:** 8x8 FT (2.4 m wide by 2.4 m tall)
+- **Mocsicka Neon Birthday Backdrop:** 7x5 ft (84"" wide by 60"" high)
+
+If you meant the ""Backdrop Banner"" specifically, that matches the Funnytree Happy Wedding Anniversary product, which is 70.8 inch x 43.3 inch.",2355.8329999978014,0.9999999999,1.0,0.7778579956732633,0.8571428571428571,1.0
+q_0110,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.04808400027105,158.267667000473,8.760083001106977,1874.832375000551,2452,155,0.0,0.0,"The LeFix Replacement DC Power Jack Harness Cable is compatible with:
+
+- **Dell Inspiron 15:** 5568, 7569, 7579, 7570
+- **Dell Inspiron 13:** 5368, 5378, 7368, 7378
+- **Dell Latitude 3390 2-in-1**
+
+It is also listed with part numbers 0PF8JG, PF8JG, 450.07R03.000, and 450.07R03.0021.",2041.8804590008222,0.9999999999,1.0,0.8999685451435225,1.0,1.0
+q_0111,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.7197920010658,165.9507920012402,7.746540999505669,953.7234160015942,2360,19,0.0,0.0,The Apple Headphones use a Lightning connector.,1127.44320800266,0.9999999999666667,1.0,0.9999996337508706,1.0,1.0
+q_0112,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,178.12899999989895,168.64283299946692,9.471875000599539,2573.7639580001996,2637,153,0.0,0.0,"The maximum range depends on the product:
+
+- **SOCOTRAN Rechargeable Walkie Talkies:** Up to 5 miles (actual range varies with terrain and conditions).
+- **Midland X-TALKER T31VP:** Up to 26 miles in open areas with little or no obstruction.
+- **Retevis RT22:** The context doesn't state a range.
+
+The Midland X-TALKER T31VP has the longest stated range at 26 miles.",2751.8929580000986,0.9999999999,1.0,0.9107590501150171,1.0,1.0
+q_0113,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.5988330017426,158.07591599877924,5.5047499990905635,2310.0276670011226,1862,27,0.0,0.0,The Sony MDRPQ4 headphones use wired connectivity technology.,2473.626500002865,0.8333333332916666,1.0,0.9999995951640049,1.0,1.0
+q_0114,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.39962499865214,173.0887910016463,9.293916999013163,2476.076708997425,853,28,0.0,0.0,The GE plant light bulb (GE 44848) is rated at 65 watts.,2658.4763339960773,0.9999999999,1.0,0.8681839577181404,1.0,1.0
+q_0115,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.7300830015156,162.7072080009384,5.004667000321206,864.7264999999607,1628,40,0.0,0.0,The Retevis RT22 Two Way Radio (4 Pack) has an item weight of 1.62 pounds.,1032.4565830014762,0.9999999999,1.0,0.8586502608486638,1.0,1.0
+q_0116,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.59629199805204,158.51741600272362,9.061834000021918,2256.6947499981325,2598,194,0.0,0.0,"There are two Laptop Bags for Women in the provided information, and their materials differ:
+
+- **NUBILY Laptop Bag (Black):** Made of durable microfiber leather and ribbon, with a metal feet base to protect the bag from damage.
+- **Lubardy Laptop Bag (Brown):** Made of water-repellent, scratch-resistant textured Italian PU leather with delicate braided leather detailing, and a soft lining.
+
+If you meant the LOVEVOOK Laptop Backpack, it is made of polyester, with padding in the bottom and laptop compartment.",2424.2910419961845,0.9999999999,0.0,0.9073405138290286,1.0,1.0
+q_0117,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,190.02866599839763,172.787542000151,17.22399999925983,2397.5687919992197,2439,302,0.0,0.0,"The DTTO cases in the provided information are compatible with the following iPad models:
+
+**DTTO Leather Folio Case (Black)**
+- iPad Air 5th/4th Generation 10.9"" (2022/2020), Model Numbers: A2588/A2589/A2591/A2316/A2324/A2325/A2072
+- iPad Pro 11"" (2021/2020/2018; 1st/2nd/3rd Gen), Model Numbers: A2377/A2459/A2301/A2228/A2068/A2230/A1980/A2013/A1934
+
+**DTTO Leather Folio Case (Sandy Wave)**
+- iPad Mini 6th Generation 8.3"" (2021), Model Numbers: A2567/A2568/A2569
+
+Each case is noted as not compatible with any other iPad model. (The third DTTO product listed is a Kindle Paperwhite case, not an iPad case.)",2587.5974579976173,0.9999999999,1.0,0.958502592623311,0.8888888888888888,1.0
+q_0118,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.34387499978766,176.31483399964054,6.0114160005468875,2177.1134170012374,1895,62,0.0,0.0,"The exterior of the TXEsign Carrying Protection Case is made of PU leather (faux leather), with an EVA (Ethylene Vinyl Acetate) hard case construction.",2359.457292001025,0.9999999999,1.0,0.9503894346591758,0.5,1.0
+q_0119,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.51154199946905,153.3219580014702,10.174916998948902,939.7991670011834,1270,34,0.0,0.0,The Fotodiox Video Camera Lens Hood is made of premium grade high impact plastic.,1103.3107090006524,0.9999999999,1.0,0.999999628163036,1.0,1.0
+q_0120,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.4585829997377,155.7947500004957,7.649709001270821,1082.0685420003429,2484,92,0.0,0.0,"The MARINAVIDA case is compatible with the iPad 7th Generation 10.2 inch (2019 release, Models A2197/A2198/A2200) and the iPad 8th Generation 10.2 inch (2020 release). It is not compatible with any other iPad models.",1245.5271250000806,0.9999999999,1.0,0.965530005239018,1.0,1.0
+q_0121,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,149.03162500195322,144.23100000203704,4.783124997629784,2206.508584000403,2181,42,0.0,0.0,The DGLK Stroller Fan uses a closed turbine bladeless movement (a closed 52-piece turbine design).,2355.5402090023563,0.9999999999,1.0,0.9999996116942618,1.0,1.0
+q_0122,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,179.15166699822294,169.75612500027637,9.38208399747964,2338.2816250014002,2328,255,0.0,0.0,"The question doesn't specify which charger, so here is what each product lists:
+
+- **Dell-compatible 130W charger (Context 1):** Input 100-240V, 50/60Hz; Output 19.5V, 6.7A.
+- **45W USB-C Chromebook charger (Context 2):** Input AC 100-240V; Output 5V/2A, 12V/3A, 15V/3A, 18V/2.5A, 20V/2.25A.
+- **65W USB-C charger (Context 3):** Input AC 100V-240V, 50-60Hz; Output 5V/3A, 9V/3A, 12V/3A, 15V/3A, 20V/3.25A (automatically adjusts current and voltage).
+
+All three support an input voltage range of 100-240V.",2517.433291999623,0.9999999999666667,1.0,0.6362910476838778,0.8888888888888888,1.0
+q_0123,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,174.76275000080932,169.14887500024633,5.59587499810732,1609.8866669999552,2264,52,0.0,0.0,The DS18 PRO-X4.4BM Loudspeaker has a maximum power output of 200W (with 100W RMS at 4 Ohms).,1784.6494170007645,0.9999999999,1.0,0.9999995704842023,1.0,1.0
+q_0124,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,172.36087499986752,162.90816699984134,9.43537499915692,1025.0639170008071,2208,54,0.0,0.0,"The AP-8801A light meter has a measurement range of up to 400,000 Lux / 40,000 FC (with a 0.1~400,000 Lux range).",1197.4247920006746,0.9999999999,1.0,0.9999995791893048,1.0,1.0
+q_0125,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.2440830009,157.97200000088196,10.25724999999511,990.2572920000239,1650,28,0.0,0.0,The be quiet! BN639 power supply has an output wattage of 600 watts.,1158.5013750009239,0.9999999999,1.0,0.9999995506528988,1.0,1.0
+q_0126,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,179.39012500210083,171.36816700076452,8.00691599943093,1009.9244589982845,2269,89,0.0,0.0,"The TIRIN Kids Case for the Fire 7 tablet is made entirely of dense, heavy duty EVA foam, which is described as lightweight, sturdy, and kid safe, and able to withstand considerable wear and tear while providing extreme shock protection.",1189.3145840003854,0.8333333332916666,1.0,0.7829338084186953,0.16666666666666666,1.0
+q_0127,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.2192920005764,153.23562499906984,9.968709000531817,2018.6805830016965,1377,68,0.0,0.0,"The Govee Wireless RF Item Locator uses Radio frequency (RF) technology, which lets it track items up to 100 feet away and penetrate through walls, floors, cushions, leather, etc.",2181.899875002273,0.9999999999,1.0,0.9013053486374386,1.0,1.0
+q_0128,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.5839579984313,157.56441700068535,10.00541599933058,1283.1493330013473,2144,145,0.0,0.0,"The ProCase iPad Pro 11 Case is compatible with:
+
+- **iPad Pro 11"" 2nd Gen (2020):** Models A2228 / A2231 / A2068 / A2230
+- **iPad Pro 11"" (2018):** Models A1980 / A2013 / A1934 / A1979
+
+It is **not compatible with any other iPad models**. You can check the model number on the back of your iPad to confirm compatibility.",1450.7332909997785,0.9999999999,1.0,1.0,1.0,1.0
+q_0129,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,163.62629200011725,154.6137080003973,8.992000002763234,1259.950875002687,2764,38,0.0,0.0,The Tripp Lite ECO550UPS has a power capacity of 550VA / 300 watts (120V).,1423.5771670028043,0.9999999999666667,1.0,0.8891099246754807,1.0,1.0
+q_0130,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.46770800070954,156.3481250013865,10.106083998834947,1469.655665998289,2581,53,0.0,0.0,"The VIIVY VIYIV Metal Case is made of high quality metal, which provides excellent water resistance, impact resistance, and shock absorption performance.",1636.1233739989984,0.9999999999,1.0,0.9494488994601961,1.0,1.0
+q_0131,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,188.35433300046134,179.03808299888624,9.301707999838982,2218.115250001574,2491,146,0.0,0.0,"The material depends on which case you're asking about:
+
+- **HESTECH Chromebook Case (Context 1):** Soft, durable neoprene.
+- **mCover Case (Context 2):** Translucent, shatter-proof polycarbonate.
+- **Alapmk Protective Cover (Context 3):** High-quality PU leather with an inner layer of soft cashmere.
+
+If you let me know which case you're interested in, I can give more specific details.",2406.4695830020355,0.9999999999,1.0,0.0,0.6,0.0
+q_0132,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.43012499905308,160.26912500092294,9.13508399753482,1493.7494580008206,2544,52,0.0,0.0,"The Monoprice HDMI High Speed Active Cable supports resolutions up to 4K (3840x2160p at 60Hz), including 3D video.",1663.1795829998737,0.8333333332916666,1.0,0.8966850410278059,1.0,1.0
+q_0133,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,187.44683299883036,177.0514589989034,10.37825000094017,2300.6473340028606,2629,47,0.0,0.0,The Thankscase is compatible with the iPad Mini 5th Gen and iPad Mini 4th Gen (7.9 inch).,2488.094167001691,0.9999999999,1.0,0.7933100490134044,1.0,1.0
+q_0134,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,159.69454099831637,155.27670799929183,4.401542002597125,962.4664999973902,2338,31,0.0,0.0,The CoolBELL laptop sleeve fits laptops up to 15.6 inches.,1122.1610409957066,0.99999999995,1.0,0.9284615842956878,1.0,1.0
+q_0135,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.21033300220734,158.49724999861792,9.697500001493609,975.8786659986072,2493,34,0.0,0.0,The LOVEVOOK Laptop Backpack fits laptops up to 15.6 inches.,1144.0889990008145,0.9999999999666667,1.0,0.9858959439227423,1.0,1.0
+q_0136,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.42562500055647,158.16262500084122,8.249541999248322,891.5944170003058,1668,54,0.0,0.0,"The Apple Watch Sport Loop Band is made of a double-layer nylon weave, with dense loops on the skin side for soft cushioning and moisture release.",1058.0200420008623,0.99999999995,1.0,0.94003009061556,1.0,1.0
+q_0137,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.98287500205333,160.04770799918333,7.9191670010914095,1067.3387499991804,2252,77,0.0,0.0,"The FixCracked touch screen replacement kit is compatible with the iPad mini 1 (2012) models A1432, A1454, and A1455, and the iPad mini 2 (2013) models A1489, A1490, and A1491.",1235.3216250012338,0.9999999999,1.0,0.815628655298139,1.0,1.0
+q_0138,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.77070900108083,175.0125839971588,5.739541000366444,944.2471669972292,1793,32,0.0,0.0,The SOL REPUBLIC Tracks HD On-Ear Headphones are purple.,1125.01787599831,0.9999999999,1.0,0.9999995580050746,1.0,1.0
+q_0139,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.30412500086823,166.69762499805074,6.587374999071471,1103.7427080009365,2062,49,0.0,0.0,Each curtain in the BalsaCircle backdrop set is 5 ft wide x 10 ft high. Each order includes 2 curtains.,1277.0468330018048,0.9999999999,1.0,0.9610110590556058,1.0,1.0
+q_0140,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,1.0,0.43067655807339306,0.25,0.1,1.0,0.43067655807339306,0.25,191.17375000132597,181.90912499994738,9.24891699833097,885.1301670001703,2084,26,0.0,0.0,The Assistrust KY8000 soundbar has a power output of 50W.,1076.3039170014963,0.0,0.0,0.8046692722201908,1.0,0.0
+q_0141,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.39254100018297,161.7423339994275,8.635375001176726,3811.005583000224,1974,503,0.0,0.0,"The answer depends on which Alapmk case you mean, since each case is designed for specific laptop models only:
+
+- **11.6"" case (Galaxy color):** Designed for the 11.6"" Lenovo 100e Chromebook Gen 4, Lenovo 100w Gen 4, Lenovo 300e Yoga Chromebook Gen 4, Lenovo 300w Yoga Gen 4, ASUS Chromebook CX1 CX1100CNA / CX1100CNA-AS42, and Dell Inspiron 11 2-in-1 3195 (i3195) series. It does not fit the Dell Inspiron 11 2-in-1 3168, 3169, 3179, 3185, 3152, 3153, 3157, or 3158.
+
+- **15.6"" case (Red color):** Designed for the 15.6"" HP Notebook 15 15-daXXXX series (e.g., 15-DA0012DX, 15-DA0014DX) and 15-dbXXXX series (e.g., 15-DB0011DX, 15-DB0010NR). It does not fit the 15-bsXXX, 15-bwXXX, 15-acXXX, 15-afXXX, 15-ayXXX, 15-baXXX, 15-bfXXX, 15-bgXXX, 15-bdXXX, 15-beXXX, 15-bnXXX, HP 250 G5/G6, or other HP series.
+
+The listings stress that these are not universal cases, so you should confirm your exact laptop model before buying.",3981.398124000407,0.9999999999,1.0,0.0,1.0,1.0
+q_0142,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.8,1.0,1.0,1.0,0.4,1.0,1.0,1.0,163.33954199944856,148.65529099915875,14.6323749977455,1017.7537499985192,2577,35,0.0,0.0,The Sony Cyber-shot DSC-W690 has a maximum optical zoom of 10x.,1181.0932919979678,0.9999999999666667,1.0,0.9999949498650825,1.0,1.0
+q_0143,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,174.11649999849033,156.86216600079206,17.2374169997056,1099.8307500012743,1939,42,0.0,0.0,The maximum capacity supported by the Sedna PCI Express SATA III SSD Adapter is 2T (2TB).,1273.9472499997646,0.99999999995,1.0,0.9999995298073031,0.5,1.0
+q_0144,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,151.77833400230156,141.64824999897974,10.107041998708155,949.9819579978066,1911,32,0.0,0.0,The silicone protective case for the Hisense EN2A27 remote control is Glow Blue.,1101.7602920001082,0.9999999999,1.0,0.9999996674622924,1.0,1.0
+q_0145,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,169.2094999998517,160.36420799719053,8.830750000925036,1872.5073340028757,1482,153,0.0,0.0,"The answer depends on which mouse you're asking about:
+
+- **Fhong 2.4 GHz Wireless Mouse (Gold):** The DPI is adjustable among 600/1200/1600 DPI, according to the description. The title also lists 1200/1600/2400 DPI, so the two listings are inconsistent.
+- **HDE Ultra-Thin Wireless Mouse (White):** The listing says the DPI is adjustable but does not specify the range.",2041.7168340027274,0.49999999995,1.0,0.0,1.0,0.0
+q_0146,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,154.6946670023317,146.55991700055893,8.116166998661356,1679.6074590019998,1696,55,0.0,0.0,The DC power splitter cable has a plug diameter of 5.5mm outer and 2.1mm inner (5.5mm x 2.1mm barrel plug).,1834.3021260043315,0.99999999995,1.0,0.9025392320207813,1.0,1.0
+q_0147,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,148.98262499991688,139.704500001244,9.264791999157751,1726.6266250007902,2740,44,0.0,0.0,The ASUS Premium High Performance laptop has a 14-inch Full HD display with a resolution of 1920 x 1080.,1875.609250000707,0.9999999999,1.0,0.7867148135339717,1.0,1.0
+q_0148,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,161.56558399961796,152.2311249973427,9.31937499990454,1034.8221249987546,2789,34,0.0,0.0,The outer diameter of the RG-8X coaxial cable is 0.240 inch (nominal).,1196.3877089983725,0.9999999999,1.0,0.986072688546986,1.0,1.0
+q_0149,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,175.20312499982538,167.38858300232096,7.799750001140637,1671.2421660013206,2296,85,0.0,0.0,"The May Chen case is compatible with the MacBook Pro 16 inch, model A2141 (2019 release, with Touch Bar & Touch ID). It is not compatible with previous-generation MacBook 11, 12, 13, or 15 inch models.",1846.445291001146,0.9999999999,1.0,0.9234902526334765,1.0,1.0
+q_0150,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,153.86970899999142,143.77916700323112,10.076332997414283,922.0310839991726,1892,31,0.0,0.0,Each Verbatim DVD-R disc has a storage capacity of 4.7GB.,1075.900792999164,0.99999999995,1.0,0.9999995455033069,1.0,1.0
+q_0151,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,187.81829100043979,182.15358299858053,5.647709000186296,1350.917040999775,1936,124,0.0,0.0,"There are two iPod Touch 5/6 cases in the provided information, made from different materials:
+
+- **MagicMobile® Hybrid [Dual Armor Series] case:** A hard polycarbonate layer (prevents scratches and damage) combined with flexible silicone (absorbs bumps and shocks).
+- **Greenting Stitch case:** Soft silicone material.",1538.7353320002148,0.9999999999,1.0,0.7708289473536459,1.0,1.0
+q_0152,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,137.02516599732917,131.8615000018326,5.148000000190223,2179.1858750002575,1738,66,0.0,0.0,"The PEUZAVA 8K HDMI Cable supports 8K@60Hz (7680x4320) and 4K@120Hz, and the product description states it supports resolutions of up to 10K.",2316.2110409975867,0.9999999999,1.0,0.8942907188853036,1.0,1.0
+q_0153,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,157.1322500021779,146.77916700020432,10.328583000955405,3147.2585829978925,2142,306,0.0,0.0,"The Allstate 4-Year PC Peripheral Protection Plan ($500-599.99) covers product breakdowns and malfunctions, including parts and labor. It covers mechanical or electrical failures beyond the manufacturer's warranty.
+
+Key details:
+- **100% parts & labor, no deductible**: you pay nothing for covered repairs.
+- **Free shipping**: a prepaid label is provided to send the item in, and it's returned to you for free.
+- **Replacement**: if the item can't be repaired, you receive a replacement with the same or better features.
+- **Claims**: easy online claims, available 24/7.
+- **Cancel/transfer**: full refund if canceled within the first 30 days (prorated after that), and the plan is transferable.
+
+The plan is valid only for new products purchased at Amazon within the last 30 days, and it begins on the date you purchased your item, inclusive of the manufacturer's warranty period.",3304.3908330000704,0.9999999999666667,1.0,0.9999996136037875,1.0,1.0
+q_0154,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,205.27050000237068,171.30825000276673,33.855916997708846,974.7608750003565,2633,31,0.0,0.0,The input voltage range of the T-Power AC Adapter is AC 100V - 240V.,1180.0313750027271,0.99999999995,1.0,0.9999995476679232,1.0,1.0
+q_0155,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,156.21062500213156,146.04549999785377,10.149124998861225,1427.530790999299,2133,36,0.0,0.0,The A205 carrier board works only with the Jetson Nano module or the Jetson Xavier NX module.,1583.7414160014305,0.9999999999,1.0,0.9530173734714347,0.0,1.0
+q_0156,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.72645799838938,171.24274999878253,9.468457999901148,1516.3148330029799,1995,55,0.0,0.0,"The Arae case is designed for the iPad 7th Generation (2019), 8th Generation (2020), and 9th Generation (2021) 10.2"" tablets.",1697.0412910013692,0.9999999999,1.0,0.917969323752955,1.0,1.0
+q_0157,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,142.90791700113914,136.7927499995858,6.0985410018474795,858.9951249996375,2172,24,0.0,0.0,The Panutto AirTag Protective Cover is made of silicone.,1001.9030420007766,0.9999999999,1.0,0.9999996209980943,1.0,1.0
+q_0158,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,158.97949999998673,150.5602919969533,8.404292002524016,1910.5007500002102,1814,117,0.0,0.0,"The Lenovo IdeaPad 1 81VU has an Intel Pentium Silver N5030 Quad-Core Processor at 1.10 GHz, with a 3.10 GHz burst frequency.
+
+(Note: the product title mentions ""AMD A6,"" but the features, description, and specifications all list the Intel Pentium Silver N5030.)",2069.480250000197,0.9999999999,1.0,0.9999995123984392,0.8,1.0
+q_0159,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.83304099933594,154.76325000054203,12.05616700099199,1677.068250002776,2670,43,0.0,0.0,"The QGHXO Band is made of soft silicone with a smooth finish, with metal parts made of high-quality stainless steel.",1843.901291002112,0.9999999999,1.0,0.9411778485083201,1.0,1.0
+q_0160,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,186.60095800078125,179.82529199798591,6.756375001714332,1082.8983339997649,1736,74,0.0,0.0,The J&D RCA to 1/4 Cable has a 6.35mm (1/4 inch) male TS connector on one end and two male RCA connectors on the other end. The connectors are gold plated and corrosion resistant.,1269.4992920005461,0.9999999999666667,1.0,0.8702442671447849,1.0,1.0
+q_0161,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,146.65475000219885,138.0469579999044,8.593625003413763,1039.6935419994406,1597,32,0.0,0.0,The Canon EOS 90D has a 32.5MP APS-C CMOS sensor.,1186.3482920016395,0.9999999999,1.0,0.9793563685627293,1.0,1.0
+q_0162,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,169.4629170015105,158.617958000832,10.830584000359522,1920.9940420005296,1898,66,0.0,0.0,"The Witzon bands are compatible with four Fitbit models: Fitbit Versa 2, Fitbit Versa, Fitbit Versa Lite, and Fitbit Versa SE.",2090.45695900204,0.9999999999,1.0,0.9954726504797614,1.0,1.0
+q_0163,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.9963749993476,150.13970799918752,17.83570900079212,2410.257374998764,2322,175,0.0,0.0,"The Batianda case is compatible with the MacBook Pro 13 inch with Touch Bar (2020, 2021, and 2022 M2 chip releases), with model numbers A2338 (M1 chip), A2289, and A2251.
+
+The protective case (but not the keyboard cover) also fits the 2016-2019 MacBook Pro 13 inch models A2159, A1989, A1706, and A1708 (with Type-C port).
+
+The listing advises checking the model number on the back of your laptop, since different models correspond to different cases.",2578.2537499981117,0.9999999999,1.0,0.7132501894221805,1.0,1.0
+q_0164,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,174.8788750010135,164.84720799780916,10.016416999860667,2325.8995420001156,2195,60,0.0,0.0,The ESGAMING RGB mouse pad is 31.5 x 11.8 inches (listed in the specifications as 31.5 x 11.81 x 0.16 inches).,2500.778417001129,0.9999999999,1.0,0.9551037015725871,1.0,1.0
+q_0165,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,152.535083998373,144.10466700064717,8.411666000029072,1873.6877500014089,1558,100,0.0,0.0,"The Grantwood Technology screen protector is compatible with the iPod Touch 2nd and 3rd Generation (model numbers A1288 or A1318), in 8 GB, 16 GB, 32 GB, and 64 GB capacities. It is not compatible with the latest iPod Touch models.",2026.2228339997819,0.9999999999,1.0,0.980224572460142,1.0,1.0
+q_0166,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,155.53070799796842,145.21612500175252,10.294916999555426,1455.3382080011943,2295,34,0.0,0.0,The brightness of the FeiYen video conferencing light kit can be switched from 1% to 100%.,1610.8689159991627,0.9999999999,1.0,0.9059524596080549,1.0,1.0
+q_0167,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,165.63004199997522,156.57933299735305,9.035709001182113,1254.6407920017373,2469,39,0.0,0.0,The Ayawico Protective Cover for 2019 AirPods Pro Case is made of premium soft silicone.,1420.2708340017125,0.8333333332916666,1.0,0.6640771033280295,1.0,1.0
+q_0168,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,161.39970799849834,153.1223339989083,8.263083000201732,1232.5347080004576,2264,62,0.0,0.0,"The Blue Light Blocking Screen Protector Panel (VINTEZ, for 14"" laptops) filters out up to 61% of blue light, along with up to 99% of UV light.",1393.934415998956,0.9999999999,1.0,0.5791363943526165,1.0,1.0
+q_0169,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,157.4672080023447,148.2864999998128,9.165416999167064,967.134000002261,2562,43,0.0,0.0,The FD V8 Wireless Mouse has a maximum working distance of up to 20m (2.4GHz wireless connection).,1124.6012080046057,0.9999999999,1.0,0.9999996140054502,1.0,1.0
+q_0170,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,144.56583299761405,131.712417001836,12.838082999223843,1152.2607910010265,1533,69,0.0,0.0,"The lens cap is 72mm (Ø72). The product is a 2-pack of 72mm front lens caps, designed for the Nikon NIKKOR Z 24-70mm f/4 S Lens.",1296.8266239986406,0.99999999995,1.0,0.6140795546435718,1.0,1.0
+q_0171,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,140.0050830015971,130.36224999814294,9.628084000723902,982.9234579992772,2557,67,0.0,0.0,"The VENTION audio cable uses a Type-C (USB-C) male connector on one end and dual RCA male connectors (red for right, white for left) on the other. The connectors are 24K gold-plated.",1122.9285410008742,0.99999999995,1.0,0.9827307786739475,1.0,1.0
+q_0172,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,155.35062500202912,146.8016250000801,8.535500001016771,1425.560374998895,2365,30,0.0,0.0,The StarTech.com CAT6 Ethernet Cable supports 650MHz.,1580.911000000924,0.99999999995,1.0,0.9522962204973244,1.0,1.0
+q_0173,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,154.76974999910453,146.88250000108383,7.872707999922568,2190.7581250015937,2054,58,0.0,0.0,"The buzzer volume is adjustable from 65dB to 85dB, according to the product features. Note that the description's specification section lists a slightly different range of 65dB-90dB.",2345.5278750006983,0.99999999995,1.0,0.7168997172449152,0.6666666666666666,0.0
+q_0174,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,161.25145799742313,152.13575000234414,9.099582999624545,1480.5405420011084,2300,95,0.0,0.0,"The Digi-Tatoo Decal Skin fits MacBook Pro 13 inch models A2338, A2289, and A2251 (13"" with Touch Bar, 2022/2020 release). The product listing advises identifying the model number on the bottom of your MacBook before purchasing.",1641.7919999985315,0.9999999999,1.0,0.9351126427204034,1.0,1.0
+q_0175,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,156.8177500012098,152.61050000117393,4.191249998257263,1423.596249998809,1945,52,0.0,0.0,The Wasabi Power replacement battery for GoPro MAX is rated at 3.85V with a capacity of 1440mAh (5.5Wh).,1580.4140000000189,0.9999999999,1.0,0.9163087149095194,1.0,1.0
+q_0176,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,135.10008299999754,126.21212500016554,8.873375001712702,1763.364875001571,1472,35,0.0,0.0,The HYS earpiece uses wired connectivity (it has a 3.5mm listen-only connection).,1898.4649580015684,0.99999999995,1.0,0.9431829958730743,1.0,1.0
+q_0177,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,155.36833300211583,146.84416700038128,8.503375000145752,785.2925420011161,2414,17,0.0,0.0,The keycap set is made of durable PBT material.,940.6608750032319,0.9999999999,1.0,0.9999995594644527,1.0,1.0
+q_0178,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.43358299694955,164.89924999768846,8.517500002199085,947.0972910021374,1420,35,0.0,0.0,The Cable Raceways floor cord protector is made of PVC (Polyvinyl Chloride).,1120.530873999087,0.9999999999,1.0,0.782947979467377,1.0,1.0
+q_0179,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,149.59729199836147,144.07837500039022,5.496792000485584,1373.0555830006779,2447,52,0.0,0.0,The TP-Link 10GB PCIe Network Card (TX401) delivers speeds of up to 10 Gbps using 10GBase-T technology.,1522.6528749990393,0.99999999995,1.0,0.8447165993481506,1.0,1.0
+q_0180,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,163.7222079989442,155.03929199985578,8.668292000947986,1034.29083300216,2400,55,0.0,0.0,"The Newseego case is compatible with AirPods 1 & 2 (1st and 2nd generation) charging cases, and it fully supports wireless charging without interference.",1198.0130410011043,0.9999999999,1.0,0.7383179987600906,1.0,1.0
+q_0181,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,148.0754589974822,134.42516700160922,13.634332997753518,903.4267500028363,2681,39,0.0,0.0,"The C2G USB Extender extends USB 1.1 signals over Cat5 cable, up to 150 feet.",1051.5022090003185,0.9999999999,1.0,0.8969824462265489,1.0,1.0
+q_0182,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,164.20008299974143,157.57487500013667,6.6030829984811135,1248.933124999894,2210,146,0.0,0.0,"The AOFOTO backdrop is 8x8 ft (2.5x2.5 meters), or 96 x 96 inches. The same design is also available in other sizes, including 3x5ft, 4x6ft, 5x5ft, 5x6ft, 6x6ft, 6x8ft, 6x9ft, 7x10ft, 8x10ft, 10x10ft, and 10x12ft, and custom sizes can be requested.",1413.1332079996355,0.99999999995,1.0,0.9274294576598935,1.0,1.0
+q_0183,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,146.163916997466,136.99575000282493,9.153041999525158,1387.53112500126,1608,84,0.0,0.0,"The BM Premium 2-Pack includes two NP-85 Li-ion (Lithium Ion) rechargeable batteries (3.7 volts, 2000 mAh, 7.4Wh), along with a battery charger for the NP85 battery.",1533.695041998726,0.9999999999,1.0,0.7908492532910983,1.0,1.0
+q_0184,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,160.22604200043133,152.53600000141887,7.674666998354951,1536.4516250010638,1789,55,0.0,0.0,"The Polk Audio Atrium 8 SDI uses a 6.5"" Dual Voice Coil Dynamic Balance aerated polypropylene cone.",1696.6776670014951,0.9999999999,1.0,0.8752646988160246,1.0,1.0
+q_0185,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,160.2091249988007,151.40737500041723,8.787458998995135,1347.9711250001856,2101,68,0.0,0.0,"The Dadanism tablet sleeve is made of a premium anti-splash polyester exterior, with a soft lining and padding for protection against dust, splash, scratches, dents, bumps, and shocks.",1508.1802499989863,0.49999999995,1.0,0.925573206370927,1.0,1.0
+q_0186,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,159.62425000179792,149.51316700171446,10.090290998050477,1268.1620000003022,2443,39,0.0,0.0,The FooHOOK Cute Airpod Case is made of high-quality silicone (described as durable organic silicone).,1427.7862500021001,0.9999999999,1.0,0.9999996262873282,0.5,1.0
+q_0187,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.36795799990068,168.3012499997858,8.048625000810716,2321.0449580001296,2030,88,0.0,0.0,"The Supveco case is designed only for the iPad Air 5th Generation (2022) and the iPad Air 4 (10.9 inch, released in 2020), with model numbers A2316, A2324, A2325, and A2072. It is not compatible with other iPad models.",2497.4129160000302,0.9999999999,1.0,0.9427304950179058,1.0,1.0
+q_0188,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,197.07504200050607,188.1301249995886,8.907542000088142,1536.0217909983476,2445,54,0.0,0.0,The eMACROS solar driveway alarm system includes 2 sensors (along with 1 AC powered receiver). It can be expanded up to 4 sensors.,1733.0968329988536,0.9999999999,1.0,0.8833921982447869,1.0,1.0
+q_0189,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,353.2989169980283,296.1997499987774,57.069834001595154,1517.0602500002133,2079,76,0.0,0.0,"The Cavor case for the Samsung Galaxy Tab A 10.1 Inch T585/T580 is made of TPU (soft, flexible, frosted), with a 0.3mm ultra-thin slim-fit design.",1870.3591669982416,0.99999999995,1.0,0.9340334785466111,1.0,1.0
+q_0190,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,222.59241700157872,211.20470800087787,11.358791998645756,974.6666670034756,2072,27,0.0,0.0,The super magnetic base has a diameter of 65mm (2.5 inches).,1197.2590840050543,0.9999999999,1.0,0.9999996412829208,1.0,1.0
+q_0191,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.3,1.0,1.0,1.0,284.8637500028417,278.06137500010664,6.782958000258077,1432.7184159992612,2347,22,0.0,0.0,The SKTU screen protector has a 9H hardness rating.,1717.582166002103,0.99999999995,1.0,0.9999996026627994,1.0,1.0
+q_0192,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,283.42275000250083,254.21683300010045,29.137749999790685,2896.4283329987666,2216,231,0.0,0.0,"The SUPLIK Kids Case is compatible with:
+
+- **iPad 9.7"" 2018 (6th Gen)** – Models A1893, A1954
+- **iPad 9.7"" 2017 (5th Gen)** – Models A1822, A1823
+- **iPad Air 1** – Models A1474, A1475, A1476
+- **iPad Air 2** – Models A1566, A1567
+- **iPad Pro 9.7** – Models A1673, A1674, A1675
+
+It does **not** work with the iPad Air 3 (10.5""), iPad Air 4/5 (10.9""), iPad 7/8 (10.2""), or iPad 1/2/3/4 (9.7"").",3179.8510830012674,0.8333333332916666,1.0,0.9958668516143255,1.0,1.0
+q_0193,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,202.23533299940755,188.76979100241442,13.448874997266103,1090.2325419992849,2310,50,0.0,0.0,The CoolBELL Convertible Backpack Messenger Bag has dimensions of 16.5 x 4.7 x 12.2 inches.,1292.4678749986924,0.9999999999,1.0,0.9374903118751728,1.0,1.0
+q_0194,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.82541700053844,160.8053750023828,8.993832998385187,1271.5946249991248,2187,57,0.0,0.0,The SATLITOG Silicone Case is compatible only with the Apple AirPods Pro charging case (2019). It is not suitable for AirPods 1 or 2.,1441.4200419996632,0.9999999999,1.0,0.7825960939017466,1.0,1.0
+q_0195,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,421.96566599886864,407.66849999999977,14.206959000148345,1071.0877500023344,2245,42,0.0,0.0,The SANUS Soundbar TV Mount (SBM2) can hold soundbars weighing up to 15 lbs.,1493.053416001203,0.9999999999,1.0,0.915764754776775,1.0,1.0
+q_0196,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,266.41995899990434,251.92970799980685,14.45666699873982,1185.9609999992244,2555,53,0.0,0.0,The Kingston FURY Renegade DDR4 RGB (model KF436C16RB1AK4/64) has a memory speed of 3600 MHz.,1452.3809589991288,0.9999999999,1.0,0.9999996186214822,1.0,1.0
+q_0197,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,373.96466700010933,364.381332998164,9.54249999995227,2237.0266249999986,2701,308,0.0,0.0,"The answer depends on which keyboard you mean, since there are three in the product information:
+
+- **Rock&Rown Foldable Bluetooth Keyboard:** Android, iOS, Linux, Mac OS, and Windows. (Note: its touchpad does not work on iOS versions under 13.4, and it is not compatible with computer sticks.)
+- **Unipows Bluetooth Keyboard:** Designed for Apple devices (Mac OS 10.10 or above, iOS, and iPad OS), including iMac, MacBook Pro/Air, iPhone, and iPad.
+- **seenda Foldable Bluetooth Keyboard:** Windows 7/8/10 or later, Mac OS X 10.10 or later, iOS, and Android 4.3 or later. (Its touchpad does not work with systems below iOS 13.)
+
+If you let me know which keyboard you're asking about, I can give you a more specific answer.",2610.991292000108,0.99999999995,1.0,0.0,1.0,1.0
+q_0198,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,208.67962500051362,182.39504099983606,26.25354200063157,1412.6684590009972,2141,77,0.0,0.0,"The FXWONTY wireless headset uses AI environmental noise cancellation technology in its microphone, powered by a Qualcomm QCC3020 chip. It is stated to eliminate up to 99.99% of ambient noise.",1621.3480840015109,0.9999999999,1.0,0.9999996039777771,1.0,1.0
+q_0199,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,337.2658340013004,319.95029199970304,17.27637500152923,1006.5783329991973,2121,37,0.0,0.0,The Disney Princess Digital Camera has an effective still resolution of 2.1 MP (megapixels).,1343.8441670004977,0.9999999999,1.0,0.9999996703704327,0.6666666666666666,1.0
+q_0200,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,207.2676669995417,189.55304200062528,17.68195800104877,2066.101374999562,2165,93,0.0,0.0,"The Tripp Lite Cat6 Gigabit Snagless Molded Patch Cable (N201-005-RD) is 5 feet long. Note that a different model in the same line, the Slim UTP Patch Cable (N201-SR2-BL), is 2 feet long.",2273.3690419991035,0.8333333332916666,1.0,0.9900189202073552,1.0,1.0
+q_0201,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.31316599907586,156.74900000158232,10.54558399846428,1655.9379999998782,1973,53,0.0,0.0,The Bingfu UHF PL259 Male to SO239 Female RG58 extension coax jumper cable is 16.5 feet (5 meters) long.,1823.251165998954,0.9999999999,1.0,0.8791925176870677,1.0,1.0
+q_0202,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,186.39941700166673,176.80845799986855,9.572208000463434,1009.4648749982298,2409,65,0.0,0.0,"The True Wireless Earbuds use Bluetooth 5.0 technology, supporting HSP, HFP, A2DP, and AVRCP profiles, with a range of up to 50ft.",1195.8642919998965,0.99999999995,1.0,0.9209301780300105,1.0,1.0
+q_0203,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,294.44320800030255,284.7729170025559,9.651000000303611,1582.085541998822,2430,33,0.0,0.0,The Mount-It! Rolling TV Cart can accommodate screens up to 70 inches.,1876.5287499991246,0.99999999995,1.0,0.9999641443726136,1.0,1.0
+q_0204,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,186.58275000052527,181.21883400090155,5.347375001292676,1165.3939580028236,2542,50,0.0,0.0,"The ULAK AirPods Pro case is made primarily of soft TPU (an eco-friendly, anti-yellow, high-quality TPU).",1351.976708003349,0.99999999995,1.0,0.9236643051124377,1.0,1.0
+q_0205,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.63933400117094,168.86233300101594,11.762999998609303,1187.9393750023155,2400,72,0.0,0.0,The outlet extender has 6 outlets. Both the Retraction Built extender (6 rotating outlets) and the LENCENT extender (6 AC outlets across 3 sides) are described as having 6 outlets.,1368.5787090034864,0.99999999995,1.0,0.9999995804033288,1.0,1.0
+q_0206,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,177.9339170025196,167.11812500216183,10.799332998431055,1404.912375001004,1728,44,0.0,0.0,"The VKO camera wrist strap is 34 cm (13.4 inches) long, made from 9mm diameter climbing rope.",1582.8462920035236,0.9999999999,1.0,0.8573903724087361,1.0,1.0
+q_0207,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.20345800140058,162.57904100348242,8.608499996626051,1894.4035000022268,2275,91,0.0,0.0,"The Vantec CB-ISATAU2 adapter supports SATA drives, as well as 2.5-inch, 3.5-inch, and 5.25-inch IDE drives. It supports hard drive capacities up to 2TB, and the drives can be hot-swapped.",2065.6069580036274,0.9999999999,1.0,0.9999995476240291,1.0,1.0
+q_0208,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,169.50295800052118,159.68358399913996,9.804707999137463,1651.7351669972413,2182,83,0.0,0.0,"The SIMOLIO headphones use voice clarity and noise reduction technology, which reduces distracting background noises so each spoken word on TV can be heard clearly. They also have automatic signal control technology that stabilizes sudden increases in TV volume.",1821.2381249977625,0.8333333332916666,1.0,0.8780603750637318,1.0,1.0
+q_0209,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,164.80041699833237,156.10583300076541,8.65216699821758,1323.219958001573,2584,29,0.0,0.0,The AURUM CABLES HDMI Extension Cable is 3 feet long.,1488.0203749999055,0.9999999999,1.0,1.0000000000000002,1.0,1.0
+q_0210,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,177.06112500309246,169.15945800064947,7.8846249998605344,1278.771583998605,1868,47,0.0,0.0,The ASUS TUF Gaming VG32VQ has a screen resolution of 2560 x 1440 (QHD/WQHD).,1455.8327090016974,0.9999999999,1.0,0.9807840240146478,1.0,1.0
+q_0211,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,293.1785830005538,280.08633400168037,13.071207999018952,2439.0490420009883,2531,174,0.0,0.0,"The Comfyable Laptop Sleeve comes in two versions in the provided information:
+
+- **13-inch version:** Compatible with all 13"" MacBook Air and 13"" MacBook Pro laptops, as well as 13-13.3 inch Dell, HP, and Lenovo computers.
+- **14-inch version:** Compatible with the MacBook Pro 14-inch (2023 M2 Pro/Max and M1 2021 A2442), as well as older 13-inch MacBook Pro and MacBook Air models.",2732.227625001542,0.9999999999,1.0,0.87406275947308,0.8181818181818182,1.0
+q_0212,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,193.2642499996291,181.58629100071266,11.50608399984776,1097.055291000288,2238,66,0.0,0.0,The TENVIS TZ100 has a Full HD resolution of 1280 x 720 (720P). It also supports 640×480 (VGA) and 320×240 (QVGA) resolutions.,1290.319540999917,0.9999999999,1.0,0.8450562027461322,0.6666666666666666,1.0
+q_0213,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,162.03904199937824,155.09462500267546,6.925999998202315,1454.493375000311,2713,153,0.0,0.0,"The iCasso case is compatible only with the MacBook Pro 13 inch, 2016-2020 releases. The specific model numbers are:
+
+- **A2338 (M1)**
+- **A2251**
+- **A2289**
+- **A2159**
+- **A1989**
+- **A1706** (with Touch Bar)
+- **A1708** (without Touch Bar)
+
+The listing advises checking the model number (""Axxxx"") on the back of your MacBook before purchasing.",1616.5324169996893,0.9999999999,1.0,0.8498502345717601,0.6666666666666666,1.0
+q_0214,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,185.38879100015038,175.38333300035447,9.99141699867323,988.0453330006276,1634,80,0.0,0.0,"The VISOOM Silicone Case is compatible with the Samsung Galaxy Buds+ (Plus, 2020) and the Samsung Galaxy Buds (2019). It does not fit the Beats Studio Buds 2021.",1173.434124000778,0.49999999995,1.0,0.8611764001791387,1.0,1.0
+q_0215,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,175.7065000019793,165.54233300121268,10.142999999516178,1565.5871669987391,2557,46,0.0,0.0,"The V7 CAT5e UTP Network Cable works with 10Base-T, 100Base-T, and 1000Base-T networks.",1741.2936670007184,0.9999999999666667,1.0,0.993926999400259,1.0,1.0
+q_0216,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.24254199996358,161.02354200120317,5.2001660005771555,1044.5176670000365,1263,76,0.0,0.0,"According to the product specifications, the DJI Ronin-S IR Control Cable uses an RF Connector with a Male-to-Male connector gender. One end of the cable plugs into the Ronin-S camera control port (RSS port).",1210.760209,0.9999999999,1.0,0.999999566697768,1.0,1.0
+q_0217,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,185.49070799781475,175.4552499987767,10.016457999881823,1441.9504170000437,1451,139,0.0,0.0,"The question could refer to more than one USB stick in the provided information, so here are the capacities listed:
+
+- **Novelty Cute Cartoon USB 2.0 Flash Drive (Fire Stone, Camera Black):** 16 GB
+- **WANSENDA USB flash drive (Red):** 128 GB
+
+If you're asking about the cartoon camera-shaped USB stick, its capacity is **16 GB**.",1627.4411249978584,0.9999999999,1.0,0.0,0.8,1.0
+q_0218,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.88904199772514,163.4814169992751,7.390791000943864,1144.2369590004091,2490,84,0.0,0.0,"The CaseBot Leather Case supports the Kindle Oasis 10th Generation (2019 release) and the 9th Generation (2017 release). Note that the Auto Sleep/Wake function works only with the 2017 version, not the 2019 version.",1315.1260009981343,0.9999999999,1.0,0.8083419024479278,0.75,1.0
+q_0219,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.81175000002258,174.35220799961826,4.444957998202881,927.1551670026383,2046,38,0.0,0.0,The minimum focusing distance of the Samyang 24mm F/2.8 lens is 9.5 inches.,1105.966917002661,0.9999999999,1.0,0.9999998353883234,1.0,1.0
+q_0220,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,136.16258299953188,130.8753750017786,5.270792000374058,921.2890419985342,1890,29,0.0,0.0,Each Verbatim DVD-R disc has a capacity of 4.7GB.,1057.451624998066,0.99999999995,1.0,0.9999995712029172,1.0,1.0
+q_0221,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,183.83470799744828,175.67508399952203,8.146625001245411,1718.975624997256,2481,164,0.0,0.0,"The context describes more than one charger, so the maximum output depends on the product:
+
+- **MacBook Pro 10FT charger (Context 1):** 96W. The included 5A USB-C cable supports up to 100W of power throughput.
+- **Chromebook Charger (Context 2):** 45W maximum, with outputs of 5V/2A, 12V/3A, 15V/3A, 18V/2.5A, and 20V/2.25A.
+
+If you're asking about a specific charger, let me know which one.",1902.8103329947044,0.0,0.0,0.0,0.8571428571428571,0.0
+q_0222,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,162.76983299758285,157.24287499688216,5.511250001291046,1117.232332999265,2004,76,0.0,0.0,"The HP 15.6'' laptop has a 15.6-inch screen. For the 2016 HP model, this is a 15.6-inch diagonal HD BrightView WLED-backlit display with a 1366x768 resolution.",1280.002165996848,0.9999999999666667,1.0,0.7340960499967215,1.0,1.0
+q_0223,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,167.1147499982908,159.83512499951757,7.264042000315385,1027.6398329988297,1688,41,0.0,0.0,The Tenda U1 has a maximum data transfer rate of 300 Megabits Per Second (300 Mbps).,1194.7545829971205,0.9999999999,1.0,0.9999996058314221,1.0,1.0
+q_0224,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,172.0085420020041,166.80175000146846,5.1903329986089375,1289.134375001595,2016,65,0.0,0.0,"The Porch Shield outdoor TV cover measures 47W x 29H x 5D inches. It is designed for most 44-47 inch LCD, LED, and Plasma flat TV screens.",1461.142917003599,0.9999999999,1.0,0.9320045430207231,1.0,1.0
+q_0225,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,165.892791999795,157.0181249990128,8.859666999342153,2275.7178339998063,2187,131,0.0,0.0,"The Ostrich 45W Dell Inspiron XPS charger has an output of **19.5V and 2.31A (45W max)**.
+
+Note: A second charger listed in the context (the Pwr+ 65W/45W model) has a different output of 19.5V 3.33-3.34A, but the Dell Inspiron XPS 45W charger specifically is rated at 19.5V 2.31A.",2441.6106259996013,0.9999999999,1.0,0.7823798754008212,0.875,1.0
+q_0226,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.46170799969696,162.02795800199965,9.420582999155158,1079.4290000012552,1962,35,0.0,0.0,"The Shot Scope H4 GPS Handheld comes with over 36,000 preloaded courses.",1250.8907080009521,0.9999999999,1.0,0.9874712675840192,1.0,1.0
+q_0227,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,167.8872499978752,158.40516600292176,9.467874999245396,1059.2839999990247,1593,81,0.0,0.0,"The NETGEAR AC1600 is compatible with DSL ISPs such as AT&T (except AT&T Uverse), Verizon, CenturyLink (Qwest), and Frontier. It is not compatible with major cable internet providers.",1227.1712499968999,0.9999999999,1.0,0.9490322604060085,1.0,1.0
+q_0228,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,162.87191599985817,153.36266699887346,9.494708003330743,1039.722375000565,2112,98,0.0,0.0,"The CLARKCAS case is designed exclusively for the Kindle Paperwhite 10th Generation (2018 release), model number PQ94WIF. It is not compatible with the all-new Kindle 2019 10th Generation or other Kindle All-New/Oasis/Voyage devices.",1202.5942910004233,0.9999999999,1.0,0.6975798210735177,0.6666666666666666,1.0
+q_0229,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,164.11304099892732,158.53400000196416,5.56216599943582,988.8252499986265,2776,51,0.0,0.0,"The Ultimate Ears MEGABLAST is IP67 rated, meaning it can be immersed in water up to 1 m for 30 minutes.",1152.9382909975538,0.9999999999,1.0,0.9232677182316257,1.0,1.0
+q_0230,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,161.98995800004923,154.27591700063203,7.699707999563543,1041.4078750000044,1366,22,0.0,0.0,The OVERSTEP watch strap is 26mm wide.,1203.3978330000537,0.9999999999,1.0,0.9999995762755075,1.0,1.0
+q_0231,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.4409579995554,172.1372079991852,6.288584001595154,1990.5486249990645,2072,73,0.0,0.0,"The GMYLE AirPod case is made of food-grade silicone plastic (listed in the specifications as ""Metal, Silicone rubber,"" with the metal referring to the stainless steel carabiner keyring included in the set).",2168.98958299862,0.9999999999,1.0,0.9840683395781022,0.6666666666666666,1.0
+q_0232,0.3333333333333333,1.0,0.3333333333333333,0.5,0.0,0.0,0.0,0.0,0.3333333333333333,0.4,1.0,0.5,0.3333333333333333,0.2,1.0,0.5,0.3333333333333333,177.4482500004524,167.67158299990115,9.763458001543768,1544.8462909989757,2798,152,0.0,0.0,"The maximum transfer rate depends on the cable:
+
+- **Postta 100 Feet HDMI 2.0V cable:** up to **18Gbps**
+- **Tainston 100 Feet HDMI 2.0V cable:** up to **10.2Gbps**
+- **C&E High Speed HDMI cable (6 Feet):** supports **10.2Gbps and above**
+
+The highest listed maximum is **18Gbps**, from the Postta cable.",1722.2945409994281,0.8333333332916666,1.0,0.9302097913724744,0.8,1.0
+q_0233,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,161.55854099997669,156.688374998339,4.8538330011069775,2039.6425829967484,1855,36,0.0,0.0,"The item model number of the iGreely USB to HDMI Adapter is ""rca to hdmi adapter.""",2201.201123996725,0.9999999999,1.0,0.9999995216972993,0.0,0.0
+q_0234,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.72758299886482,166.8712089995097,9.84091600184911,1125.3676669984998,2863,59,0.0,0.0,"The KNZ GoDuo speakers are IPX5 certified, with a waterproof housing sealed in a unibody casing to protect against splashes of water, rain, or snow.",1302.0952499973646,0.9999999999,1.0,0.9071391669613389,1.0,1.0
+q_0235,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.4321670003992,162.5370000001567,7.881666002504062,2432.438291998551,2315,291,0.0,0.0,"The TopCase CLEAR Crystal See Thru Hard Case Cover is compatible with the **Apple MacBook Pro 13"" (13.3"") Aluminum unibody, model A1278** (released in 2008, with or without Thunderbolt), **without Retina display** and with a **black keyboard only**.
+
+Compatible model numbers include MB466LL/A, MB467LL/A, MB990LL/A, MB991LL/A, MC374LL/A, MC375LL/A, MC700LL/A, MC724LL/A, MD313LL/A, MD314LL/A, MD101LL/A, and MD102LL/A.
+
+It is **not** compatible with the white MacBook 13"", MacBook Pro 13.3"" with Retina display (A1425 and A1502), MacBook Air 11""/13"", or MacBook Pro 15.4"" (with or without Retina display).",2602.87045899895,0.99999999995,1.0,0.7943943622379858,1.0,1.0
+q_0236,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.85504199875868,165.4166250009439,13.418708000244806,1139.7172910001245,2051,51,0.0,0.0,"The POP Blocks Earphones feature a gray/orange/gray color combination, using contrasting colors for a color block effect. The listed color is Orange.",1318.5723329988832,0.9999999999,1.0,0.9880936478613743,0.6666666666666666,1.0
+q_0237,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,187.3827919989708,178.18262500077253,9.184292001009453,908.5229999982403,1023,34,0.0,0.0,The standing screen display size of the ZAGG InvisibleShield HD is 9.7 inches.,1095.905791997211,0.9999999999,1.0,0.9999996227864824,1.0,1.0
+q_0238,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,172.0063749999099,163.71079099917552,8.283209001092473,1145.1499169997987,2612,52,0.0,0.0,"The Fintie Keyboard Case is designed for the iPad Mini 6th Generation (2021), with model numbers A2567/A2568/A2569.",1317.1562919997086,0.9999999999,1.0,0.6796873424651021,1.0,1.0
+q_0239,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,237.84383300153422,232.27379200034193,5.548583001655061,1515.5793749981967,2138,32,0.0,0.0,The cable management tray is made of high-quality carbon steel (listed as metal in the specifications).,1753.423207999731,0.9999999999,1.0,0.9607420566144547,1.0,1.0
+q_0240,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,190.82675000026939,180.234332998225,10.575457999948412,1441.1007090020576,1306,70,1.0,0.0,"I don't have enough information to answer this question. The product information only lists the Dark Grey color (H-Dark Grey) for the CTYBB Airpod case, and doesn't specify what other colors, if any, are available.",1631.927459002327,0.9999999999,1.0,0.0,0.0,0.0
+q_0241,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,169.2537920025643,163.98145900166128,5.257207998511149,832.1317090012599,2086,25,0.0,0.0,The Withings ScanWatch has a battery life of up to 30 days.,1001.3855010038242,0.8333333332916666,1.0,0.959016434608538,1.0,1.0
+q_0242,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,183.99687499913853,178.62754199813935,5.348667000362184,988.0538329998672,1871,42,0.0,0.0,"The RONHAN Small Binoculars have 8x magnification (8X21 configuration, with a 21mm objective lens).",1172.0507079990057,0.9999999999,1.0,0.8294001907583307,1.0,1.0
+q_0243,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,232.75849999845377,223.19029199934448,9.550165999826277,1511.4713330003724,2205,112,0.0,0.0,"The radar detector uses **polar distance superheterodyne technology** with an ultra-fast frequency sweep circuit. It also has a laser eye detector for 360-degree laser detection and a relative speed sensing automatic mute system to reduce false alarms. It detects X, K, Ku, Ka, laser, and VG-2 bands.",1744.2298329988262,0.9999999999,1.0,0.8821361121549006,1.0,1.0
+q_0244,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.86891700071283,162.24349999902188,7.611124998220475,1020.0973749997502,1976,41,0.0,0.0,The product type of the Intel Dual Band Wireless-AC 8265 is a Network Interface Controller Adapter.,1189.966292000463,0.9999999999,1.0,0.9999995285586533,1.0,1.0
+q_0245,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.23570800182642,173.81466699953307,8.406916000240017,1281.3756249997823,2581,141,0.0,0.0,"There are two laptop tote bags in the provided information:
+
+- **Lubardy Laptop Tote Bag (Brown):** Made of water-repellent, scratch-resistant textured Italian PU leather with delicate braided leather accents and a soft lining.
+- **NUBILY Laptop Tote Bag (Black):** Made of durable microfiber leather and ribbon, with a metal feet base to protect the bag from damage.",1463.6113330016087,0.9999999999,1.0,0.7311684502049237,0.8888888888888888,1.0
+q_0246,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,193.23687499854714,187.24329200267675,5.972957998892525,2324.231458002032,1641,55,0.0,0.0,The Amcrest NV2104E is a 4-channel NVR and can record up to 4 channels (supporting up to 4 x 1080p POE IP cameras).,2517.468333000579,0.9999999999,1.0,0.7488473768514736,1.0,1.0
+q_0247,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,187.31991700042272,179.13408399908803,8.17112500226358,2442.040875001112,1441,61,0.0,0.0,The Skullcandy Jib True Wireless Earbuds offer 22 hours of total battery life: 6 hours in the earbuds themselves and 16 hours from the charging case.,2629.3607920015347,0.9999999999,1.0,0.9673104137843521,1.0,1.0
+q_0248,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,218.98283299742616,212.32804100145586,6.636166999669513,1330.1365410006838,2527,52,0.0,0.0,"The Cantis case is compatible with the iPad 10th Generation 10.9 inch (2022), with model numbers A2696, A2757, and A2777.",1549.11937399811,0.9999999999,1.0,0.7945299368017945,1.0,1.0
+q_0249,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,195.1660830018227,188.37204200099222,6.778999999369262,1112.0373329977156,2573,46,0.0,0.0,"The XOSS G+ Bike Computer supports four satellite systems: GPS, Beidou, GLONASS, and Galileo.",1307.2034159995383,0.9999999999,1.0,0.941662248732352,1.0,1.0
+q_0250,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,186.46487499790965,179.77554100070847,6.674749998637708,1769.821582998702,2441,77,0.0,0.0,"The Gear4 Angry Birds Speaker (Red Bird) lists its connectivity technology as Wireless in the specifications. It also works with any music player, smartphone, or tablet that has a 3.5mm headphone jack.",1956.2864579966117,0.8333333332916666,1.0,0.9005431977454812,0.75,1.0
+q_0251,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,192.14204200034146,185.03245800093282,7.095291999576148,1930.9727500003646,2596,78,0.0,0.0,"The product information gives two different sizes. The features list the speakers as 6.5"" subwoofers, while the description and technical specs list them as 8.0"" (2 x 8.0'' speakers). The context doesn't resolve this discrepancy.",2123.114792000706,0.9999999999,1.0,0.0,0.8,0.0
+q_0252,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,158.2786250000936,149.1064580004604,9.158500000921777,1758.2975000004808,2519,79,0.0,0.0,"The Lamicall laptop stand adjusts in height from 145mm (5.7 inches) up to 205mm (8.1 inches), a total adjustment range of 60mm. Its maximum height is 205mm / 8.1 inches.",1916.5761250005744,0.9999999999666667,1.0,0.932369027287583,1.0,1.0
+q_0253,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,177.44300000049407,169.4860419993347,7.943500000692438,2258.9732090018515,1837,41,0.0,0.0,The Cow Print Case for AirPods Pro (NIUTRENDZ) is Robin's Egg Blue.,2436.4162090023456,0.9999999999,1.0,0.9336091788531032,1.0,1.0
+q_0254,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,190.40687499727937,182.49687499701395,7.895042002928676,993.1144580004911,2027,52,0.0,0.0,The model number of the fan filter is SST-FF121 (SilverStone Technology SST-FF121 120mm Ultra Fine Fan Filter).,1183.5213329977705,0.9999999999,1.0,0.9999995470530813,1.0,1.0
+q_0255,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,181.1176669980341,173.75545799950487,7.34520900005009,1238.5712089999288,2398,53,0.0,0.0,"The S-ZONE Laptop Briefcase Backpack is made of polyester fabric with a cotton liner, and it has an aluminum alloy handle.",1419.688875997963,0.9999999999,1.0,0.9591139609776346,1.0,1.0
+q_0256,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,197.77166700077942,190.14812499881373,7.610374999785563,884.8807499998657,1924,33,0.0,0.0,The Anker Power Strip has 12 AC outlets (along with 3 USB charging ports).,1082.652417000645,0.9999999999,1.0,0.9598400462111125,1.0,1.0
+q_0257,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,177.04191699885996,170.64737499822513,6.378833000781015,1091.3772499989136,2590,50,0.0,0.0,"The LENCENT Multi Plug extender has 6 AC outlets, spread across 3 sides (rated 125V, 15A, 1875W).",1268.4191669977736,0.99999999995,1.0,0.9999996079180905,1.0,1.0
+q_0258,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,183.33487500058254,175.86470799869858,7.429000001138775,1079.2868330026977,2272,57,0.0,0.0,"The HP 2022 Newest Business Laptop (Intel i3-1115G4) has a 17.3"" HD+ (1600x900) 60Hz IPS display.",1262.6217080032802,0.9999999999,1.0,0.7950793622178262,1.0,1.0
+q_0259,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,183.90958300005877,174.86991699843202,9.01937500020722,896.4101250021486,2362,52,0.0,0.0,The Corsair 4GB (2x2GB) DDR3 Desktop Memory has a memory speed of 1333 MHz (PC3-10666).,1080.3197080022073,0.9999999999,1.0,0.9717125063052773,1.0,1.0
+q_0260,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,196.50166599967633,187.97470800200244,8.511749998433515,956.5612910009804,2410,70,0.0,0.0,The Alcatel Joy Tab 2 case is designed for the Metrobyt-Mobile Alcatel Joy Tab 2 8-inch Tablet 2020 (Model: 9032Z).,1153.0629570006568,0.99999999995,1.0,0.8704401736224634,1.0,1.0
+q_0261,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,185.78783299744828,180.8867090003332,4.885040998487966,2122.8098329993372,2306,53,0.0,0.0,"The ivencase 3D Penguin Silicone Soft Skin Case is made of silicone (described as a ""100% New and high quality case, made of Silicone"").",2308.5976659967855,0.99999999995,1.0,0.9999996106267792,1.0,1.0
+q_0262,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.94645800010767,174.57995799850323,6.354042001476046,1928.0495420025545,1616,33,0.0,0.0,The Apple MacBook Pro MLW82LL/A has a 15.4-inch screen.,2108.996000002662,0.99999999995,1.0,0.9999996002412793,1.0,1.0
+q_0263,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.66520800089347,169.19191700071678,9.459207998588681,836.4930410025408,1648,30,0.0,0.0,"The AK Bands are made of genuine leather, with a stainless steel metal buckle.",1015.1582490034343,0.9999999999,1.0,0.9526750319977237,1.0,1.0
+q_0264,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,160.79500000341795,151.30437500192784,9.47699999960605,1005.2955419996579,2059,34,0.0,0.0,The maximum read speed of the PNY PRO Elite microSD card is up to 100MB/s.,1166.0905420030758,0.9999999999,1.0,0.9999996223978004,1.0,1.0
+q_0265,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.479833998892,161.15133299899753,5.314500001986744,2031.1599589986145,2200,81,0.0,0.0,"The Lian Li O11DXL-W is an ATX Full Tower gaming computer case. It features a tempered glass and aluminum front, a tempered glass side panel, and supports EEB, ATX, and Micro-ATX motherboards.",2197.6397929975064,0.9999999999,1.0,0.8439647253564567,1.0,1.0
+q_0266,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,183.06954199942993,175.0971670007857,7.952542000566609,1453.4353749986622,1260,61,0.0,0.0,"The Bytes Cable Protectors are designed to resemble various sea creatures. However, the product information doesn't specify which particular sea creatures are included, and notes that the shipment varies.",1636.504916998092,0.9999999999,1.0,0.0,0.6666666666666666,1.0
+q_0267,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,202.07008400029736,196.02345900057117,6.0267080007179175,1665.2183330006665,2393,80,0.0,0.0,"The Infinity Reference 1300a is a 300-watt, high-performance mono (single-channel) Class D subwoofer amplifier. It includes an on-board electronic crossover (12dB per octave) and a variable bass boost circuit.",1867.2884170009638,0.99999999995,1.0,0.8454487179967765,1.0,1.0
+q_0268,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,256.3320829976874,248.71324999912758,7.602749999932712,1212.6378749999276,2717,75,0.0,0.0,"The PARKVISION Backup/Front View Camera is compatible with DC12V vehicles. It is marketed as a universal vehicle backup camera system for cars, pickup trucks, SUVs, RVs, and vans.",1468.969957997615,0.9999999999,1.0,0.9944862977464249,1.0,1.0
+q_0269,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,166.22049999932642,158.5053329981747,7.702792001509806,1615.152375001344,1829,35,0.0,0.0,The REYTRIC A1577 battery has a capacity of 10307mAh (38.8Wh).,1781.3728750006703,0.9999999999,1.0,0.9999995268618678,1.0,1.0
+q_0270,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,171.4758330017503,162.71891699943808,8.74320799994166,2651.1024169994926,1968,166,0.0,0.0,"The GIGABYTE B450 AORUS Elite V2 (Socket AM4) supports the following AMD processors:
+
+- AMD Ryzen 5000 series
+- 3rd Gen Ryzen
+- 2nd Gen Ryzen
+- 1st Gen Ryzen
+- 2nd Gen Ryzen with Radeon Vega Graphics
+- 1st Gen Ryzen with Radeon Vega Graphics
+- Athlon with Radeon Vega Graphics",2822.578250001243,0.9999999999,1.0,0.865399108536502,1.0,1.0
+q_0271,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,175.39649999889662,171.2190840007679,4.162916000495898,2123.631292000937,2726,30,0.0,0.0,The gofanco charge and sync cable is 13.6 inches (35 cm) long.,2299.0277919998334,0.9999999999,1.0,0.9999995957576687,1.0,1.0
+q_0272,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,180.61624999972992,170.55587499999092,10.04658300007577,979.7270830022171,1548,37,0.0,0.0,The external dimensions of the Buruis laptop case are 15.4 x 11.6 x 1 inches.,1160.343333001947,0.9999999999,1.0,0.9999996427943184,1.0,1.0
+q_0273,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.25158300081966,162.5732499996957,10.66533400080516,1033.6276670022926,1675,34,0.0,0.0,The Hifonics BRX2400.1D delivers 2400 watts at 1 Ohm.,1206.8792500031122,0.9999999999,1.0,0.9622421267020268,1.0,1.0
+q_0274,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.6,1.0,1.0,1.0,0.3,1.0,1.0,1.0,173.732540999481,165.0750410008186,8.643083998322254,1246.282166997844,2278,74,0.0,0.0,"The maximum power of the AGVEE adapter is 30W (15V*2A). It is also intelligently backward compatible with 27W (9V/3A), 18W (9V/2A), and 12W (5V/2.4A).",1420.0147079973249,0.9999999999,1.0,0.7415228599353313,1.0,1.0
+q_0275,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.40366700166487,162.78950000196346,7.599542001116788,1673.3056670018414,1764,38,0.0,0.0,The DJI Osmo Pocket Part 1 Extension Rod has a waterproof depth of 197'.,1843.7093340035062,0.9999999999,1.0,0.9565770158667067,1.0,1.0
+q_0276,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.0180839986133,161.42704199955915,11.577583001781022,1581.4831249990675,2365,125,0.0,0.0,"The Motorola Droid X Essentials Combo Pack includes the following genuine Motorola-made accessories:
+
+- Multimedia Station with HDMI technology
+- HDMI Cable
+- AC Wall Charger
+- Motorola Navigation / Music Vehicle Charging Mount Car Dock
+- Motorola 12v Vehicle Power Adapter Charger",1754.5012089976808,0.9999999999,1.0,0.9999996888263402,1.0,1.0
+q_0277,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,275.3796670003794,250.4072499978065,24.938000002293848,1040.4174169998441,1764,61,0.0,0.0,"The TOP CASE 2 in 1 Signature Bundle is compatible with the MacBook Air 13"" models A1369 and A1466 (older versions, released 2010-2017).",1315.7970840002235,0.9999999999,1.0,0.9849828212028443,1.0,1.0
+q_0278,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,169.77891699934844,162.4716250007623,7.289959001354873,1263.6441249997006,1694,118,0.0,0.0,"The JARMOR earpads sweater covers are compatible with:
+
+- Beats Studio 3 / 2 (Wireless / Wired)
+- Bose QuietComfort 15, QuietComfort 25, and QuietComfort 35
+- Other ATH, AKG, SONY, and Sennheiser headsets with 3-4 inch ear cushions",1433.423041999049,0.9999999999,1.0,0.929871621664054,1.0,1.0
+q_0279,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,179.14254200150026,170.52462499850662,8.604541999375215,1971.5579580006306,2204,48,0.0,0.0,"The ESR Case is compatible with the iPad 9th Generation (2021), 8th Generation (2020), and 7th Generation (2019).",2150.700500002131,0.9999999999,1.0,0.9524480119912028,1.0,1.0
+q_0280,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,182.46204100069008,174.18533300224226,8.263374998932704,2273.5622079999303,2137,150,0.0,0.0,"The answer depends on which projector you mean:
+
+- **Asnish Movie Projector (Context 1):** The native resolution is 1080P (1920 x 1080).
+- **RCA Bluetooth Projector (Context 2):** The standard (native) resolution is 800 x 480, with a maximum supported resolution of 1080p (1920 x 1080).
+
+The Elitech product (Context 3) is a wall mount, not a projector, so it has no resolution.",2456.0242490006203,0.99999999995,1.0,0.0,0.8333333333333334,1.0
+q_0281,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,181.15575000047102,175.91854199781665,5.222957999649225,1511.4017910018447,2469,49,0.0,0.0,"The AirPods 3 case cover (Geekboy) is made of high-quality, flexible, shock-resistant TPU (elastomer) material.",1692.5575410023157,0.9999999999,1.0,0.8702661006180011,0.5,1.0
+q_0282,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,158.51933299927623,150.6705830033752,7.835499996872386,1187.1772079975926,2867,98,0.0,0.0,"The answer depends on which product you're asking about:
+
+- **FEEL2NICE (3 Pack):** each cable is 6 feet.
+- **Byojia (3 Pack):** each cable is 10 feet.
+- **Cionum (2 Pack):** each cable is 10 feet (3M).",1345.6965409968689,0.9999999999,1.0,0.6398588210930495,0.75,0.0
+q_0283,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.25383399918792,163.77579099935247,4.460166997887427,1534.554500001832,1639,75,0.0,0.0,The Feiyu FY-WGS is a 3-axis wearable gimbal designed for the GoPro Hero 4 Session. It can also be turned into a handheld gimbal by attaching a Feiyu extension bar.,1702.8083340010198,0.9999999999,1.0,0.8190050097907289,1.0,1.0
+q_0284,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,178.6493330000667,169.48566700011725,9.15158299903851,1127.2263340033533,1447,20,0.0,0.0,"The Pink Flamingo decal is 5"" tall.",1305.87566700342,0.9999999999,1.0,0.9999996074881597,1.0,1.0
+q_0285,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,168.08570899956976,157.9976249995525,10.074624999106163,1160.1769999979297,1614,84,0.0,0.0,"The TRENDnet 5-Port Gigabit PoE+ Switch (TPE-TG50g) has 4 Gigabit PoE+ ports, plus 1 standard Gigabit port (non-PoE), for a total of 5 ports.",1328.2627089974994,0.9999999999,1.0,0.8240089047205105,0.75,1.0
+q_0286,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,173.8027499995951,165.24479199870257,8.544332999008475,1306.126209001377,2662,131,0.0,0.0,"The Mudder Wired Remote Shutter Release is a wired remote shutter release control cable with a multi-terminal connector, designed for Sony cameras. It is compatible with the Sony RM-VPR1 multi-terminal socket and has a cable length of 120 centimeters. It supports half-way focus, full-way single shooting, and bulb (long exposure/continuous) shooting modes.",1479.928959000972,0.9999999999,1.0,0.8293257137987161,1.0,1.0
+q_0287,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.43300000054296,168.96475000248756,7.454415997926844,2769.8420000015176,2335,116,0.0,0.0,"The INFILAND case is compatible with:
+
+- **iPad Air 5th Generation (2022):** Model numbers A2588 / A2589 / A2591
+- **iPad Air 4th Generation (2020), 10.9 inch:** Model numbers A2072 / A2316 / A2324 / A2325
+
+It is not compatible with other iPad models.",2946.2750000020606,0.9999999999,1.0,0.975799187718755,1.0,1.0
+q_0288,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,184.9783750003553,175.13895799856982,9.825083001487656,1011.1974999999802,2290,55,0.0,0.0,"The SlimRun Cat6 cable has a diameter of 0.149 inches, which is about half the size of standard Cat6 patch cables (0.29 inches).",1196.1758750003355,0.9999999999,1.0,0.9168400566776292,1.0,1.0
+q_0289,0.6666666666666666,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4,1.0,1.0,1.0,0.2,1.0,1.0,1.0,186.87612500070827,181.45466699934332,5.403792001743568,2179.0373750009167,2207,55,0.0,0.0,"The XFinity Comcast XR15 Voice Control Remote is compatible with Xfinity X1, Xi6, Xi5, and XG2 equipment.",2365.913500001625,0.9999999999,1.0,0.9278085047472833,1.0,1.0
+q_0290,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,168.1211249997432,159.68254200197407,8.423750001384178,2394.486124998366,2454,82,0.0,0.0,"The Hosa CRA-201RR has Dual Right-angle RCA to Same connectors. They are right-angle RCA plugs on both ends (male-to-male), nickel-plated, and designed for easy access to jacks with minimal clearance.",2562.607249998109,0.9999999999,1.0,0.8886908913462644,1.0,1.0
+q_0291,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.2,1.0,1.0,1.0,176.10470799991162,168.12016699986998,7.970124999701511,1075.4178749994026,2101,41,0.0,0.0,"The Lenovo Tab 4 8 Case (ACdream) is made of premium PU leather, with a soft interior.",1251.5225829993142,0.9999999999,1.0,0.8692964969023085,1.0,1.0
+q_0292,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,180.5296249985986,170.31158299869276,10.20454200261156,1226.860458998999,2169,28,0.0,0.0,The Assistrust Sound Bar (KY8000) is rated at 50W.,1407.3900839975977,0.9999999999,1.0,0.805785765395871,1.0,1.0
+q_0293,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,179.19829200036475,169.63708299954305,9.539124999719206,1766.1982089994126,1875,61,0.0,0.0,The cases described are compatible with the **iPod Touch 5th and 6th Generation**. This applies to both the Greenting Stitch case and the MagicMobile Hybrid case.,1945.3965009997773,0.99999999995,1.0,0.8003892950151289,1.0,1.0
+q_0294,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,140.66116599860834,136.2222079987987,4.423042002599686,1009.0697500017995,2054,36,0.0,0.0,"The elago Silicone Protective Case is made from premium silicone, which is flexible and shock-resistant.",1149.730916000408,0.9999999999666667,1.0,0.93875215762887,1.0,1.0
+q_0295,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,155.7441659970209,150.01441699860152,5.716167001082795,1868.8057080034923,2087,48,0.0,0.0,"The ZhiYo cable sleeve is 6.6 feet long (and 1 inch in diameter), and it can be cut to your desired length.",2024.5498740005132,0.9999999999,1.0,0.9168275746675926,0.6666666666666666,1.0
+q_0296,0.3333333333333333,1.0,0.5,0.6309297535714575,0.0,0.0,0.0,0.0,0.5,0.2,1.0,0.6309297535714575,0.5,0.1,1.0,0.6309297535714575,0.5,177.54804200012586,171.58479200224974,5.947457997535821,1870.1145830018504,2495,163,0.0,0.0,"The context describes three different products with different lengths:
+
+- **Ultra Clarity Cables Coaxial Cable (2 Pack):** 20 feet each
+- **Direct Burial Underground RG6 Coaxial Cable (PHAT SATELLITE INTL):** 160 feet (cut to order, so it can be tailored to other lengths)
+- **Cables Direct Online RG6 Coaxial Cable:** 500 feet
+
+If you're asking about a specific product, let me know which one.",2047.6626250019763,0.49999999995,1.0,0.0,0.8,1.0
+q_0297,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,1.0,0.43067655807339306,0.25,0.1,1.0,0.43067655807339306,0.25,161.90679200008162,153.40841699799057,8.484125002723886,1667.874375001702,2358,156,0.0,0.0,"The answer depends on which 45W adapter you mean, since the contexts list different ranges:
+
+- **Chromebook Charger 45W (UNAWUDOH):** AC 100-240V~1.3A, 56-60Hz
+- **Dell Inspiron/XPS 45W (Ostrich):** 110-240V
+- **65W/45W Dell charger (Pwr+):** 100-240V
+
+If you tell me which product you're asking about, I can confirm the exact range.",1829.7811670017836,0.9999999999,0.0,0.0,0.5,0.0
+q_0298,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,176.23816700142925,167.38783400069224,8.836958000756567,1058.7117920003948,2432,50,0.0,0.0,"The mCover iPearl Hard Shell Case is made of USA-made, high-quality translucent polycarbonate material, which is shatter-proof.",1234.949959001824,0.9999999999666667,1.0,0.9999995987506565,1.0,1.0
+q_0299,0.3333333333333333,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.2,1.0,1.0,1.0,0.1,1.0,1.0,1.0,170.64979200222297,160.71487500084913,9.920999997120816,2191.774541999621,1089,33,0.0,0.0,The output wattage of the Rosewill Green Series RG430-S12 is 430 Watts.,2362.424334001844,0.9999999999,1.0,0.9678611769034214,1.0,1.0

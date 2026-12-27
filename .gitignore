@@ -13,12 +13,6 @@ data/raw/
 data/processed/
 data/qdrant_storage/
 
-# QA dataset (generowany) — commitujemy tylko schemat
-data/qa_dataset/*.jsonl
-
-# Results / MLflow artifacts
-results/
-
 # Jupyter checkpoints
 .ipynb_checkpoints/
 *.ipynb_checkpoints

@@ -1,0 +1,9 @@
+{
+  "rq3_bge_m3_d44e256dce": {
+    "num_chunks": 1128,
+    "dims": 1024,
+    "indexing_ms": 655115.3417910001,
+    "indexing_cost_usd": 0.0,
+    "avg_chunk_tokens": 354.7668439716312
+  }
+}

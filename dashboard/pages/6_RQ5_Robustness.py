@@ -174,6 +174,8 @@ if {prompt_run("refusal", "ood"), prompt_run("no-refusal", "ood")} <= set(pq):
     cf = lambda d: d.loc[d["ood_type"] == "counterfactual", "judge_behavior_correct"].mean()
     cols[3].metric("Korekta fałszywego założenia: bez → z instrukcją", f"{cf(with_):.0%}",
                    f"{cf(with_) - cf(without):+.0%}")
+    st.caption("Uwaga: sędzia zaliczył część zwykłych odmów jako korektę założenia, wbrew swojej regule. Po ich odjęciu "
+               "vector ma 1 prawdziwą korektę na 50 pytań (docs/PRZEWODNIK.md, rozdział 7.5).")
 
 tab_51, tab_52, tab_sep, tab_53, tab_judge = st.tabs(
     ["E5.1 In-scope", "E5.2 OOD per strategia", "Rozdzielenie retrievalu", "E5.3 Wymuszenie odmowy", "Sędzia vs frazy"])

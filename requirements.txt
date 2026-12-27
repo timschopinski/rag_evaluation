@@ -42,7 +42,8 @@ mlflow>=3.0   # backend: sqlite:///results/mlflow.db
 
 # ── Visualization / Dashboard ─────────────────────────────────────────────────
 streamlit>=1.36.0
-plotly>=5.22.0
+plotly>=6.1.0
+kaleido>=1.0.0   # eksport wykresów do PNG (docs/build_guide_figures.py), wymaga Chrome
 pandas>=2.2.0
 numpy>=1.26.0
 

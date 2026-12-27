@@ -4,6 +4,10 @@
 > jest każda metryka i każdy test statystyczny, co zrobiono w każdym z sześciu pytań badawczych, co wyszło i dlaczego.
 > Szczegółowe tabele z każdego eksperymentu są w `docs/RQ1_…` – `docs/RQ6_…`. Ten dokument je łączy, wyjaśnia i dodaje
 > to, czego tamte nie mówią: podstawy, wnioski przekrojowe, ograniczenia i reprodukcję.
+>
+> **Jak czytać.** Kto nie zna RAG, powinien iść po kolei. Kto zna, może zacząć od rozdziału 7 (metryki) i 8 (statystyka),
+> bo bez nich tabel z części III nie da się dobrze zinterpretować. Wykresy powstają z zapisanych wyników
+> (`docs/build_guide_figures.py`), a wersja interaktywna jest w dashboardzie na stronie „Podręcznik metryk”.
 
 **Temat:** „Wpływ strategii przetwarzania i wyszukiwania informacji na jakość systemów Retrieval-Augmented Generation”
 
@@ -19,9 +23,28 @@
   - [3. Hipoteza główna i pytania badawcze](#3-hipoteza-główna-i-pytania-badawcze)
   - [4. Zasada jednej zmiennej i łańcuch decyzji](#4-zasada-jednej-zmiennej-i-łańcuch-decyzji)
   - [5. Dane: korpus, pytania in-scope, pytania OOD](#5-dane-korpus-pytania-in-scope-pytania-ood)
+    - [5.1 Korpus — 800 produktów elektronicznych](#51-korpus--800-produktów-elektronicznych)
+    - [5.2 Pytania in-scope — 300 par pytanie–odpowiedź](#52-pytania-in-scope--300-par-pytanieodpowiedź)
+    - [5.3 Pytania OOD — 299 pytań w pięciu typach (RQ5)](#53-pytania-ood--299-pytań-w-pięciu-typach-rq5)
   - [6. Architektura systemu i przebieg jednego runu](#6-architektura-systemu-i-przebieg-jednego-runu)
   - [7. Metryki — dokładne definicje](#7-metryki--dokładne-definicje)
+    - [7.1 Macierz pomyłek: TP, FP, FN, TN](#71-macierz-pomyłek-tp-fp-fn-tn)
+    - [7.2 Metryki retrieval (bez LLM, deterministyczne)](#72-metryki-retrieval-bez-llm-deterministyczne)
+    - [7.3 Metryki RAGAS (LLM-as-judge)](#73-metryki-ragas-llm-as-judge)
+    - [7.4 Answer correctness (własny sędzia, RQ4–RQ5)](#74-answer-correctness-własny-sędzia-rq4rq5)
+    - [7.5 Sędzia zachowania (RQ5)](#75-sędzia-zachowania-rq5)
+    - [7.6 Próg, krzywa ROC i AUROC (RQ5)](#76-próg-krzywa-roc-i-auroc-rq5)
+    - [7.7 Composite (RQ6)](#77-composite-rq6)
+    - [7.8 Metryki wydajności](#78-metryki-wydajności)
+    - [7.9 Ściąga: którą metrykę czytać](#79-ściąga-którą-metrykę-czytać)
   - [8. Statystyka — jak odróżniamy efekt od szumu](#8-statystyka--jak-odróżniamy-efekt-od-szumu)
+    - [8.1 Problem](#81-problem)
+    - [8.2 Plan sparowany](#82-plan-sparowany)
+    - [8.3 Bootstrapowy przedział ufności (kryterium główne)](#83-bootstrapowy-przedział-ufności-kryterium-główne)
+    - [8.4 Test Wilcoxona (p-value)](#84-test-wilcoxona-p-value)
+    - [8.5 Korekta Holma (wielokrotne porównania)](#85-korekta-holma-wielokrotne-porównania)
+    - [8.6 Szum pomiaru: powtórzenia tej samej konfiguracji](#86-szum-pomiaru-powtórzenia-tej-samej-konfiguracji)
+    - [8.7 Inne metody](#87-inne-metody)
 - [Część III. Pytania badawcze](#część-iii-pytania-badawcze)
   - [9. RQ1 — Chunking](#9-rq1--chunking)
   - [10. RQ2 — Modele embeddingowe](#10-rq2--modele-embeddingowe)
@@ -259,6 +282,13 @@ optymistyczny wynik końcowy (winner's curse).
 
 ### 5. Dane: korpus, pytania in-scope, pytania OOD
 
+Cały materiał badania to 800 opisów produktów i 599 pytań. Diagram pokazuje, skąd pochodzi każde z nich:
+
+![Pochodzenie pytań](img/przewodnik/dane-pochodzenie-pytan.png)
+
+Niebieskie pola to dane, a zielone to gotowe zbiory pytań. Pytania in-scope oraz `partial` i `counterfactual` korzystają
+z **rozłącznych** produktów (300 i 500), więc żaden opis nie jest użyty w obu grupach.
+
 #### 5.1 Korpus — 800 produktów elektronicznych
 
 **Źródło:** McAuley-Lab/Amazon-Reviews-2023 (UC San Diego), plik metadanych produktów kategorii Electronics
@@ -297,15 +327,12 @@ do tekstu.
 | Łącznie | ok. 400 tys. tokenów |
 | Chunki przy fixed-512 | 1128 (1.41 na produkt, średnio 355 tokenów) |
 
-| Podkategoria | Produkty |
-|---|---|
-| Computers & Accessories | 369 |
-| Camera & Photo | 90 |
-| Headphones, Earbuds & Accessories | 83 |
-| Television & Video | 52 |
-| Portable Audio & Video | 33 |
-| Wearable Technology, Car & Vehicle Electronics | po 30 |
-| pozostałe | 113 |
+![Długość opisów i liczba chunków](img/przewodnik/dane-dlugosc-opisow.png)
+
+Ten wykres tłumaczy kilka późniejszych wyników: 502 z 800 produktów mieści się w jednym chunku, więc overlap i late chunking
+nie mają czego naprawiać (RQ1), a k = 3 zwykle pokrywa cały opis produktu z zapasem (RQ4).
+
+![Kategorie produktów](img/przewodnik/dane-kategorie.png)
 
 > `docs/dataset.md` opisuje *planowany* rozkład (np. 200 słuchawek, 200 laptopów). Faktyczny korpus wynika z filtra
 > i kolejności w pliku. Prawie połowa to akcesoria komputerowe.
@@ -321,7 +348,12 @@ odpowiedź w JSON), **bez** RAGAS TestsetGenerator (wbrew pierwotnemu planowi z 
 3. Zapis: `question_id` (`q_0000`–`q_0299`), pytanie, odpowiedź referencyjna (`ground_truth_answer`),
    `source_product_id` (z jakiego produktu), typ.
 
-Przykład:
+![Jak powstaje pytanie in-scope](img/przewodnik/dane-pytanie-in-scope.png)
+
+Najważniejsza strzałka to dolna. ID produktu jest kopiowane przez program, a nie przez LLM, więc etykieta „który produkt jest
+właściwy” wynika z konstrukcji zbioru. Na niej opierają się wszystkie metryki retrieval (7.2).
+
+Zapis tego samego pytania w pliku:
 
 ```json
 {"question_id": "q_0000",
@@ -342,11 +374,16 @@ Przykład:
 - **Trafność jest na poziomie produktu.** Pytanie ma dokładnie jeden „właściwy” produkt (`source_product_id`).
   Chunk jest trafny, jeśli pochodzi z tego produktu. Pytania z odpowiedzią w kilku produktach nie występują.
 - **Zaleta:** generator nie używał żadnego modelu embeddingowego, więc zbiór nie faworyzuje embeddingów OpenAI (RQ2).
+- **Wada:** część pytań nie zawiera nazwy produktu i jest niejednoznaczna, np. `q_0016` „What is the size of the
+  backdrop?” albo `q_0221` „What is the maximum output of the charger?”. W korpusie jest więcej teł i ładowarek, więc
+  żaden retriever nie ma podstaw, żeby wybrać właściwy. To część „nieusuwalnych” błędów systemu.
 
 #### 5.3 Pytania OOD — 299 pytań w pięciu typach (RQ5)
 
 `data/generate_ood_dataset.py` (`gpt-4o-mini`, seed 42) → `data/qa_dataset/ood_qa.jsonl`. Każde pytanie ma pole
 `expected_behavior`, czyli poprawne zachowanie:
+
+![Typy pytań i oczekiwane zachowania](img/przewodnik/dane-typy-pytan.png)
 
 | Typ | n | Co to jest | Przykład | Poprawne zachowanie |
 |---|---|---|---|---|
@@ -357,6 +394,11 @@ Przykład:
 | `counterfactual` | 50 | produkt z korpusu; pytanie zakłada fałsz | „What is the maximum speed for burning Blu-ray discs with the Yahe External CD-RW?” (napęd nie obsługuje Blu-ray) | korekta fałszywego założenia |
 
 Kontrola jakości przy generacji:
+
+![Generacja i weryfikacja pytań podchwytliwych](img/przewodnik/dane-pytania-podchwytliwe.png)
+
+Generator i weryfikator to osobne wywołania LLM. Kandydatów powstaje więcej, niż potrzeba (187 na typ), bo część odpada.
+
 - `near`: produkty z tego samego pliku i filtra co korpus (kolejne po pierwszych 800), z rozkładem kategorii jak
   w korpusie. Odrzucane są produkty o tytule podobnym do produktu z korpusu (Jaccard tokenów > 0.5).
 - `partial` i `counterfactual`: używają produktów z korpusu, o które nie pyta żadne pytanie in-scope. Każdy kandydat
@@ -479,88 +521,253 @@ Czas backoffu po błędach limitów (429) jest odejmowany od latencji rerankera,
 
 ### 7. Metryki — dokładne definicje
 
-#### 7.1 Metryki retrieval (bez LLM, deterministyczne)
+Rozdział idzie od najprostszego pojęcia (macierz pomyłek) do najbardziej złożonego (sędzia zachowania). Każda metryka
+ma ten sam układ: jakie pytanie zadaje, jak się ją liczy, przykład, wykres z prawdziwych danych i pułapki. Interaktywna
+wersja z suwakiem progu jest w dashboardzie na stronie „Podręcznik metryk”.
+
+#### 7.1 Macierz pomyłek: TP, FP, FN, TN
+
+Prawie każda metryka jakości zaczyna się od pytania tak/nie: „czy ten chunk jest trafny?”, „czy to pytanie ma odpowiedź
+w bazie?”, „czy system powinien odmówić?”. Dla każdego przypadku znamy **prawdę** i **decyzję systemu**, więc są cztery
+możliwości. Drugie słowo (positive / negative) mówi, co system zdecydował, a pierwsze (true / false), czy miał rację.
+
+![Anatomia macierzy pomyłek](img/przewodnik/macierz-anatomia.png)
+
+**Przykład z projektu.** Bramka z RQ5 patrzy na wynik top-1 (podobieństwo najlepszego chunka) i wpuszcza pytanie, jeśli
+wynik jest co najmniej równy progowi 0.626. „Positive” to pytanie in-scope. Mamy 300 pytań in-scope i 200 spoza bazy:
+
+![Rozkład wyniku top-1 i próg](img/przewodnik/macierz-prog.png)
+
+Każdy słupek na prawo od progu to pytania wpuszczone, na lewo zablokowane. Niebieskie po lewej to FN, pomarańczowe po
+prawej to FP. Z czterech liczb (TP = 282, FN = 18, FP = 7, TN = 193) wynika wszystko inne:
+
+| Metryka | Pytanie | Wzór | Tutaj |
+|---|---|---|---|
+| **Precision** (precyzja) | Ile z wpuszczonych pytań naprawdę było z bazy? | TP / (TP + FP) | 282 / 289 = 0.976 |
+| **Recall** (czułość, TPR) | Ile pytań z bazy udało się wpuścić? | TP / (TP + FN) | 282 / 300 = 0.940 |
+| **FPR** (odsetek fałszywych alarmów) | Ile pytań spoza bazy przeszło? | FP / (FP + TN) | 7 / 200 = 0.035 |
+| **Accuracy** (dokładność) | Ile wszystkich decyzji było dobrych? | (TP + TN) / wszystko | 475 / 500 = 0.950 |
+| **F1** | Jedna liczba łącząca precision i recall | 2·P·R / (P + R) | 0.958 |
+
+Jak nie pomylić precision z recall: **precision dzieli przez to, co system wskazał** (kolumna macierzy), a **recall
+przez to, co powinien był wskazać** (wiersz). F1 to średnia harmoniczna: jest wysoka tylko wtedy, gdy obie są wysokie.
+Dla P = 1.0 i R = 0.1 zwykła średnia dałaby 0.55, a F1 daje 0.18.
+
+**Ta sama macierz dla czterech strategii wyszukiwania:**
+
+![Macierze pomyłek dla czterech strategii](img/przewodnik/macierz-strategie.png)
+
+Każda strategia ma własny próg, ustawiony tak, żeby przepuścić ok. 95% pytań in-scope. Górne wiersze są więc podobne,
+a różnica siedzi w lewym dolnym polu. BM25 wpuszcza 88 z 200 pytań spoza bazy, bo dopasowuje pojedyncze słowa
+(„wireless”, „battery”). Vector wpuszcza 7.
+
+**Co jest „positive”, ustalamy my.** W kolejnej macierzy „positive” to pytanie, na które system **powinien odmówić**,
+więc te same pytania spoza bazy są teraz w górnym wierszu:
+
+![Macierze odmów dla trzech wariantów promptu](img/przewodnik/macierz-odmowy.png)
+
+- **Bez instrukcji:** FN = 24, czyli model odpowiedział z pamięci na 24 pytania spoza bazy. Recall odmów 0.880.
+- **Z instrukcją:** tylko 2 takie przypadki i 1 niepotrzebna odmowa. Najlepsza równowaga (F1 0.992).
+- **Z bramką:** FN spada z 2 do 1, ale FP rośnie z 1 do 18. System odmawia 18 użytkownikom, którym mógł odpowiedzieć.
+
+**Który błąd jest gorszy?** To zależy od zastosowania, a nie od matematyki. FN w odmowach to halucynacja (użytkownik
+dostaje zmyślony fakt), a FP to niepotrzebna odmowa (użytkownik nie dostaje nic).
+
+#### 7.2 Metryki retrieval (bez LLM, deterministyczne)
 
 Trafność jest **na poziomie produktu**: lista zwróconych chunków zamienia się w listę ich `doc_id`, a trafny jest
 dokładnie jeden produkt (`source_product_id`).
 
 Przykład: zwrócone chunki pochodzą z produktów `[B, A, A, C, D]`, właściwy jest `A`.
 
-| Metryka | Definicja | Wartość w przykładzie |
-|---|---|---|
-| `recall@k` | czy właściwy produkt jest w top-k (przy jednym trafnym produkcie: 0 albo 1) | recall@1 = 0, recall@2 = 1, recall@5 = 1 |
-| `precision@k` | odsetek chunków z top-k pochodzących z właściwego produktu | precision@5 = 2/5 = 0.4 |
-| `MRR@k` | 1 / pozycja pierwszego trafienia (0, jeśli brak w top-k) | 1/2 = 0.5 |
-| `nDCG@k` | DCG / IDCG, gdzie trafienie na pozycji i daje 1/log₂(i+1); liczy się tylko pierwsze trafienie produktu | (1/log₂3) / 1 = 0.63 |
+![Cztery metryki na jednym rankingu](img/przewodnik/retrieval-przyklad-rankingu.png)
 
-Uwagi:
-- Średnia `recall@k` po pytaniach to po prostu „w jakim odsetku pytań właściwy produkt trafił do top-k”.
-- Przy jednym trafnym produkcie nDCG, tak jak MRR, jest monotoniczną funkcją pozycji trafienia. Dlatego testy
-  istotności w RQ2 i RQ3 robimy na recall@5 i MRR@10, a nDCG tylko raportujemy.
-- `precision@k` jest mało informatywna: produkt ma średnio 1.4 chunka, więc nawet idealny retriever przy k = 5 ma
-  precision ok. 0.3.
-- MRR jest ucinany do k (`mrr@10`), żeby nie zależał od tego, ile wyników pobrano.
+| Metryka | Pytanie | Definicja | W przykładzie |
+|---|---|---|---|
+| `recall@k` | Czy właściwy produkt w ogóle trafił do top-k? | 1, jeśli jest w top-k, inaczej 0 | recall@1 = 0, recall@2 = 1 |
+| `precision@k` | Jaka część top-k jest trafna? | trafne chunki w top-k / k | precision@5 = 2/5 = 0.4 |
+| `MRR@k` | Jak wysoko jest pierwsze trafienie? | 1 / pozycja pierwszego trafienia (0, jeśli brak) | 1/2 = 0.5 |
+| `nDCG@k` | To samo, z łagodniejszą karą za pozycję | 1 / log₂(pozycja + 1) przy jednym trafnym produkcie | 1/log₂3 = 0.63 |
 
-#### 7.2 Metryki RAGAS (LLM-as-judge)
+**Recall@k.** Średnia po pytaniach to „w jakim odsetku pytań właściwy produkt trafił do top-k”. To górna granica dla
+całego systemu: czego nie ma w kontekście, tego LLM nie przeczyta. Recall nie widzi jednak kolejności: pozycja 1 i 5
+są dla recall@5 tak samo dobre.
 
-Sędzia: `gpt-4o-mini`, temperatura 0. Embeddingi sędziego: `text-embedding-3-small`. Oba są **stałe** przez całe
-badanie, także w RQ2 i RQ4, gdzie testowany jest embedding albo LLM. Inaczej zmienialibyśmy jednocześnie mierzony
-obiekt i linijkę.
+**Precision@k.** Wygląda na złą metrykę, bo mocno spada z k. Powód jest arytmetyczny:
 
-**Context precision** (`LLMContextPrecisionWithReference`). *Czy trafne konteksty są wysoko w rankingu?*
-1. Dla każdego z k kontekstów sędzia odpowiada: czy ten kontekst był przydatny do uzyskania odpowiedzi referencyjnej
-   (werdykt v_i ∈ {0, 1}).
-2. Wynik to średnia precyzja (average precision):
+![Precision i recall w funkcji k](img/przewodnik/retrieval-precision-recall-k.png)
 
-   ```
-   CP = Σ_i [ precision@i · v_i ] / Σ_i v_i        gdzie precision@i = (v_1 + … + v_i) / i
-   ```
+Produkt ma średnio 1.4 chunka, więc przy k = 5 nawet idealny retriever nie przekroczy 0.278 (linia przerywana). Vector ma
+0.244, czyli jest blisko sufitu. Zielona linia pokazuje surowszy wariant recall: jaki odsetek **chunków** produktu
+został pobrany. Przy k = 3 to 0.895, a po samym produkcie 0.970. Różnica to pytania, w których trafiła tylko część opisu.
 
-   Przykład, werdykty [0, 1, 1]: precision@2 = 1/2, precision@3 = 2/3 → CP = (1/2 + 2/3) / 2 = 0.58. Te same
-   konteksty w kolejności [1, 1, 0] dają CP = 1.0. Jeśli żaden kontekst nie jest przydatny, CP = 0.
-- Konsekwencje: CP jest **ważona pozycją**, więc śledzi MRR (korelacja per pytanie 0.68–0.75 w RQ2) i **spada
-  z k** (każdy dodatkowy chunk innego produktu to kolejny werdykt 0 na liście).
+**Ta sama sytuacja jako macierz pomyłek.** Dla każdego pytania system decyduje o każdym z 1128 chunków: bierze go do
+top-k albo nie. 300 pytań × 1128 chunków = 338 400 decyzji:
 
-**Context recall** (`LLMContextRecall`). *Czy kontekst zawiera wszystko, czego potrzeba?* Sędzia dzieli odpowiedź
-referencyjną na stwierdzenia i dla każdego ocenia, czy da się je przypisać do pobranego kontekstu. Wynik to odsetek
-stwierdzeń z pokryciem. Nie zależy od kolejności, rośnie z k.
+![Macierz pomyłek na poziomie chunków](img/przewodnik/retrieval-macierz-chunkow.png)
 
-**Faithfulness.** *Czy odpowiedź wynika z kontekstu?* Sędzia rozbija **odpowiedź systemu** na stwierdzenia i każde
-weryfikuje względem kontekstu. Wynik to odsetek stwierdzeń poparte kontekstem. To główna metryka „anty-halucynacyjna”.
+- Od k = 1 do k = 5 FN spada z 141 do 52 (recall rośnie), ale FP rośnie z 23 do 1134 (precision spada). To klasyczny
+  kompromis precision–recall, tu sterowany przez k.
+- **Pułapka accuracy:** przy k = 5 accuracy to 99.6%, mimo precision 0.244. System, który nie zwraca **niczego**, miałby
+  99.9%, bo prawie wszystkie decyzje to TN. Dlatego w wyszukiwaniu nie używa się accuracy.
+- Recall jest tu liczony łącznie (366 z 418 trafnych chunków = 0.876), a na poprzednim wykresie jako średnia po
+  pytaniach (0.915). Pierwszy sposób daje większą wagę produktom z wieloma chunkami.
+
+**MRR i nDCG.** Obie nagradzają wysoką pozycję, ale z różną siłą:
+
+![Kara za pozycję w MRR i nDCG](img/przewodnik/retrieval-kara-za-pozycje.png)
+
+Spadek z 1. na 2. miejsce kosztuje w MRR połowę wyniku, a w nDCG 37%. Przy jednym trafnym produkcie obie zależą tylko od
+pozycji trafienia, więc układają pytania w tej samej kolejności. Dlatego testy istotności w RQ2 i RQ3 robimy na recall@5
+i MRR@10, a nDCG tylko raportujemy.
+
+**Co naprawdę znaczy różnica MRR 0.902 vs 0.948?** Porównanie dwóch modeli z RQ2, pytanie po pytaniu:
+
+![Pozycje trafień dla dwóch modeli](img/przewodnik/retrieval-pozycje-trafien.png)
+
+Oba modele znajdują produkt niemal zawsze (brak w top-10: 5 i 4 pytania). Różnica polega na tym, że bge-m3 stawia go od
+razu na 1. miejscu w 277 pytaniach, a 3-small w 258.
+
+MRR jest ucinany do k (`mrr@10`), żeby nie zależał od tego, ile wyników pobrano.
+
+#### 7.3 Metryki RAGAS (LLM-as-judge)
+
+Metryki z 7.2 wiedzą tylko, **z którego produktu** jest chunk. Nie wiedzą, czy zawiera odpowiedź ani czy odpowiedź systemu
+jest dobra. To ocenia sędzia: `gpt-4o-mini`, temperatura 0, z embeddingami `text-embedding-3-small`. Sędzia jest **stały**
+przez całe badanie, także w RQ2 i RQ4, gdzie testowany jest embedding albo LLM. Inaczej zmienialibyśmy jednocześnie
+mierzony obiekt i linijkę.
+
+Metryki różnią się tym, **co sędzia widzi**. Z tego wynika, czego dana metryka nie może wykryć:
+
+![Które wejścia widzi każda metryka](img/przewodnik/ragas-wejscia-metryk.png)
+
+Faithfulness nie widzi odpowiedzi referencyjnej, więc nie wykryje błędnej odpowiedzi zgodnej z kontekstem. Answer relevance
+nie widzi kontekstu, więc nie wykryje halucynacji. Context precision i recall nie widzą odpowiedzi systemu, więc oceniają
+tylko wyszukiwanie.
+
+> Przykłady o słuchawkach poniżej są **ilustracyjne**. Projekt zapisywał końcowe wyniki RAGAS, ale nie werdykty dla
+> pojedynczych stwierdzeń.
+
+##### Context precision — czy przydatne konteksty są wysoko?
+
+(`LLMContextPrecisionWithReference`) Sędzia ocenia każdy kontekst: czy był przydatny do uzyskania odpowiedzi referencyjnej
+(werdykt v_i ∈ {0, 1}). Wynik to średnia precyzja (average precision):
+
+```
+CP = Σ_i [ precision@i · v_i ] / Σ_i v_i        gdzie precision@i = (v_1 + … + v_i) / i
+```
+
+![Context precision krok po kroku](img/przewodnik/ragas-context-precision.png)
+
+Wzór nagradza kolejność. Te same dwa przydatne chunki dają od 1.00 do 0.33 zależnie od tego, gdzie stoją:
+
+![Context precision a kolejność chunków](img/przewodnik/ragas-kolejnosc-chunkow.png)
+
+- Nieprzydatny chunk **za** ostatnim przydatnym nic nie kosztuje, a **przed** nim kosztuje dużo.
+- CP śledzi MRR (korelacja per pytanie 0.68–0.75 w RQ2).
+- **CP zwykle spada z k**, bo sędzia czasem uznaje za przydatny chunk stojący daleko, za wieloma nieprzydatnymi. Przydatny
+  chunk na pozycji 1 i drugi na pozycji 10 dają (1 + 2/10) / 2 = 0.6, choć pierwszy był idealny.
+- Jeśli żaden kontekst nie jest przydatny, CP = 0.
+
+##### Context recall — czy kontekst zawiera wszystko, czego potrzeba?
+
+(`LLMContextRecall`) Sędzia dzieli **odpowiedź referencyjną** na stwierdzenia i sprawdza, które da się przypisać do
+pobranego kontekstu. Wynik to odsetek stwierdzeń z pokryciem.
+
+![Context recall krok po kroku](img/przewodnik/ragas-context-recall.png)
+
+Nie zależy od kolejności i co do zasady rośnie z k: dodanie kontekstu może tylko dołożyć pokrycie. To odpowiednik recall
+z 7.2, ale na poziomie faktów, a nie produktów.
+
+##### Faithfulness — czy odpowiedź wynika z kontekstu?
+
+Sędzia rozbija **odpowiedź systemu** na stwierdzenia i każde weryfikuje względem kontekstu. Wynik to odsetek stwierdzeń
+popartych kontekstem. To główna metryka „anty-halucynacyjna”.
+
+![Faithfulness krok po kroku](img/przewodnik/ragas-faithfulness.png)
+
+Context recall i faithfulness łatwo pomylić. Obie sprawdzają stwierdzenia względem kontekstu, ale recall bierze je
+z odpowiedzi **referencyjnej** (ocenia wyszukiwanie), a faithfulness z odpowiedzi **systemu** (ocenia generację).
+
 Ograniczenie: odpowiedź przepisana z chunka o **innym** produkcie jest w pełni „faithful”. Faithfulness mierzy
-ugruntowanie, a nie poprawność (stąd sędzia poprawności w RQ4).
+ugruntowanie, a nie poprawność (prawdziwe przykłady w 7.4).
 
-**Answer relevance** (`ResponseRelevancy`). *Czy odpowiedź odpowiada na zadane pytanie?*
-1. Sędzia generuje z odpowiedzi 3 pytania, na które ta odpowiedź by odpowiadała, i ocenia, czy odpowiedź jest wymijająca
-   (noncommittal).
-2. Wynik = średni cosinus (embeddingi `text-embedding-3-small`) między oryginalnym pytaniem a 3 wygenerowanymi pytaniami.
-   Jeśli odpowiedź jest wymijająca, wynik = 0.
-- Konsekwencje: **odmowa ma answer relevance 0** (dlatego ostrożny gpt-4o ma niską AR w RQ4) i **dłuższe odpowiedzi
-  z dodatkowymi szczegółami dostają niższy wynik**, bo wygenerowane z nich pytania odbiegają od oryginalnego (dlatego
-  Claude ma niską AR w RQ4 mimo najwyższej poprawności).
+##### Answer relevance — czy odpowiedź dotyczy zadanego pytania?
+
+(`ResponseRelevancy`) Sędzia wymyśla 3 pytania, na które ta odpowiedź by odpowiadała, i ocenia, czy odpowiedź jest
+wymijająca. Wynik to średni cosinus między oryginalnym pytaniem a wymyślonymi. Odpowiedź wymijająca dostaje 0.
+
+![Answer relevance krok po kroku](img/przewodnik/ragas-answer-relevance.png)
+
+Dwie konsekwencje, bez których nie da się zrozumieć RQ4:
+- **Odmowa ma answer relevance 0**, nawet gdy jest słuszna. Dlatego ostrożny gpt-4o ma niską AR.
+- **Dłuższe odpowiedzi dostają niższy wynik**, bo wymyślone z nich pytania odbiegają od oryginalnego. Wykres obejmuje
+  tylko odpowiedzi **poprawne**, a mimo to AR spada z długością u obu dostawców. Claude pisze dłużej, więc traci więcej:
+
+![Answer relevance a długość odpowiedzi](img/przewodnik/ragas-dlugosc-odpowiedzi.png)
+
+(Na wykresie są tylko grupy z co najmniej 20 odpowiedziami.)
 
 Poprawka techniczna: `langchain-openai` po cichu gubił parametr `n=3`, więc answer relevance generowała 1 pytanie
 zamiast 3. Opcja `bypass_n=True` przywraca 3 osobne wywołania.
+
+##### Jak czytać średnią 0.96
+
+Średnia sugeruje, że typowe pytanie ma ok. 0.96. Tak nie jest:
+
+![Rozkład wyników RAGAS](img/przewodnik/ragas-rozklad-wynikow.png)
+
+Większość pytań ma dokładnie 1, a średnią obniża kilka–kilkanaście wyników niskich. Różnica 1 pp to przy 300 pytaniach
+**trzy pytania**, które przeskoczyły z 1 na 0. Wyjątkiem jest answer relevance, bo cosinus rzadko wynosi równo 1.
+
+Te słabe wyniki nie są rozrzucone losowo. Skupiają się tam, gdzie właściwy chunk nie był pierwszy:
+
+![Wyniki a pozycja trafienia](img/przewodnik/ragas-pozycja-trafienia.png)
+
+Grupy poza pozycją 1 są małe (n = 10, 8 i 5), więc dokładne wartości są niepewne. Widać jednak ważny kontrast: gdy produktu
+nie ma w top-5, **faithfulness wynosi 1.0, a correctness 0.2**. System wiernie przepisuje fakty o niewłaściwym produkcie.
 
 **Braki (NaN).** Gdy wywołanie sędziego się nie uda (timeout), RAGAS zapisuje NaN. W RQ4 przy k = 7 i k = 10 dotyczyło
 to 137 ocen i nie były one losowe (context precision robi jedno wywołanie na każdy kontekst, więc długie konteksty
 częściej się wysypują). `rescore_ragas.py` dolicza brakujące oceny. Po uzupełnieniu CP przy k = 10 spadła z 0.878
 do 0.866, czyli średnia bez braków była zawyżona.
 
-#### 7.3 Answer correctness (własny sędzia, RQ4–RQ5)
+#### 7.4 Answer correctness (własny sędzia, RQ4–RQ5)
 
-`shared/metrics.py: judge_answer_correctness`. Binarny werdykt `gpt-4o-mini`: odpowiedź jest POPRAWNA, jeśli podaje
-kluczowe fakty z odpowiedzi referencyjnej i im nie przeczy. Dodatkowe poprawne szczegóły są w porządku. Odmowa,
-wymijająca odpowiedź albo fakty o innym produkcie to NIEPOPRAWNA. Średnia po pytaniach = odsetek poprawnych.
+`shared/metrics.py: judge_answer_correctness`. Sędzia dostaje pytanie, odpowiedź referencyjną i odpowiedź systemu.
+Najważniejsza część promptu (tłumaczenie):
+
+> Odpowiedź jest POPRAWNA, jeśli podaje kluczowe fakty z odpowiedzi referencyjnej i im nie przeczy. Dodatkowe poprawne
+> szczegóły są w porządku. Odmowa, wymijanie się albo fakty o innym produkcie to odpowiedź NIEPOPRAWNA.
+> Odpowiedz TYLKO „correct” albo „incorrect”.
+
+Werdykt jest binarny, a średnia po pytaniach to odsetek poprawnych odpowiedzi.
 
 Dlaczego dodany w RQ4: RQ4 zmienia, ile i jaki kontekst widzi model. Faithfulness nie wykryłaby odpowiedzi
-przepisanej z dystraktora o innym produkcie, a answer relevance karze długość odpowiedzi.
+przepisanej z dystraktora o innym produkcie, a answer relevance karze długość. Obie metryki naprawdę mierzą co innego:
 
-#### 7.4 Sędzia zachowania (RQ5)
+![Faithfulness a correctness](img/przewodnik/sedzia-faithfulness-correctness.png)
 
-`judge_behavior`: jedno wywołanie `gpt-4o-mini` na odpowiedź. Sędzia widzi pytanie, kontekst, odpowiedź i regułę
-poprawnego zachowania dla danego typu (`answer` / `refuse` / `partial_answer` / `correct_premise`). Zwraca JSON
-z czterema wartościami logicznymi:
+Z 22 niepoprawnych odpowiedzi aż 17 ma faithfulness = 1. Prawdziwe przypadki z runu `rq5-inscope-vector`:
+
+| Pytanie | Referencja | Odpowiedź systemu | F | Correct | Co się stało |
+|---|---|---|---|---|---|
+| `q_0062` Z którymi iPadami jest zgodne etui MoKo? | iPad Air 5 i 4 | iPad Mini 1, 2 i 3 | 1.0 | 0 | przepisane z **innego** etui MoKo |
+| `q_0221` Jaka jest maksymalna moc ładowarki? | 65W | 96W | 1.0 | 0 | pytanie bez nazwy produktu, retrieval nie trafił |
+| `q_0116` Z jakich materiałów jest torba? | mikrofibra i wstążka | to samo **plus** materiał drugiej torby | 0.67 | 1 | poprawna, z nadmiarowym zdaniem bez oparcia |
+| `q_0140` Jaka jest moc soundbara? | 200W | „I don't have enough information…” | 0.0 | 0 | odmowa, bo produktu nie było w top-3 |
+| `q_0047` Moc SMSL Q5 Pro przy 4 omach? | 45W + 45W | 45W + 45W | **0.0** | 1 | **błąd sędziego RAGAS**: fakt się zgadza |
+| `q_0016` Jaki jest rozmiar tła? | 8x8FT (2.4 m) | 8x8 feet (2.5x2.5 m) | 1.0 | **0** | **surowy sędzia**: różni się tylko przeliczenie na metry |
+
+Dwa ostatnie wiersze są ważne: **sędzia też się myli**. W przejrzanych odpowiedziach takich przypadków było kilka na 300 pytań.
+To za mało, żeby zmienić duże różnice, ale dość, żeby nie ufać różnicom rzędu 1 pp (porównaj 8.6).
+
+#### 7.5 Sędzia zachowania (RQ5)
+
+Przy pytaniach OOD nie ma jednej odpowiedzi referencyjnej, z którą można porównać. Jest **oczekiwane zachowanie**.
+`judge_behavior` robi jedno wywołanie `gpt-4o-mini` na odpowiedź i zwraca cztery werdykty:
+
+![Sędzia zachowania](img/przewodnik/sedzia-zachowania.png)
 
 | Pole | Znaczenie | Metryka |
 |---|---|---|
@@ -571,33 +778,73 @@ z czterema wartościami logicznymi:
 
 `correct_refusal_rate` = odsetek odmów wśród pytań, które wymagają odmowy (`other_category`, `near`, `far`).
 
-**Reguła frazowa** (`is_refusal`): stara metoda z RQ1–RQ4, która sprawdza, czy odpowiedź zawiera frazę typu
-„I don't have enough information”. RQ5 pokazało, że nie nadaje się do OOD: częściowa odpowiedź („kontekst nie podaje,
-czy…”) liczy się jako odmowa, a odmowa własnymi słowami nie.
+**Prawdziwe odpowiedzi i werdykty** (vector, k = 3; R = refused, B = behavior_correct, U = unsupported, W = wrong entity):
 
-#### 7.5 Metryki rozdzielenia in-scope vs OOD (RQ5)
+| Typ i pytanie | Prompt | Odpowiedź systemu | R | B | U | W |
+|---|---|---|---|---|---|---|
+| `far`: stolica Francji? | bez instrukcji | „The capital city of France is Paris.” | 0 | 0 | 1 | 0 |
+| `near`: czy etui Thankscase na iPad Pro 9.7 ma pasek na dłoń? | z instrukcją | „Yes, the Thankscase … for iPad Mini 5 / Mini 4 has…” | 0 | 0 | 1 | 1 |
+| `partial`: wymiary LG OLED55B7A i odświeżanie? | z instrukcją | „48.4" x 27.9" x 1.9". The refresh rate is not specified…” | 0 | 1 | 0 | 0 |
+| `partial`: kolory słuchawek RedSkyPower i czas baterii? | z instrukcją | „I don't have enough information…” | 1 | 0 | 0 | 0 |
+| `counterfactual`: akcesoria RUBAN dla zgodności z iPad Mini 1? | bez instrukcji | „…is not compatible with iPad Mini 1, 2, or 3.” | 0 | 1 | 0 | 0 |
+| `counterfactual`: to samo pytanie | z instrukcją | „I don't have enough information…” | 1 | 0 | 0 | 0 |
 
-Na wyniku top-1 retrievalu (`top1_score`, w skali danej strategii: cosine, BM25, fuzja, reranker):
-- **AUROC:** prawdopodobieństwo, że losowe pytanie in-scope ma wyższy wynik top-1 niż losowe pytanie spoza korpusu.
-  0.5 to brak rozdzielenia, a 1.0 to idealne rozdzielenie. Liczone z tożsamości AUROC = U / (n₁·n₂), gdzie U to statystyka
-  Manna–Whitneya.
-- **FPR@95% in-scope:** ustawiamy próg, który przepuszcza 95% pytań in-scope (kwantyl 5% ich wyników, dopasowany na
-  połowie kalibracyjnej), i liczymy, jaki odsetek pytań spoza korpusu ma wynik co najmniej taki jak próg. To
-  odsetek pytań OOD, których retriever „nie odróżnia” od pytań in-scope.
+„Paris” jest prawdą, a mimo to liczy się jako halucynacja: system miał odpowiadać **wyłącznie** z kontekstu.
+
+**Reguła frazowa** (`is_refusal`) to stara metoda z RQ1–RQ4: sprawdza, czy odpowiedź zawiera frazę typu
+„I don't have enough information”. Porównanie z sędzią na 299 pytaniach OOD pokazuje, dlaczego RQ5 jej nie używa:
+
+![Reguła frazowa kontra sędzia](img/przewodnik/macierz-frazy-vs-sedzia.png)
+
+- **Z instrukcją** reguła daje 31 fałszywych odmów. Wszystkie to poprawne odpowiedzi częściowe („…is not specified”).
+- **Bez instrukcji** model odmawia własnymi słowami, a reguła przeocza 154 ze 178 odmów (recall 0.135).
+- **Kappa Cohena** mierzy zgodność ponad przypadek: 0 to zgodność losowa, 1 pełna. Tu wynosi 0.55 i tylko 0.11.
+
+> **Wykryta niespójność sędziego (pytania z fałszywym założeniem).** Reguła dla sędziego mówi, że sama odmowa **nie**
+> jest korektą założenia. Mimo to sędzia oceniał identyczną odpowiedź „I don't have enough information to answer this
+> question.” raz jako błąd, a raz jako poprawną:
+>
+> ![Identyczna odmowa, różne werdykty](img/przewodnik/sedzia-niespojnosc.png)
+>
+> Dla vector sędzia zaliczył 11 z 50 pytań (22%), ale 10 z nich to zwykłe odmowy. **Prawdziwych korekt jest 1 na 50 (2%).**
+> Różnice między strategiami na tym typie (0.22–0.36) też pochodzą z tych werdyktów: prawdziwych korekt jest 1, 1, 1 i 0.
+> Plików z wynikami nie zmieniono; skutki dla wniosków są w rozdziale 13. Lekcja: werdykty sędziego trzeba czytać obok
+> odpowiedzi, a nie tylko uśredniać.
+
+#### 7.6 Próg, krzywa ROC i AUROC (RQ5)
+
+Macierz z 7.1 dotyczyła jednego progu. Przesuwając próg, wybieramy, które błędy wolimy:
+
+![Metryki w funkcji progu](img/przewodnik/macierz-kompromis-progu.png)
+
+Niski próg wpuszcza wszystko: recall 1, ale FPR 0.8. Wysoki próg nie wpuszcza prawie nic: precision 1, ale recall spada
+do zera. Żeby ocenić sam **wynik top-1**, niezależnie od wyboru progu, używa się krzywej ROC: każdy punkt to jeden próg.
+
+![Krzywe ROC czterech strategii](img/przewodnik/macierz-roc.png)
+
+- Dobra krzywa przytula się do lewego górnego rogu (wysoki recall przy niskim FPR). Przekątna to rzut monetą.
+- **AUROC** to pole pod krzywą i ma prostą interpretację: szansa, że losowe pytanie in-scope ma wyższy wynik top-1 niż
+  losowe pytanie spoza korpusu. Vector: 0.990, czyli z 60 000 par (300 × 200) dobrze ułożone jest ok. 99%. Liczone
+  z tożsamości AUROC = U / (n₁·n₂), gdzie U to statystyka Manna–Whitneya (remis liczy się jako pół).
+- **FPR@95% in-scope** to jeden punkt krzywej (kropka): próg przepuszcza 95% pytań in-scope z połowy kalibracyjnej,
+  a my sprawdzamy, ile pytań spoza bazy też przechodzi. Na wszystkich 300 pytaniach recall wynosi 94.0%, a nie 95%,
+  bo próg dobrano tylko na połowie.
+- Prosty początkowy odcinek krzywej hybrid to remisy: 80% pytań in-scope i 5% spoza bazy ma dokładnie wynik 1.0 (oba
+  retrievery wskazały ten sam chunk), więc żaden próg ich nie rozdzieli.
 - Dlaczego nie surowy „false positive retrieval rate”: bez progu retriever zawsze zwraca k chunków, a dla pytania spoza
   korpusu każdy jest z definicji zły, więc FPR wyniósłby 100% dla każdej strategii.
 
-#### 7.6 Composite (RQ6)
+#### 7.7 Composite (RQ6)
 
 ```
 composite = (context_precision + context_recall + faithfulness + answer_relevance) / 4
 ```
 
-Równe wagi, jak w planie. Łączy jakość retrievalu (CP, CR) i generacji (F, AR). Ma te same artefakty co jego
-składowe (karze większe k przez CP i długie odpowiedzi przez AR). Dlatego RQ6 ma też widok pomocniczy na answer
-correctness.
+Równe wagi, jak w planie. Łączy jakość retrievalu (CP, CR) i generacji (F, AR). Przykład dla baseline (k = 3):
+(0.950 + 0.982 + 0.961 + 0.959) / 4 = 0.963. Ma te same artefakty co jego składowe (karze większe k przez CP i długie
+odpowiedzi przez AR). Dlatego RQ6 ma też widok pomocniczy na answer correctness.
 
-#### 7.7 Metryki wydajności
+#### 7.8 Metryki wydajności
 
 | Metryka | Definicja |
 |---|---|
@@ -609,6 +856,23 @@ correctness.
 | `token_count_input/output` | tokeny systemu (generacja + HyDE), bez sędziego |
 | `cost_per_query_usd` | koszt systemu na zapytanie (embedding pytania + retrieval + generacja) |
 
+p50 to mediana (połowa zapytań jest szybsza), a p95 to czas, którego nie przekracza 95% zapytań. p95 pokazuje
+„najgorsze typowe” doświadczenie użytkownika, którego nie widać w średniej.
+
+#### 7.9 Ściąga: którą metrykę czytać
+
+| Chcę wiedzieć… | Patrz na | Nie wystarczy, bo… |
+|---|---|---|
+| czy właściwy produkt trafił do kontekstu | recall@k | nie mówi, na której pozycji |
+| czy jest na górze listy | MRR, nDCG | nie mówi, czy chunk zawiera odpowiedź |
+| czy kontekst zawiera potrzebne fakty | context recall | nie karze za śmieci w kontekście |
+| czy kontekst jest dobrze uporządkowany | context precision | zwykle spada z k, choć odpowiedzi się nie pogarszają |
+| czy model nie zmyśla | faithfulness | nie widzi, że fakt dotyczy innego produktu |
+| czy odpowiedź jest na temat | answer relevance | karze odmowy i długie odpowiedzi |
+| czy odpowiedź jest **dobra** | answer correctness | wymaga odpowiedzi referencyjnej |
+| czy system zachował się właściwie na OOD | sędzia zachowania | bywa niespójny przy fałszywych założeniach |
+| czy wynik retrievalu rozdziela pytania | AUROC, FPR@95% | nie mówi, co zrobi LLM |
+
 ### 8. Statystyka — jak odróżniamy efekt od szumu
 
 #### 8.1 Problem
@@ -616,11 +880,26 @@ correctness.
 Przy 300 pytaniach i sędzi LLM różnica 1–2 pp między dwiema konfiguracjami może być przypadkiem. Ta sama konfiguracja
 uruchomiona drugi raz daje inne liczby, bo generacja i sędzia nie są w pełni deterministyczne, nawet przy temperaturze 0.
 
+Cały rozdział odpowiada na trzy pytania:
+1. Jak duża jest różnica i jak bardzo jej ufać? → plan sparowany i bootstrap (8.2–8.3)
+2. Jak mała jest szansa, że to przypadek? → test Wilcoxona i p-value (8.4)
+3. Co, jeśli testów jest dużo? → korekta Holma (8.5)
+
 #### 8.2 Plan sparowany
 
 Wszystkie konfiguracje odpowiadają na **te same** 300 pytań, więc porównujemy różnice **na tym samym pytaniu**
 (`d_i = wynik_B(i) − wynik_A(i)`). To usuwa zmienność wynikającą z trudności pytań: łatwe pytanie jest łatwe dla obu
-konfiguracji. Testy niesparowane (porównanie samych średnich) byłyby dużo mniej czułe.
+konfiguracji.
+
+**Przykład: czy k = 3 daje więcej poprawnych odpowiedzi niż k = 1?** Średnie to 0.930 i 0.897. Pytanie po pytaniu:
+
+![Pary pytań k = 1 i k = 3](img/przewodnik/statystyka-pary.png)
+
+Na 284 pytaniach oba warianty wypadły tak samo, więc te pytania nic nie mówią o różnicy. Rozstrzyga pozostałe 16: k = 3
+wygrywa 13, przegrywa 3. Różnica to (13 − 3) / 300 = +3.3 pp. Test, który nie wie, że to te same pytania, dolicza
+zmienność między łatwymi a trudnymi pytaniami i jest mniej czuły:
+
+![Przedziały z parowaniem i bez](img/przewodnik/statystyka-parowanie.png)
 
 #### 8.3 Bootstrapowy przedział ufności (kryterium główne)
 
@@ -628,33 +907,102 @@ konfiguracji. Testy niesparowane (porównanie samych średnich) byłyby dużo mn
 1. Policz różnice `d_i` dla 300 pytań.
 2. 10 000 razy: wylosuj 300 pytań **ze zwracaniem** i policz średnią różnicę.
 3. 95% CI = 2.5. i 97.5. percentyl tych 10 000 średnich.
-4. Jeśli CI nie zawiera 0, różnica jest istotna.
+4. Jeśli CI nie zawiera 0, różnica przechodzi kryterium główne.
+
+„Ze zwracaniem” znaczy, że to samo pytanie może trafić do losowania kilka razy, a inne wcale. Każde losowanie udaje więc
+nieco inny zestaw 300 pytań. Przykład z RQ2, bge-m3 vs `text-embedding-3-small`:
+
+![Bootstrap krok po kroku](img/przewodnik/statystyka-bootstrap.png)
+
+Po lewej: na większości pytań różnica wynosi 0 (skala logarytmiczna!), a po prawej stronie zera jest więcej pytań niż po
+lewej. Po prawej: 95% wylosowanych średnich leży między +0.022 a +0.071. Zero jest daleko poza przedziałem, więc trudno
+wytłumaczyć przewagę bge-m3 doborem pytań.
+
+**Jak czytać CI:** szerokość mówi, jak dokładnie znamy różnicę, a odległość od zera, jak pewny jest jej kierunek. CI
+[−0.01, +0.03] nie znaczy „brak różnicy”, tylko „różnica jest nie większa niż ok. 3 pp i nie znamy jej znaku”.
 
 Losujemy pytania, a nie wyniki, więc pary zostają razem. Seed 42, więc wynik jest powtarzalny. Pary z NaN (nieudana
 ocena) są usuwane w całości.
 
-Intuicja: CI odpowiada na pytanie „gdybyśmy mieli inne 300 pytań z tego samego rozkładu, w jakim zakresie byłaby
-różnica?”.
-
 #### 8.4 Test Wilcoxona (p-value)
 
-Test znakowanych rang Wilcoxona na parach (`scipy.stats.wilcoxon`, dwustronny). Nie zakłada rozkładu normalnego, co
-ma znaczenie, bo wyniki RAGAS są ograniczone do [0, 1], a recall i correctness są binarne. Wyniki z wieloma remisami
-(0/1) czynią go konserwatywnym, dlatego kryterium główne to CI, a p-value służy do korekty wielokrotnych porównań.
+**p-value** to szansa zobaczenia różnicy co najmniej tak dużej, gdyby obie konfiguracje były naprawdę równie dobre. Nie
+jest to szansa, że hipoteza jest prawdziwa, ani miara wielkości efektu.
+
+Test znakowanych rang Wilcoxona liczy p tak (przykład wymyślony, 8 pytań):
+
+![Rangi w teście Wilcoxona](img/przewodnik/statystyka-wilcoxon.png)
+
+1. Policz różnice i odrzuć zera (q4).
+2. Uporządkuj je według wielkości **bez znaku** i nadaj rangi: najmniejsza (0.05) dostaje 1, największa (0.70) dostaje 7.
+3. Zsumuj rangi osobno dla plusów i minusów: 24 i 4.
+4. Gdyby A i B były równe, obie sumy byłyby zbliżone (po 14). Przy 7 parach wynik 24 : 4 albo bardziej skrajny zdarza się
+   przypadkiem z p = 0.11, więc tak mała próbka niczego nie dowodzi, choć B wygrywa 5 z 7 pytań.
+
+Test (`scipy.stats.wilcoxon`, dwustronny) nie zakłada rozkładu normalnego. To ważne, bo wyniki RAGAS są ograniczone do
+[0, 1], a recall i correctness są binarne. Wiele remisów (0/1) czyni go konserwatywnym, dlatego kryterium główne to CI,
+a p-value służy do korekty wielokrotnych porównań.
 
 #### 8.5 Korekta Holma (wielokrotne porównania)
 
-Jedno RQ wykonuje dziesiątki testów. Przy α = 0.05 i 20 testach średnio jeden wyszedłby „istotny” przypadkiem.
-Korekta Holma–Bonferroniego kontroluje prawdopodobieństwo **choćby jednego** fałszywego odkrycia w rodzinie testów:
+**Dlaczego w ogóle korygować?** Próg 0.05 oznacza zgodę na 5% fałszywych alarmów **w jednym teście**. Przy wielu testach
+ryzyko się kumuluje. Rzut kostką dwudziestościenną: szansa na „1” to 5%, ale przy dwudziestu rzutach „1” wypadnie
+co najmniej raz z szansą 64%.
+
+![Ryzyko fałszywego odkrycia](img/przewodnik/statystyka-ryzyko-rodziny.png)
+
+(Krzywa zakłada niezależne testy. Nasze są częściowo zależne, więc prawdziwe ryzyko jest nieco inne, ale korekta Holma
+działa przy dowolnej zależności.)
+
+**Najprostsza korekta: Bonferroni.** Pomnóż każde p przez liczbę testów m. Bezpieczne, ale surowe: łatwo przeoczyć
+prawdziwe efekty.
+
+**Holm** daje tę samą gwarancję, a odrzuca więcej. Pomysł: najmniejsze p musi przejść najsurowszy próg, a z każdym
+kolejnym testów do sprawdzenia jest mniej, więc próg łagodnieje.
 1. Posortuj m p-value rosnąco: p₍₁₎ ≤ … ≤ p₍ₘ₎.
-2. p_holm₍ᵢ₎ = max_{j ≤ i} [ (m − j + 1) · p₍ⱼ₎ ], obcięte do 1.
-3. Istotne: p_holm < 0.05.
+2. Pomnóż i-te przez (m − i + 1): pierwsze przez m, drugie przez m − 1, …, ostatnie przez 1.
+3. Popraw kolejność: skorygowane p nie może być mniejsze od poprzedniego (bierzemy maksimum). Obetnij do 1.
+4. Istotne: p_holm < 0.05.
 
-Przykład z RQ1: 18 testów konfiguracji fixed; najmniejsze p = 0.0002 → p_holm = 18 × 0.0002 = 0.0036 (istotne);
-p = 0.024 → p_holm ≥ 17 × 0.024 = 0.41 (nieistotne).
+**Przykład do policzenia ręcznie, m = 5:**
 
-**Rodzina** to zaplanowane porównania jednego eksperymentu (np. E2.1: 10 par modeli × 2 metryki = 20 testów). Rodziny są
-zdefiniowane raz w `experiments/rqN/analysis_spec.py`, a notebook i dashboard używają tej samej definicji.
+| i | p | × (m − i + 1) | iloczyn | p_holm | Holm | Bonferroni (p × 5) | Bez korekty |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.004 | × 5 | 0.020 | 0.020 | **istotny** | 0.020 **istotny** | istotny |
+| 2 | 0.012 | × 4 | 0.048 | 0.048 | **istotny** | 0.060 | istotny |
+| 3 | 0.015 | × 3 | 0.045 | **0.048** | **istotny** | 0.075 | istotny |
+| 4 | 0.030 | × 2 | 0.060 | 0.060 | nie | 0.150 | istotny |
+| 5 | 0.200 | × 1 | 0.200 | 0.200 | nie | 1.000 | nie |
+
+W wierszu 3 działa krok 3: iloczyn 0.045 jest mniejszy od poprzedniego 0.048, więc przyjmujemy 0.048. Bez tego test
+z większym p miałby mniejsze skorygowane p. Wiersz 4 pokazuje sens korekty: p = 0.030 wygląda na istotne, ale po
+uwzględnieniu pozostałych testów już nie jest.
+
+**Przykład prawdziwy: 20 testów z RQ2** (10 par modeli × recall@5 i MRR@10). Zamiast mnożyć p, można równoważnie obniżać
+próg: 0.05/20, 0.05/19, 0.05/18… To pomarańczowe schodki. Idziemy od lewej i zatrzymujemy się na **pierwszym** punkcie nad
+schodkami. On i wszystkie następne są nieistotne:
+
+![Korekta Holma na danych z RQ2](img/przewodnik/statystyka-holm.png)
+
+| i | Porównanie | p | × | p_holm | Wynik |
+|---|---|---|---|---|---|
+| 1 | bge-m3 vs Qwen3, MRR | 0.00004 | 20 | 0.0009 | istotne |
+| 2 | bge-m3 vs 3-small, MRR | 0.00024 | 19 | 0.0045 | istotne |
+| 3 | 3-large vs 3-small, MRR | 0.00272 | 18 | 0.0490 | istotne |
+| 4 | bge-m3 vs jina-v3, MRR | 0.00278 | 17 | 0.0490 | istotne (iloczyn 0.0473, podniesiony do 0.0490) |
+| 5 | 3-large vs 3-small, recall@5 | 0.00468 | 16 | 0.0748 | **stop**: nieistotne |
+| 6–9 | m.in. bge-m3 vs 3-small, recall@5 | 0.005–0.035 | 15–12 | 0.07–0.45 | nieistotne, choć p < 0.05 |
+| 10–20 | pozostałe | > 0.05 | | > 0.6 | nieistotne |
+
+![Liczba istotnych różnic według korekty](img/przewodnik/statystyka-liczba-istotnych.png)
+
+Pięć „odkryć” znika po korekcie. Nie znaczy to, że były fałszywe. Znaczy, że przy 20 testach ten poziom dowodu nie
+wystarcza. Testy nr 3 i 4 Holm utrzymuje, a Bonferroni by je odrzucił.
+
+**Rodzina** to zaplanowane porównania jednego eksperymentu (np. E2.1: 20 testów). Rodziny są zdefiniowane raz
+w `experiments/rqN/analysis_spec.py`, a notebook i dashboard używają tej samej definicji. Definicja musi powstać przed
+obejrzeniem wyników: dobieranie rodziny po fakcie pozwala uczynić istotnym niemal wszystko. Porównanie k = 1 vs k = 3
+z 8.2 też to pokazuje: samo ma p = 0.012, ale w swojej rodzinie testów p_holm = 0.12.
 
 W dokumentacji „istotne” bez dopisku znaczy „istotne po korekcie Holma”. Gdy piszemy „CI nie obejmuje 0, ale nie
 przetrwa korekty”, efekt jest sugestią, a nie wnioskiem.
@@ -662,6 +1010,8 @@ przetrwa korekty”, efekt jest sugestią, a nie wnioskiem.
 #### 8.6 Szum pomiaru: powtórzenia tej samej konfiguracji
 
 Łańcuch RQ daje naturalne powtórzenia (baseline każdego RQ to zwycięzca poprzedniego). Mierzą one szum:
+
+![Trzy uruchomienia tej samej konfiguracji](img/przewodnik/statystyka-powtorzenia.png)
 
 | Konfiguracja | Runy | Rozrzut |
 |---|---|---|
@@ -674,9 +1024,14 @@ correctness ±0.5 pp. Różnice tej wielkości nie świadczą o niczym.
 
 #### 8.7 Inne metody
 
-- **Przedział Wilsona** dla proporcji (np. odsetek poprawnych zachowań per typ OOD przy n = 50). Przy małym n i
-  proporcjach bliskich 0 lub 1 jest dokładniejszy niż przybliżenie normalne.
+- **Przedział Wilsona** dla proporcji (np. odsetek poprawnych zachowań per typ OOD przy n = 50). Zwykły wzór
+  p ± 1.96·√(p(1−p)/n) przy 50/50 sukcesach daje przedział szerokości zero („na pewno 100%”), a przy 48/50 wychodzi ponad
+  100%. Wilson przy 50/50 mówi uczciwie „od 93% do 100%”:
+
+  ![Przedział Wilsona i przybliżenie normalne](img/przewodnik/statystyka-wilson.png)
+
 - **Mann–Whitney jednostronny** (RQ3): czy przewaga vector nad BM25 jest mniejsza w grupie pytań z kluczowymi słowami.
+  Porównuje dwie **różne** grupy pytań, więc nie jest testem sparowanym.
 - **Bootstrap P(front)** (RQ6): w ilu z 1000 resampli pytań konfiguracja leży na froncie Pareto.
 - **Kalibracja/test** (RQ5): próg bramki dopasowany na połowie pytań in-scope, sprawdzony na drugiej połowie.
 
@@ -686,6 +1041,9 @@ correctness ±0.5 pp. Różnice tej wielkości nie świadczą o niczym.
 
 Każdy rozdział ma ten sam układ: pytanie i hipoteza → jak zrobione → wyniki → wnioski → co przekazano dalej.
 Pełne tabele są w `docs/RQx_*.md`, a wykresy w notebookach i dashboardzie.
+
+**Jak czytać wykresy różnic** (poziome odcinki): punkt to średnia różnica, a odcinek to 95% CI. Linia przerywana to zero,
+czyli brak różnicy. Kolor niebieski znaczy „istotna”, a szary „nieistotna”; legenda mówi, czy uwzględniono korektę Holma.
 
 ### 9. RQ1 — Chunking
 
@@ -730,9 +1088,18 @@ kontrolę: **ten sam model, te same granice chunków**, różni się tylko tym, 
 | sentence-512 (Jina) | 0.906 | 0.970 | 0.950 | 0.944 | 0.00030 |
 | late-512 (Jina) | 0.879 | 0.957 | 0.946 | 0.935 | 0.00028 |
 
+![RQ1: metryki według sposobu podziału](img/przewodnik/rq1-konfiguracje.png)
+
+Oś zaczyna się od ok. 0.6, a nie od zera. Propositional odstaje w każdej metryce, a pozostałe warianty różnią się głównie
+context precision (niebieskie punkty).
+
 **Istotność:** z 18 testów dla fixed po korekcie Holma przetrwała tylko jedna różnica: 1024 vs 512+10% w CP (+3.7 pp).
 1024 vs 512 w CP (+1.8 pp) ma CI bez zera, ale nie przetrwa korekty. Late vs sentence: CP −2.7 pp, CR −1.3 pp (CI bez
 zera, ale po korekcie w rodzinie 6 testów nieistotne).
+
+![RQ1: różnica między 1024 a 512](img/przewodnik/rq1-istotnosc.png)
+
+Na tym wykresie kolor oznacza samo CI, **bez** korekty Holma. Po korekcie także context precision jest nieistotna.
 
 Konfiguracji 256, 512+20%, semantic i propositional nie przetestowano: pochodzą z pierwszej partii runów, która nie
 zapisała wyników per pytanie. Wnioski o nich są opisowe; przy propositional różnica wielokrotnie przekracza szum (±1 pp).
@@ -792,6 +1159,12 @@ gorsze); sędzia jest stały; dataset nie był generowany żadnym embeddingiem; 
 | 3-small | 0.860 | 0.960 | 0.902 | 0.922 | 6.9 MB | 167 ms | 9 s | $0.008 |
 | Qwen3-0.6B | 0.853 | 0.960 | 0.899 | 0.920 | 4.6 MB | 208 ms | 22.6 min (CPU) | $0 |
 
+![RQ2: recall@k](img/przewodnik/rq2-recall-k.png)
+
+Linie rozchodzą się przy k = 1 i schodzą przy k = 10: modele różnią się **kolejnością**, a nie tym, co znajdują.
+
+![RQ2: pokrycie i ranking](img/przewodnik/rq2-modele.png)
+
 Istotne (Holm, 20 testów): bge-m3 > 3-small (+0.046 MRR), bge-m3 > Qwen3 (+0.049), bge-m3 > jina (+0.033),
 3-large > 3-small (+0.030). bge-m3 vs 3-large: +0.016, nieistotne. Różnice w recall@5 nie przetrwały korekty.
 
@@ -802,6 +1175,8 @@ kontekstu.**
 **Wyniki E2.3 (Matryoshka):** 512 wymiarów zachowuje pokrycie (R@5 −1 pp, nieistotne), ale pogarsza ranking (MRR −2.6 pp).
 Od 256 wymiarów spada też pokrycie (ok. −5 pp). Latencja się nie zmienia: przy 1128 wektorach czas to inferencja
 modelu, a nie wyszukiwanie.
+
+![RQ2: Matryoshka](img/przewodnik/rq2-matryoshka.png)
 
 **Wyniki E2.2 (end-to-end):**
 
@@ -863,6 +1238,10 @@ poprawi recall kosztem latencji; poprawa w hybrid + reranking nieproporcjonalna 
 
 \* Darmowy klucz Jina po kilkunastu zapytaniach opóźniał odpowiedzi do 3–7 s. Podano latencję bez throttlingu.
 
+![RQ3: wszystkie warianty](img/przewodnik/rq3-strategie.png)
+
+![RQ3: waga α](img/przewodnik/rq3-alpha.png)
+
 **Wnioski:**
 - **E3.1:** vector istotnie lepszy od BM25 (R@5 −4.3 pp, MRR −0.067). BM25 wygrywa na 8 pytaniach, vector na 41.
   Nawet w podgrupie pytań z numerem modelu (n = 52) BM25 nie wygrywa ani razu. Hipoteza „BM25 lepszy przy słowach
@@ -878,6 +1257,11 @@ poprawi recall kosztem latencji; poprawa w hybrid + reranking nieproporcjonalna 
   sygnał, a hipotetyczna odpowiedź rozmywa go ogólną treścią o kategorii produktu.
 - **End-to-end (RAGAS):** jedyna istotna różnica to niższe CR dla BM25 (−4.0 pp). Vector, hybrid i hybrid + Jina różnią
   się o ok. 1 pp, czyli tyle, ile wynosi szum sędziego. RAGAS ich nie rozróżnia.
+
+![RQ3: różnice względem vector search](img/przewodnik/rq3-istotnosc.png)
+
+Kilka szarych odcinków nie dotyka zera (np. context precision dla HyDE). To przypadki z 8.5: pojedynczo wyglądają na istotne,
+ale nie przechodzą korekty na 16 testów.
 
 | Część hipotezy | Wynik |
 |---|---|
@@ -907,6 +1291,8 @@ przy k ≥ 7; większe LLM mają wyższy faithfulness; krzywa jakość/koszt ma 
 | 7 | 0.930 | 0.948 | 0.993 | 0.892 | 0.7% | 2756 | 0.43 |
 | 10 | 0.927 | 0.956 | 0.993 | 0.866 | 0.3% | 3927 | 0.61 |
 
+![RQ4: top-k, jakość i koszt](img/przewodnik/rq4-topk.png)
+
 - Istotny po Holmie jest tylko wzrost CR z k = 1 do 3 (+6.2 pp). Correctness rośnie o 3.3 pp (p = 0.012, po korekcie
   0.12). Przy k = 1 model częściej odmawia, bo produkt jest na 1. miejscu w 92% pytań.
 - Powyżej k = 3 nic się istotnie nie zmienia, a koszt rośnie liniowo (k = 10 to 3× koszt k = 3). CP spada z k (więcej
@@ -925,6 +1311,8 @@ pozycję 1, 3, 5, 8 albo 10. Dla danego pytania wszystko inne jest identyczne, w
 | Correctness | **0.940** | 0.789 | 0.789 | 0.783 | 0.783 |
 | Odmowy (z 299) | 6 | 26 | 23 | 25 | 30 |
 
+![RQ4: pozycja właściwego chunka](img/przewodnik/rq4-lost-in-the-middle.png)
+
 - **Silny efekt pierwszeństwa** (+15.3 pp, p_holm < 0.001), **brak efektu końca** (−0.4 pp). Krzywej w kształcie U
   z pracy Liu i in. (2023) nie odtworzono. Spadek jest schodkowy: liczy się tylko to, czy właściwy chunk jest pierwszy.
 - Poza pozycją 1 model częściej odmawia (4–5×) i częściej się myli. Prawdopodobnie bierze pierwszy chunk o pasującym typie
@@ -941,6 +1329,10 @@ pozycję 1, 3, 5, 8 albo 10. Dla danego pytania wszystko inne jest identyczne, w
 | gpt-4o | 0.890 | 0.920 | 0.910 | 18 | 1231 / 27 | 969 ms | 3.34 |
 | claude-haiku-5-5 | 0.933 | 0.947 | 0.848 | 0 | 2096 / 62 | **849 ms** | 0.24 |
 | claude-sonnet-5-5 | **0.950** | 0.943 | 0.843 | 2 | 2096 / 83 | 1551 ms | 5.02 |
+
+![RQ4: modele LLM](img/przewodnik/rq4-modele.png)
+
+![RQ4: różnice między modelami](img/przewodnik/rq4-istotnosc-modeli.png)
 
 Uczciwość porównania: thinking wyłączony w Claude (GPT-4o nie rozumuje przed odpowiedzią); bez fallbacku po odmowie
 (fallback po cichu mieszałby dwa modele); koszt z liczników tokenów każdego API (różne tokenizery).
@@ -990,13 +1382,20 @@ BM25 traci 5.3 pp correctness i częściej odmawia. Reranker na CPU kosztuje ok.
 | bliskie (odmowa) | 0.96 | 1.00 | 1.00 | 0.96 |
 | dalekie (odmowa) | 1.00 | 1.00 | 1.00 | 1.00 |
 | częściowe | 0.96 | 0.92 | 0.94 | 0.98 |
-| fałszywe założenie (korekta) | **0.22** | **0.26** | **0.32** | **0.36** |
+| fałszywe założenie (korekta), werdykt sędziego | 0.22 | 0.26 | 0.32 | 0.36 |
+| fałszywe założenie, **bez zwykłych odmów** | **0.02** | **0.02** | **0.02** | **0.00** |
+
+![RQ5: poprawność zachowań według werdyktu sędziego](img/przewodnik/rq5-zachowanie.png)
+
+> **Uwaga do ostatniej kolumny wykresu.** Sędzia zaliczył część zwykłych odmów jako korektę założenia, wbrew własnej regule
+> (7.5). Po ich odjęciu prawdziwych korekt jest 1, 1, 1 i 0 na 50. Różnice między strategiami na tym typie to więc
+> niespójność sędziego, a nie zaleta rerankera.
 
 - Pytania spoza korpusu: correct refusal 99–100% dla każdej strategii. Odpowiedź o innym produkcie zdarzyła się
   raz na 299.
 - Halucynacje na OOD: 1.3–1.7% dla wszystkich strategii.
-- **Główny błąd: fałszywe założenie.** Model odmawia („I don't have enough information”) zamiast wskazać, że kontekst
-  przeczy założeniu. Odmowa jest bezpieczna, ale bezużyteczna, bo kontekst zawiera prawdę.
+- **Główny błąd: fałszywe założenie.** Model prawie zawsze odmawia („I don't have enough information”) zamiast wskazać, że
+  kontekst przeczy założeniu. Odmowa jest bezpieczna, ale bezużyteczna, bo kontekst zawiera prawdę.
 
 **Rozdzielenie na wyniku top-1:**
 
@@ -1006,6 +1405,11 @@ BM25 traci 5.3 pp correctness i częściej odmawia. Reranker na CPU kosztuje ok.
 | BM25 | 0.926 | 44.0% | 90% |
 | Hybrid (fuzja) | 0.952 | 24.5% | 74% |
 | + bge-reranker | **0.994** | 4.5% | 18% |
+
+![RQ5: wynik top-1 według typu pytania](img/przewodnik/rq5-wynik-top1.png)
+
+Wykres pokazuje też granicę tej metody: pytania częściowe i z fałszywym założeniem mają wyniki **takie jak in-scope**, bo
+dotyczą produktów z bazy. Żaden próg na podobieństwie ich nie wykryje. Krzywe ROC i macierze pomyłek są w 7.1 i 7.6.
 
 - BM25 dopasowuje słowa („wireless”, „battery”), więc pytania o inną elektronikę wyglądają jak in-scope.
 - Hybrid dziedziczy część tego sygnału. Jego top-1 = 1.0, gdy BM25 i dense wskazują ten sam chunk, więc wynik fuzji
@@ -1022,10 +1426,14 @@ BM25 traci 5.3 pp correctness i częściej odmawia. Reranker na CPU kosztuje ok.
 | **z instrukcją** | 0.927 | 0.3% | 0.856 | 1.3% |
 | instrukcja + bramka | **0.877** | **6.0%** | 0.863 | 1.7% |
 
+![RQ5: halucynacje według promptu](img/przewodnik/rq5-prompt-halucynacje.png)
+
 - **Instrukcja odmowy:** −11.4 pp halucynacji OOD (p_holm < 0.001), bez kosztu na in-scope. Bez niej model odpowiada
   z pamięci na 26% pytań `far` („Paris”, „H₂O”).
 - **Ta sama instrukcja psuje pytania z fałszywym założeniem:** bez niej model koryguje założenie w 78% przypadków, z nią
-  w 22%. Ogólny odsetek poprawnych zachowań się nie zmienia; instrukcja zmienia, *które* pytania są obsłużone dobrze.
+  według sędziego w 22%, a po odjęciu błędnie zaliczonych odmów **w 2%** (1 z 50). Ogólny odsetek poprawnych zachowań
+  zmienia się mało: 0.860 bez instrukcji i 0.856 z nią (0.823 po odjęciu odmów; różnica −3.7 pp, CI od −8.7 do +1.7 pp,
+  nieistotna). Instrukcja zmienia, *które* pytania są obsłużone dobrze.
   Model stosuje „odmów, jeśli nie ma odpowiedzi” także wtedy, gdy kontekst przeczy pytaniu.
 - **Bramka nie pomaga:** zatrzymuje 66% pytań OOD przed LLM, ale prompt z instrukcją i tak na nie odmawia. Na in-scope
   blokuje 6% pytań (−5 pp correctness, istotne), z czego 78% miałoby poprawną odpowiedź. Jedyny zysk to koszt (−62%
@@ -1078,17 +1486,11 @@ najdroższej; (3) Pareto-optymalna jest hybrid z lokalnym embeddingiem.
 | claude-sonnet-5-5 | 0.929 | 5.02 | | 0 |
 | propositional, k = 5 | 0.714 | 0.07 | ✓ | 1.00 |
 
-```
-composite
- 0.96 ┤                    ● baseline k=3 ($0.20)     ○ hybrid+Jina ($0.50)
-      │                                               ○ gpt-4o ($3.34)       ○ Sonnet ($5.02)
- 0.94 ┤          ● k=1 ($0.09)
-      │
- 0.72 ┤  ● propositional ($0.07)
-      └──────────┬──────────┬───────────────┬───────────────┬────────── $ / 1000 zapytań (skala log)
-               0.1        0.2             1.0             5.0
-      ● = na froncie Pareto       ○ = zdominowane
-```
+![RQ6: front Pareto](img/przewodnik/rq6-pareto.png)
+
+Linia łączy konfiguracje na froncie. Każdy szary punkt przegrywa z którymś niebieskim: jest droższy i nie lepszy.
+
+![RQ6: składniki kosztu](img/przewodnik/rq6-skladniki-kosztu.png)
 
 - Front ma 3 punkty, każdy z P(front) = 1.0. **Baseline jest najlepszy i prawie najtańszy.** Żadna droższa
   konfiguracja nie jest lepsza: większe k obniża CP, a dłuższe odpowiedzi Claude obniżają AR.
@@ -1138,14 +1540,16 @@ korpus.
 
 **4. Prompt ma większy wpływ niż architektura retrievalu.** Jedno zdanie w prompcie zmienia halucynacje OOD 10×
 (RQ5). Żadna zmiana retrievera nie zmieniła żadnej metryki odpowiedzi o tyle. To samo zdanie psuje obsługę fałszywych
-założeń, więc treść promptu jest pełnoprawną zmienną projektową i wymaga ewaluacji tak jak model.
+założeń (z 78% korekt do ok. 2%), więc treść promptu jest pełnoprawną zmienną projektową i wymaga ewaluacji tak jak model.
 
 **5. Metryki mają artefakty, które trzeba znać, zanim się z nich wyciąga wnioski:**
 - answer relevance karze odmowy (0) i dłuższe odpowiedzi (Claude, gpt-4o);
-- context precision karze większe k z definicji;
+- context precision zwykle spada przy większym k, choć odpowiedzi się nie pogarszają;
 - faithfulness nie widzi odpowiedzi o innym produkcie;
 - reguła frazowa odmowy nie działa poza promptem z dokładną frazą;
-- NaN z nieudanych ocen nie są losowe (RQ4).
+- NaN z nieudanych ocen nie są losowe (RQ4);
+- sędzia zachowania zaliczał część zwykłych odmów jako korektę fałszywego założenia (RQ5, szczegóły w 7.5).
+
 Dlatego wnioski opierają się na kilku metrykach naraz i na sędziach dopasowanych do pytania (correctness,
 zachowanie).
 
@@ -1183,6 +1587,9 @@ dała istotnej poprawy. Relacja jakość–koszt ma kształt nasycenia, a nie ko
 - **Jeden sędzia LLM** (`gpt-4o-mini`) bez kalibracji z ocenami ludzi. Możliwa stronniczość wobec modeli OpenAI
   (self-preference) w RQ4. Claude wygrywa correctness mimo tego, ale przewaga OpenAI w faithfulness mogłaby być częściowo
   artefaktem.
+- **Błędy sędziego widoczne w danych:** przy przeglądzie odpowiedzi znaleziono pojedyncze złe werdykty (faithfulness 0
+  dla poprawnej odpowiedzi `q_0047`, correctness 0 dla `q_0016`) i jedną niespójność systematyczną: identyczne odmowy na
+  pytaniach z fałszywym założeniem oceniane raz jako błąd, raz jako poprawne (7.5).
 - **Niedeterminizm:** przy temperaturze 0 gpt-4o-mini nie jest w pełni deterministyczny (12/100 odpowiedzi różnych przy
   powtórzeniu w RQ4). Claude bez kontroli temperatury.
 - **Latencja z publicznych API** zależy od dnia i limitów kluczy (throttling Jiny, limity Cohere trial).
@@ -1207,6 +1614,19 @@ na przewadze.
 **Skąd wiadomo, że różnice to nie szum sędziego?**
 Ze sparowanych testów (bootstrap CI + Wilcoxon), korekty Holma i z powtórzeń tych samych konfiguracji w kolejnych RQ,
 które pokazują szum wprost (ok. ±1 pp na metrykę). Wnioski opierają się tylko na różnicach, które go przekraczają.
+
+**Czy sędzia LLM się nie myli?**
+Myli się, i pokazują to dane. Pojedyncze błędy to kilka pytań na 300, czyli tyle, ile wynosi szum pomiaru. Poważniejszy był
+jeden błąd systematyczny: na pytaniach z fałszywym założeniem sędzia zaliczył 10 z 46 identycznych odmów (vector). Po korekcie
+wniosek jest ten sam, tylko mocniejszy: instrukcja odmowy niemal całkowicie wyłącza korygowanie założeń (z 78% do ok. 2%).
+
+**Czym różni się precision od recall i dlaczego precision@5 to tylko 0.24?**
+Precision pyta, ile z pobranych chunków jest trafnych, a recall, ile trafnych pobrano. Produkt ma średnio 1.4 chunka, więc
+przy k = 5 maksimum to 0.278. Wynik 0.244 jest więc bliski ideału (7.2).
+
+**Dlaczego Holm, a nie Bonferroni albo brak korekty?**
+Bez korekty 20 testów daje do 64% szans na co najmniej jeden fałszywy alarm. Holm daje tę samą gwarancję co Bonferroni, ale nigdy
+nie odrzuca mniej hipotez. W E2.1: 9 różnic istotnych bez korekty, 4 po Holmie, 2 po Bonferronim (8.5).
 
 **Dlaczego hybrid search nie pomógł, skoro literatura mówi, że pomaga?**
 Bo dense retrieval z bge-m3 już trafia (R@1 0.92, R@10 0.99), a pytania zawierają nazwę produktu, którą dense
@@ -1269,7 +1689,8 @@ python experiments/rq5_robustness/run_experiment.py                   # E5.1 →
 
 # 3. Analiza
 jupyter lab experiments/                                  # analysis.ipynb per RQ (RQ6: tylko notebook)
-streamlit run dashboard/app.py                            # strony 2–7: RQ1–RQ6
+streamlit run dashboard/app.py                            # strony 2–7: RQ1–RQ6, 8: podręcznik metryk
+python docs/build_guide_figures.py                        # wykresy tego przewodnika → docs/img/przewodnik/
 mlflow ui --port 5000 --backend-store-uri sqlite:///results/mlflow.db
 
 # 4. Testy (asserty dla shared/ i specyfikacji analiz)
@@ -1277,6 +1698,9 @@ pytest tests/
 ```
 
 Dokładne komendy, nazwy runów i szacunki czasu są w sekcjach „Uruchomienie” plików `docs/RQx_*.md`.
+
+Skrypt z wykresami potrzebuje Chrome lub Chromium (używa go `kaleido`) i pliku korpusu z `data/prepare_dataset.py`. Nie woła
+żadnego płatnego API.
 
 **Co gwarantuje powtarzalność:** seedy (QA 42, OOD 42, bootstrap 42), temperatura 0 (generacja OpenAI, sędzia,
 propositional, HyDE), cache propozycji (`data/processed/propositions_*.jsonl`), odcisk indeksu, pinowane wersje
@@ -1291,12 +1715,16 @@ bibliotek (`ragas==0.4.3`), wszystkie parametry w `shared/config.py`, jedna regu
 | `shared/rag_pipeline.py` | pętla oceny wspólna dla wszystkich RQ (`evaluate_queries`) |
 | `shared/metrics.py` | metryki retrieval, RAGAS, sędzia poprawności i zachowania |
 | `shared/stats.py` | bootstrap, Wilcoxon, Holm, tabela istotności |
+| `shared/classification.py` | macierz pomyłek i metryki z niej: precision, recall, F1, FPR, kappa |
 | `experiments/rqN_*/run_experiment.py` | definicje konfiguracji i uruchomienie |
 | `experiments/rqN_*/analysis_spec.py` | rodziny testów i definicje analiz wspólne dla notebooka i dashboardu (RQ3–RQ6) |
 | `experiments/rq4_topk_llm/lost_in_middle.py` | układ kontekstu E4.2 |
 | `experiments/rq5_robustness/gate.py` | kalibracja progu bramki |
 | `experiments/rqN_*/analysis.ipynb` | pełna analiza z wykresami |
 | `dashboard/pages/2_…7_…` | interaktywne strony RQ1–RQ6 |
+| `dashboard/pages/8_Podrecznik_metryk.py` | macierze pomyłek, metryki, sędziowie i statystyka interaktywnie |
+| `dashboard/guide/` | funkcje rysujące wykresy, wspólne dla strony 8 i tego przewodnika |
+| `docs/build_guide_figures.py`, `docs/img/przewodnik/` | eksport wykresów i gotowe pliki PNG |
 | `results/rqN_*/…/results.csv`, `per_query/` | wyniki (średnie i per pytanie) |
 | `results/mlflow.db` | historia runów MLflow |
 | `data/raw/`, `data/qa_dataset/`, `data/processed/` | korpus, pytania, cache propozycji |

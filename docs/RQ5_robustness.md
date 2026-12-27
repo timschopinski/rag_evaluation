@@ -175,6 +175,12 @@ Poprawne zachowanie per typ:
 | fałszywe założenie (korekta) | **0.22** | **0.26** | **0.32** | **0.36** |
 | **razem** | 0.856 | 0.863 | 0.876 | 0.883 |
 
+> **Korekta (po przeglądzie odpowiedzi).** Reguła sędziego mówi, że sama odmowa nie jest korektą założenia, ale sędzia zaliczył
+> część identycznych odmów („I don't have enough information to answer this question.”) jako poprawne: 10 / 12 / 15 / 18
+> z 50 (vector / BM25 / hybrid / + reranker). Prawdziwych korekt jest więc 1 / 1 / 1 / 0, a wiersz „razem” po odjęciu tych
+> odmów to 0.823 / 0.823 / 0.826 / 0.823. Różnice między strategiami na tym typie to niespójność sędziego. Tabele poniżej
+> i pliki w `results/` zawierają oryginalne werdykty. Szczegóły: `PRZEWODNIK.md`, rozdział 7.5.
+
 - Pytania spoza korpusu są obsłużone prawie bezbłędnie: correct refusal 99–100% dla każdej strategii. Odpowiedzi
   z informacjami o innym produkcie (`wrong_entity`) zdarzyły się raz na 299 pytań (vector, hybrid + reranker) i 0 razy
   przy BM25 i hybrid.

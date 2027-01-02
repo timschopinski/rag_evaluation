@@ -1,0 +1,2 @@
+# Archived result files must stay byte-identical to the originals (checksums)
+results/**/archive/** -text

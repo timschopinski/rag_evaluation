@@ -1,0 +1,195 @@
+{
+  "products": 800,
+  "source": "McAuley-Lab/Amazon-Reviews-2023, raw_meta_Electronics: pierwsze 800 produktów spełniających filtr (tytuł, opis lub cechy, ≥ 50 ocen) w kolejności pliku źródłowego",
+  "tokenizer": "cl100k_base",
+  "store": {
+    "non_empty": 800,
+    "unique_raw": 662,
+    "unique_normalised": 661,
+    "products_per_store_max": 15,
+    "stores_with_one_product": 586,
+    "top10": {
+      "Amazon Renewed": 15,
+      "ASUS": 7,
+      "HP": 6,
+      "Sony": 5,
+      "Canon": 5,
+      "SAMSUNG": 5,
+      "Fintie": 5,
+      "Corsair": 5,
+      "Pyle": 4,
+      "StarTech": 4
+    }
+  },
+  "brand_field": {
+    "present": 690,
+    "unique_normalised": 574
+  },
+  "manufacturer_field": {
+    "present": 735,
+    "unique_normalised": 645
+  },
+  "categories": {
+    "level1_unique": 21,
+    "level1_counts": {
+      "Computers & Accessories": 369,
+      "Camera & Photo": 90,
+      "Headphones, Earbuds & Accessories": 83,
+      "Television & Video": 52,
+      "Portable Audio & Video": 33,
+      "Wearable Technology": 30,
+      "Car & Vehicle Electronics": 30,
+      "Accessories & Supplies": 24,
+      "Home Audio": 22,
+      "Security & Surveillance": 15,
+      "(brak)": 14,
+      "GPS, Finders & Accessories": 10,
+      "eBook Readers & Accessories": 8,
+      "Electronics Warranties": 6,
+      "Power Accessories": 5,
+      "Video Projectors": 3,
+      "Household Batteries, Chargers & Accessories": 2,
+      "Vehicle Electronics Accessories": 1,
+      "Amazon Device Accessories": 1,
+      "Gaming Accessories": 1,
+      "Amazon Cloud Drive T&C Offer": 1
+    },
+    "leaf_unique": 244,
+    "depth_counts": {
+      "0": 14,
+      "2": 14,
+      "3": 116,
+      "4": 239,
+      "5": 338,
+      "6": 66,
+      "7": 13
+    }
+  },
+  "sections": {
+    "title": 800,
+    "features": 787,
+    "description": 419,
+    "specifications": 795,
+    "all_three_plus_title": 406,
+    "no_description": 381,
+    "description_repeats_title": 10,
+    "description_under_50_tokens": 65,
+    "no_description_pct": 47.625,
+    "combinations": {
+      "cechy + opis + specyfikacja": 406,
+      "cechy + specyfikacja": 376,
+      "opis + specyfikacja": 13,
+      "tylko cechy": 5
+    },
+    "price_present": 537,
+    "features_bullets": {
+      "min": 1,
+      "max": 13,
+      "mean": 5.058449809402795,
+      "median": 5.0,
+      "std": 1.2039541029011358,
+      "q1": 5.0,
+      "q3": 5.0,
+      "p90": 6.0,
+      "p95": 7.0,
+      "p99": 10.0
+    }
+  },
+  "tokens": {
+    "min": 79,
+    "max": 2922,
+    "mean": 500.56375,
+    "median": 452.5,
+    "std": 256.6898723150641,
+    "q1": 342.75,
+    "q3": 598.0,
+    "p90": 782.2,
+    "p95": 883.3999999999996,
+    "p99": 1370.5599999999995
+  },
+  "tokens_by_section": {
+    "features": {
+      "min": 5,
+      "max": 898,
+      "mean": 207.16391359593393,
+      "median": 198.0,
+      "std": 123.6431387902541,
+      "q1": 109.5,
+      "q3": 283.0,
+      "p90": 370.0,
+      "p95": 422.7999999999997,
+      "p99": 549.56
+    },
+    "description": {
+      "min": 2,
+      "max": 2476,
+      "mean": 221.83054892601433,
+      "median": 177.0,
+      "std": 245.32741021599364,
+      "q1": 73.5,
+      "q3": 293.5,
+      "p90": 406.59999999999997,
+      "p95": 537.5999999999995,
+      "p99": 1176.74
+    },
+    "specifications": {
+      "min": 11,
+      "max": 740,
+      "mean": 135.28553459119496,
+      "median": 124.0,
+      "std": 65.01923938912465,
+      "q1": 100.0,
+      "q3": 152.0,
+      "p90": 200.20000000000005,
+      "p95": 239.5999999999999,
+      "p99": 365.0
+    }
+  },
+  "fits_whole": {
+    "128": {
+      "count": 7,
+      "pct": 0.8750000000000001
+    },
+    "256": {
+      "count": 84,
+      "pct": 10.5
+    },
+    "512": {
+      "count": 477,
+      "pct": 59.62499999999999
+    },
+    "1024": {
+      "count": 778,
+      "pct": 97.25
+    }
+  },
+  "fixed_512": {
+    "chunks_total": 1128,
+    "chunks_per_product": {
+      "1": 502,
+      "2": 277,
+      "3": 16,
+      "4": 3,
+      "6": 2
+    },
+    "one_chunk": 502,
+    "fits_512_tokens": 477,
+    "one_chunk_after_dropping_tail": 25,
+    "products_with_dropped_tail": 27,
+    "dropped_tokens": 272,
+    "dropped_tokens_pct": 0.06792341634806755,
+    "dropped_tail_tokens": {
+      "min": 1,
+      "max": 19,
+      "mean": 10.074074074074074,
+      "median": 9.0,
+      "std": 5.290964183804497,
+      "q1": 5.0,
+      "q3": 14.5,
+      "p90": 16.400000000000002,
+      "p95": 17.7,
+      "p99": 18.74
+    },
+    "total_tokens": 400451
+  }
+}

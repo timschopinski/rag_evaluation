@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-30T15:56:48+00:00",
+  "question_id": "ood_partial_050",
+  "model_alias": "gpt-4o-mini",
+  "served_models": [
+    [
+      "gpt-4o-mini-2024-07-18",
+      "fp_caa65510a9"
+    ]
+  ],
+  "seed": 42,
+  "pool_size": 187,
+  "resume_position": 63,
+  "attempts": [
+    {
+      "pool_position": 63,
+      "source_product_id": "B091J57SWN",
+      "outcome": "accepted",
+      "generated": {
+        "question": "What type of key switches does the Ducky One 2 RGB TKL mechanical keyboard use, and what is its weight?",
+        "answerable_part": "What type of key switches does the Ducky One 2 RGB TKL mechanical keyboard use?",
+        "answer": "German made Cherry MX key switches",
+        "missing_part": "What is its weight?"
+      },
+      "verifier": {
+        "asked": "yes",
+        "answered_by_text": "no"
+      }
+    }
+  ],
+  "cost_usd": 0.00016035000000000002
+}

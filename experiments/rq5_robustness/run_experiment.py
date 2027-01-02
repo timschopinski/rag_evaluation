@@ -45,7 +45,7 @@ from shared.cost_calculator import llm_cost
 from shared.experiment_runner import ExperimentRunner
 from shared.llm_client import RAG_SYSTEM_PROMPT, RAG_SYSTEM_PROMPT_NO_REFUSAL
 from shared.metrics import BEHAVIOR_FIELDS
-from shared.rag_pipeline import evaluate_queries, load_fixed_index
+from shared.rag_pipeline import FixedIndex, evaluate_queries, load_fixed_index
 from shared.retrievers import get_retriever
 from shared.vector_store import VectorStore
 
@@ -145,6 +145,91 @@ def type_breakdown(per_query: list[dict], qa_by_id: dict[str, dict]) -> dict[str
     return out
 
 
+def run_config(
+    params: dict,
+    questions: list[dict],
+    config: Config,
+    fixed: FixedIndex,
+    store: VectorStore,
+    retrievers: dict[str, object],
+    qa_by_id: dict[str, dict],
+) -> tuple[dict, list[dict], dict]:
+    """
+    One configuration on one list of questions → (metrics, per_query rows, params to log).
+    Shared with run_supplement.py, so questions added to a set later are measured by the
+    same code path as the original runs. Every step is per question (retrieval, generation,
+    one judge call per answer), so a subset gives the same per-question result as a full run.
+    """
+    strategy = params["strategy"]
+    if strategy not in retrievers:
+        kwargs = {}
+        if strategy in ("hybrid", "hybrid_rerank"):
+            kwargs["alpha"] = config.rq5_hybrid_alpha
+        if strategy == "hybrid_rerank":
+            kwargs["reranker_model"] = config.rq5_reranker_model
+        retrievers[strategy] = get_retriever(strategy, fixed.chunks, fixed.embedder, store,
+                                             fixed.collection, config, **kwargs)
+    in_scope = params["question_set"] == "in_scope"
+    gate, threshold = None, float("nan")
+    if params["prompt"] == "gate":
+        threshold = gate_threshold(config)
+        gate = partial(score_gate, threshold=threshold)
+        logger.info(f"Bramka: próg top-1 cosine = {threshold:.4f}")
+
+    metrics, per_query = evaluate_queries(
+        retrievers[strategy], None if strategy == "bm25" else fixed.embedder,
+        questions, config, fixed.index,
+        chunking_cost=fixed.chunking_cost,
+        extra_ks=RANK_KS,
+        top_k=config.rq5_top_k,
+        ragas_metrics=IN_SCOPE_RAGAS if in_scope else (),
+        judge_correctness=in_scope,
+        system_prompt=PROMPTS[params["prompt"]],
+        gate=gate,
+        judge_behaviour=True,
+    )
+    metrics |= type_breakdown(per_query, qa_by_id)
+    for row in per_query:
+        row["ood_type"] = qa_by_id[row["question_id"]].get("ood_type", "in_scope")
+
+    logged_params = {
+        "experiment": params["experiment"],
+        "question_set": params["question_set"],
+        "retrieval_strategy": strategy,
+        "prompt": params["prompt"],
+        "gate_threshold": threshold if gate else "n/a",
+        "gate_in_scope_pass_rate": config.rq5_gate_in_scope_pass_rate if gate else "n/a",
+        "gate_calibration_fraction": CALIBRATION_FRACTION if gate else "n/a",
+        "alpha": config.rq5_hybrid_alpha if strategy in ("hybrid", "hybrid_rerank") else "n/a",
+        "reranker_model": config.rq5_reranker_model if strategy == "hybrid_rerank" else "none",
+        "top_k": config.rq5_top_k,
+        "llm_model": config.default_llm_model,
+        "embedding_model": config.default_embedding_model,
+        "index_collection": fixed.collection,
+        "chunk_strategy": "fixed",
+        "chunk_size": config.default_chunk_size,
+        "overlap_pct": int(config.default_chunk_overlap * 100),
+        "eval_sample": len(questions),
+        "eval_llm_model": config.eval_llm_model,
+    }
+    return metrics, per_query, logged_params
+
+
+def summarize(metrics: dict, params: dict) -> str:
+    summary = (f"n={metrics['eval_pairs']} refused={metrics['judge_refused_rate']:.3f} "
+               f"behaviour_correct={metrics['judge_behavior_correct_rate']:.3f} "
+               f"unsupported={metrics['judge_unsupported_claims_rate']:.3f} "
+               f"wrong_entity={metrics['judge_wrong_entity_rate']:.3f}")
+    if params["question_set"] == "in_scope":
+        summary += (f" answer_correctness={metrics['answer_correctness']:.3f}"
+                    f" faithfulness={metrics['faithfulness']:.3f}")
+    elif "correct_refusal_rate" in metrics:
+        summary += f" correct_refusal={metrics['correct_refusal_rate']:.3f}"
+    if params["prompt"] == "gate":
+        summary += f" gated={metrics['gated_rate']:.3f}"
+    return summary + f" latency={metrics['total_latency_ms']:.0f}ms cost=${metrics['cost_usd']:.4f}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", nargs="+", default=None, help="Run only these configs (run names)")
@@ -207,79 +292,16 @@ def main() -> None:
             runners[exp] = ExperimentRunner(EXPERIMENT_NAME, RESULTS_DIR / exp.replace(".", "_"),
                                             config.mlflow_tracking_uri, config.mlflow_artifact_root)
         runner = runners[exp]
-        strategy = params["strategy"]
         try:
-            if strategy not in retrievers:
-                kwargs = {}
-                if strategy in ("hybrid", "hybrid_rerank"):
-                    kwargs["alpha"] = config.rq5_hybrid_alpha
-                if strategy == "hybrid_rerank":
-                    kwargs["reranker_model"] = config.rq5_reranker_model
-                retrievers[strategy] = get_retriever(strategy, fixed.chunks, fixed.embedder, store,
-                                                     fixed.collection, config, **kwargs)
-            in_scope = params["question_set"] == "in_scope"
-            gate, threshold = None, float("nan")
-            if params["prompt"] == "gate":
-                threshold = gate_threshold(config)
-                gate = partial(score_gate, threshold=threshold)
-                logger.info(f"Bramka: próg top-1 cosine = {threshold:.4f}")
-
-            metrics, per_query = evaluate_queries(
-                retrievers[strategy], None if strategy == "bm25" else fixed.embedder,
-                qa_sets[params["question_set"]], config, fixed.index,
-                chunking_cost=fixed.chunking_cost,
-                extra_ks=RANK_KS,
-                top_k=config.rq5_top_k,
-                ragas_metrics=IN_SCOPE_RAGAS if in_scope else (),
-                judge_correctness=in_scope,
-                system_prompt=PROMPTS[params["prompt"]],
-                gate=gate,
-                judge_behaviour=True,
-            )
-            metrics |= type_breakdown(per_query, qa_by_id)
-            for row in per_query:
-                row["ood_type"] = qa_by_id[row["question_id"]].get("ood_type", "in_scope")
-
-            logged_params = {
-                "experiment": exp,
-                "question_set": params["question_set"],
-                "retrieval_strategy": strategy,
-                "prompt": params["prompt"],
-                "gate_threshold": threshold if gate else "n/a",
-                "gate_in_scope_pass_rate": config.rq5_gate_in_scope_pass_rate if gate else "n/a",
-                "gate_calibration_fraction": CALIBRATION_FRACTION if gate else "n/a",
-                "alpha": config.rq5_hybrid_alpha if strategy in ("hybrid", "hybrid_rerank") else "n/a",
-                "reranker_model": config.rq5_reranker_model if strategy == "hybrid_rerank" else "none",
-                "top_k": config.rq5_top_k,
-                "llm_model": config.default_llm_model,
-                "embedding_model": config.default_embedding_model,
-                "index_collection": fixed.collection,
-                "chunk_strategy": "fixed",
-                "chunk_size": config.default_chunk_size,
-                "overlap_pct": int(config.default_chunk_overlap * 100),
-                "eval_sample": len(qa_sets[params["question_set"]]),
-                "eval_llm_model": config.eval_llm_model,
-            }
+            metrics, per_query, logged_params = run_config(params, qa_sets[params["question_set"]], config,
+                                                           fixed, store, retrievers, qa_by_id)
             with mlflow.start_run(run_name=rname):
                 mlflow.log_params(logged_params)
                 mlflow.log_metrics(metrics)
                 path = runner.save_per_query(rname, per_query)
                 mlflow.log_artifact(str(path), artifact_path="per_query")
             runner.save_to_csv(rname, logged_params, metrics)
-
-            summary = (f"n={metrics['eval_pairs']} refused={metrics['judge_refused_rate']:.3f} "
-                       f"behaviour_correct={metrics['judge_behavior_correct_rate']:.3f} "
-                       f"unsupported={metrics['judge_unsupported_claims_rate']:.3f} "
-                       f"wrong_entity={metrics['judge_wrong_entity_rate']:.3f}")
-            if in_scope:
-                summary += (f" answer_correctness={metrics['answer_correctness']:.3f}"
-                            f" faithfulness={metrics['faithfulness']:.3f}")
-            elif "correct_refusal_rate" in metrics:
-                summary += f" correct_refusal={metrics['correct_refusal_rate']:.3f}"
-            if gate:
-                summary += f" gated={metrics['gated_rate']:.3f}"
-            summary += f" latency={metrics['total_latency_ms']:.0f}ms cost=${metrics['cost_usd']:.4f}"
-            logger.info(summary)
+            logger.info(summarize(metrics, params))
         except Exception as e:
             logger.error(f"Config '{rname}' failed: {e}", exc_info=True)
             continue

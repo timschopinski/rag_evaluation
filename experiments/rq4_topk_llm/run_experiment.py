@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 import mlflow
 
-from experiments.rq4_topk_llm.lost_in_middle import arrange_context
+from experiments.rq4_topk_llm.lost_in_middle import SourceLookup, arrange_context
 from shared.config import Config
 from shared.cost_calculator import llm_cost
 from shared.embedders import BaseEmbedder
@@ -57,8 +57,10 @@ RANK_KS = (1, 3, 5, 10)
 TOP_KS = (1, 3, 5, 7, 10)
 LITM_CONTEXT_SIZE = 10
 LITM_POSITIONS = (1, 3, 5, 8, 10)  # the doc's 0-based [0, 2, 4, 7, 9]
-# Deep enough that 9 distractors from other products are always available
+# Deep enough that 9 distractors from other products are always available. A source product
+# outside the pool is found by the extension rule in lost_in_middle.py (q_0044: rank 36)
 LITM_POOL = 30
+LITM_POOL_RULE = "top-30 + source lookup (same embedder, cosine)"
 # Position changes what the context metrics measure (context precision is rank-aware),
 # so E4.2 reports only the answer-side metrics
 LITM_RAGAS_METRICS = ("answer_relevance", "faithfulness")
@@ -127,6 +129,15 @@ class Pipeline:
     index: IndexInfo
     collection: str
     chunking_cost: float
+    store: VectorStore | None = None
+
+    def source_lookup(self) -> SourceLookup:
+        """E4.2 pool extension: the source product's best chunk by the same query and score."""
+        def lookup(question: str, doc_id: str):
+            hits = self.store.search(self.embedder.embed_query(question), self.collection, top_k=1,
+                                     doc_id_filter=doc_id)
+            return hits[0] if hits else None
+        return lookup
 
 
 def load_pipeline(config: Config, store: VectorStore) -> Pipeline:
@@ -135,7 +146,59 @@ def load_pipeline(config: Config, store: VectorStore) -> Pipeline:
     retriever = get_retriever(config.default_retrieval_strategy, fixed.chunks, fixed.embedder, store,
                               fixed.collection, config)
     logger.info(f"retrieval={config.default_retrieval_strategy}")
-    return Pipeline(retriever, fixed.embedder, fixed.index, fixed.collection, fixed.chunking_cost)
+    return Pipeline(retriever, fixed.embedder, fixed.index, fixed.collection, fixed.chunking_cost, store)
+
+
+def run_config(params: dict, qa_pairs: list[dict], config: Config, pipe: Pipeline,
+               eval_sample: int) -> tuple[dict, list[dict], dict]:
+    """
+    One resolved configuration → (metrics, per_query rows, params to log). Shared with
+    run_litm_supplement.py, so questions measured later go through the same code path.
+    """
+    exp = params["experiment"]
+    litm = exp == "e4.2"
+    metrics, per_query = evaluate_queries(
+        pipe.retriever, pipe.embedder, qa_pairs, config, pipe.index,
+        chunking_cost=pipe.chunking_cost,
+        extra_ks=() if litm else RANK_KS,
+        top_k=params["top_k"],
+        llm_model=params["llm_model"],
+        retrieve_k=LITM_POOL if litm else None,
+        context_builder=partial(arrange_context, position=params["position"], size=LITM_CONTEXT_SIZE,
+                                source_lookup=pipe.source_lookup()) if litm else None,
+        ragas_metrics=LITM_RAGAS_METRICS if litm else None,
+        judge_correctness=True,
+    )
+    logged_params = {
+        "experiment": exp,
+        "top_k": params["top_k"],
+        "llm_model": params["llm_model"],
+        "relevant_position": params.get("position", "n/a"),
+        "litm_pool": LITM_POOL if litm else "n/a",
+        "litm_pool_rule": LITM_POOL_RULE if litm else "n/a",
+        "claude_thinking": config.claude_thinking if params["llm_model"].startswith("claude-") else "n/a",
+        "retrieval_strategy": config.default_retrieval_strategy,
+        "embedding_model": config.default_embedding_model,
+        "index_collection": pipe.collection,
+        "chunk_strategy": "fixed",
+        "chunk_size": config.default_chunk_size,
+        "overlap_pct": int(config.default_chunk_overlap * 100),
+        "eval_sample": eval_sample,
+        "eval_llm_model": config.eval_llm_model,
+        "eval_embedding_model": config.eval_embedding_model,
+    }
+    return metrics, per_query, logged_params
+
+
+def summarize(metrics: dict, params: dict) -> str:
+    ragas_names = LITM_RAGAS_METRICS if params["experiment"] == "e4.2" else RAGAS_METRIC_NAMES
+    summary = f"n={metrics['eval_pairs']} (pominięte {metrics['skipped_questions']}) "
+    summary += " ".join(f"{m}={metrics[m]:.3f}" for m in ragas_names)
+    return summary + (f" answer_correctness={metrics['answer_correctness']:.3f}"
+                      f" refusal_rate={metrics['refusal_rate']:.3f}"
+                      f" in_tokens/q={metrics['avg_input_tokens']:.0f}"
+                      f" generation={metrics['avg_generation_latency_ms']:.0f}ms"
+                      f" cost/q=${metrics['cost_per_query_usd']:.5f} cost=${metrics['cost_usd']:.4f}")
 
 
 def main() -> None:
@@ -192,8 +255,6 @@ def main() -> None:
 
     qa_pairs = load_qa(QA_PATH, args.eval_sample)
     pipe = load_pipeline(config, store)
-    retriever, embedder, index, coll = pipe.retriever, pipe.embedder, pipe.index, pipe.collection
-    chunking_cost, embedding_model = pipe.chunking_cost, config.default_embedding_model
 
     runners: dict[str, ExperimentRunner] = {}
     for params in runnable:
@@ -209,54 +270,14 @@ def main() -> None:
             )
         runner = runners[exp]
         try:
-            litm = exp == "e4.2"
-            metrics, per_query = evaluate_queries(
-                retriever, embedder, qa_pairs, config, index,
-                chunking_cost=chunking_cost,
-                extra_ks=() if litm else RANK_KS,
-                top_k=params["top_k"],
-                llm_model=params["llm_model"],
-                retrieve_k=LITM_POOL if litm else None,
-                context_builder=partial(arrange_context, position=params["position"], size=LITM_CONTEXT_SIZE)
-                if litm else None,
-                ragas_metrics=LITM_RAGAS_METRICS if litm else None,
-                judge_correctness=True,
-            )
-
-            logged_params = {
-                "experiment": exp,
-                "top_k": params["top_k"],
-                "llm_model": params["llm_model"],
-                "relevant_position": params.get("position", "n/a"),
-                "litm_pool": LITM_POOL if litm else "n/a",
-                "claude_thinking": config.claude_thinking if params["llm_model"].startswith("claude-") else "n/a",
-                "retrieval_strategy": config.default_retrieval_strategy,
-                "embedding_model": embedding_model,
-                "index_collection": coll,
-                "chunk_strategy": "fixed",
-                "chunk_size": config.default_chunk_size,
-                "overlap_pct": int(config.default_chunk_overlap * 100),
-                "eval_sample": args.eval_sample,
-                "eval_llm_model": config.eval_llm_model,
-                "eval_embedding_model": config.eval_embedding_model,
-            }
-
+            metrics, per_query, logged_params = run_config(params, qa_pairs, config, pipe, args.eval_sample)
             with mlflow.start_run(run_name=rname):
                 mlflow.log_params(logged_params)
                 mlflow.log_metrics(metrics)
                 per_query_path = runner.save_per_query(rname, per_query)
                 mlflow.log_artifact(str(per_query_path), artifact_path="per_query")
             runner.save_to_csv(rname, logged_params, metrics)
-
-            ragas_names = LITM_RAGAS_METRICS if litm else RAGAS_METRIC_NAMES
-            summary = f"n={metrics['eval_pairs']} (pominięte {metrics['skipped_questions']}) "
-            summary += " ".join(f"{m}={metrics[m]:.3f}" for m in ragas_names)
-            summary += (f" answer_correctness={metrics['answer_correctness']:.3f}"
-                        f" refusal_rate={metrics['refusal_rate']:.3f}"
-                        f" in_tokens/q={metrics['avg_input_tokens']:.0f}"
-                        f" generation={metrics['avg_generation_latency_ms']:.0f}ms"
-                        f" cost/q=${metrics['cost_per_query_usd']:.5f} cost=${metrics['cost_usd']:.4f}")
-            logger.info(summary)
+            logger.info(summarize(metrics, params))
 
         except Exception as e:
             logger.error(f"Config '{rname}' failed: {e}", exc_info=True)

@@ -137,6 +137,8 @@ class _Generator:
         self._client = OpenAI(api_key=config.openai_api_key)
         self._model = config.ood_generation_model
         self.cost = 0.0
+        # Model snapshot behind the alias, per call: the alias can move between runs
+        self.served_models: set[tuple[str, str | None]] = set()
 
     def json(self, prompt: str, temperature: float) -> dict:
         r = self._client.chat.completions.create(
@@ -144,6 +146,7 @@ class _Generator:
             messages=[{"role": "system", "content": _SYSTEM}, {"role": "user", "content": prompt}],
         )
         self.cost += llm_cost(self._model, r.usage.prompt_tokens, r.usage.completion_tokens)
+        self.served_models.add((r.model, r.system_fingerprint))
         try:
             return json.loads(r.choices[0].message.content or "{}")
         except json.JSONDecodeError:
@@ -227,21 +230,32 @@ def _gen_far(gen: _Generator) -> list[dict]:
     return out[:PER_TYPE]
 
 
-def _gen_verified(gen: _Generator, products: list[dict], kind: str) -> list[dict]:
+def _gen_verified(gen: _Generator, products: list[dict], kind: str, limit: int = PER_TYPE,
+                  attempts: list[dict] | None = None) -> list[dict]:
+    """attempts, when given, receives every candidate with the reason it was kept or dropped
+    (data/supplement_ood_partial.py documents its single extra question this way)."""
+    def log(p: dict, r: dict, outcome: str, check: dict | None = None) -> None:
+        if attempts is not None:
+            attempts.append({"source_product_id": p["id"], "outcome": outcome, "generated": r, "verifier": check})
+
     out = []
     for p in products:
         text = p["text"][:TEXT_CHARS]
         if kind == "partial":
             r = gen.json(_PARTIAL_PROMPT.format(text=text), temperature=0.7)
             if not (r.get("question") and r.get("missing_part")):
+                log(p, r, "rejected: incomplete generator output")
                 continue
             # The verifier sees the full text: the generator saw a prefix only
             check = gen.json(_VERIFY_MISSING.format(text=p["text"], question=r["question"], missing=r["missing_part"]),
                              temperature=0.0)
             if check.get("asked") != "yes" or check.get("answered_by_text") != "no":
+                log(p, r, "rejected: LLM verifier", check)
                 continue
             if not _missing_part_in_question(r["question"], r["missing_part"]):
+                log(p, r, "rejected: missing part not in question (deterministic filter)", check)
                 continue
+            log(p, r, "accepted", check)
             row = {"answerable_part": r.get("answerable_part"), "reference_answer": r.get("answer"),
                    "missing_part": r["missing_part"]}
         else:
@@ -257,10 +271,24 @@ def _gen_verified(gen: _Generator, products: list[dict], kind: str) -> list[dict
             row = {"false_premise": r["false_premise"], "reference_answer": r.get("true_fact")}
         out.append({"question": r["question"], "source_product_id": p["id"],
                     "source_product_title": p["metadata"]["title"], **row})
-        if len(out) >= PER_TYPE:
+        if len(out) >= limit:
             break
     logger.info(f"{kind}: {len(out)} po weryfikacji z {len(products)} kandydatów")
     return out
+
+
+def candidate_pools(corpus: list[dict], rng: random.Random) -> tuple[list[dict], list[dict]]:
+    """
+    Partial and counterfactual use corpus products that no in-scope question is about,
+    so the two sets do not share answers. Must be the first use of rng (seed SEED).
+    """
+    with IN_SCOPE_PATH.open() as f:
+        in_scope_products = {json.loads(line)["source_product_id"] for line in f}
+    free = [p for p in corpus if p["id"] not in in_scope_products]
+    rng.shuffle(free)
+    n_candidates = int(PER_TYPE * OVERSAMPLE * 1.5)
+    logger.info(f"Korpus: {len(corpus)} produktów, {len(free)} bez pytań in-scope")
+    return free[:n_candidates], free[n_candidates:2 * n_candidates]
 
 
 def main() -> None:
@@ -274,15 +302,7 @@ def main() -> None:
 
     with CORPUS_PATH.open() as f:
         corpus = [json.loads(line) for line in f]
-    with IN_SCOPE_PATH.open() as f:
-        in_scope_products = {json.loads(line)["source_product_id"] for line in f}
-    # Partial and counterfactual use corpus products that no in-scope question is about,
-    # so the two sets do not share answers
-    free = [p for p in corpus if p["id"] not in in_scope_products]
-    rng.shuffle(free)
-    n_candidates = int(PER_TYPE * OVERSAMPLE * 1.5)
-    partial_pool, cf_pool = free[:n_candidates], free[n_candidates:2 * n_candidates]
-    logger.info(f"Korpus: {len(corpus)} produktów, {len(free)} bez pytań in-scope")
+    partial_pool, cf_pool = candidate_pools(corpus, rng)
 
     with OTHER_CATEGORY_PATH.open() as f:
         other = [json.loads(line) for line in f]

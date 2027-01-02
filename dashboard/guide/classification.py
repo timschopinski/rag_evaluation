@@ -139,4 +139,4 @@ def phrase_rule_confusions() -> go.Figure:
     for prompt in ("refusal", "no-refusal"):
         matrix = phrase_rule_confusion(prompt)
         matrices[f"{PROMPT_LABELS[prompt]} (kappa = {matrix.cohen_kappa:.2f})"] = matrix
-    return confusion_grid(matrices, names, "Reguła frazowa kontra sędzia LLM (299 pytań OOD)", 400)
+    return confusion_grid(matrices, names, f"Reguła frazowa kontra sędzia LLM ({len(prompt_runs('refusal')[1])} pytań OOD)", 400)

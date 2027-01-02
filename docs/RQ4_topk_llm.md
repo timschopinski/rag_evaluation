@@ -38,14 +38,25 @@ a różnica w RAGAS to kolejny pomiar szumu sędziego.
 ### Experiment 4.2 — "Lost in the Middle" (⭐)
 10 chunków w kontekście, z czego dokładnie jeden pochodzi z produktu, o który pyta pytanie. Ten chunk stoi na pozycji
 1, 3, 5, 8 albo 10 (w pierwotnym pseudokodzie: 0-based [0, 2, 4, 7, 9]).
-- **Relevantny chunk:** najwyżej oceniony chunk produktu źródłowego w top-30 vector search. Pozostałe chunki tego produktu
-  są usuwane, więc tylko jeden kontekst niesie odpowiedź.
+- **Relevantny chunk:** najwyżej oceniony (ten sam embedder bge-m3, cosine) chunk produktu źródłowego. Pozostałe chunki
+  tego produktu są usuwane, więc tylko jeden kontekst niesie odpowiedź.
 - **Dystraktory:** 9 najwyżej ocenionych chunków *innych* produktów (hard negatives, jak w realnym retrievalu), w kolejności
   rankingu.
 - **Parowanie:** dla danego pytania wszystkie pozycje mają ten sam relevantny chunk i te same dystraktory w tej samej kolejności.
   Zmienia się wyłącznie pozycja, więc porównanie jest sparowane per pytanie.
-- **Pomijanie pytań:** pytanie jest pomijane na wszystkich pozycjach jednakowo, jeśli produkt źródłowy nie trafił do top-30
-  (`skipped_questions`).
+- **Pula kandydatów (jedna reguła dla wszystkich pytań):** relevantny chunk i dystraktory pochodzą z top-30 vector search.
+  Jeśli produktu źródłowego nie ma w top-30, pula jest deterministycznie rozszerzana: jego najlepszy chunk jest pobierany
+  tym samym zapytaniem (ten sam wektor, cosine) zawężonym filtrem do tego produktu, co daje pierwszy chunk tego produktu
+  w głębszym rankingu. Dystraktory zawsze są 9 najlepszymi chunkami innych produktów z top-30, więc rozszerzenie ich nie
+  zmienia. Pytanie byłoby pomijane (`skipped_questions`) tylko wtedy, gdyby nie dało się zbudować kontekstu.
+- **Historia reguły.** Pierwotne runy (15–16.11.2026) nie miały rozszerzenia i pominęły jedno pytanie: `q_0044`
+  („Which models are compatible with the case?”, B07RJXBFBW), którego jedyny chunk jest na 36. miejscu rankingu (cosine
+  0.594); 10 pierwszych to inne etui na tablety i laptopy. 30.12.2026 regułę rozszerzono i sprawdzono
+  (`run_litm_supplement.py verify`), że dla pozostałych 299 pytań konteksty na każdej pozycji są identyczne bajt po bajcie,
+  a chunk z lookupu jest tym samym, który wskazuje ranking. Zmierzono tylko 5 brakujących pomiarów (q_0044 × 5 pozycji,
+  $0.011). Obecność q_0044 w kontekście jest wymuszona przez eksperyment i nie świadczy o jakości retrievera: jego naturalne
+  metryki retrievalu (recall@10 = 0) pozostają w plikach per-query bez zmian. RQ1–RQ3 oraz E4.1 i E4.3 nie używają tej
+  reguły i nie zostały zmienione.
 - **Metryka główna** to `answer_correctness`, a nie `faithfulness`. Odpowiedź przepisana z dystraktora o innym produkcie jest
   „faithful” wobec kontekstu, ale błędna. Faithfulness mierzy ugruntowanie w całym kontekście, nie trafienie w właściwy chunk.
   Raportowane są też `faithfulness`, `answer_relevance` i `refusal_rate`. Context precision i context recall są pominięte,
@@ -151,7 +162,8 @@ Szacowany koszt (n = 300, z `--dry-run`, na podstawie tokenów zmierzonych w RQ3
 
 ## Wyniki
 
-Runy z 15–17.11.2026, n = 300 (E4.2: 299, bo dla jednego pytania produkt źródłowy nie trafił do top-30). Testy sparowane
+Runy z 15–17.11.2026, n = 300. E4.2 miał pierwotnie 299 pytań (`q_0044` pominięte, bo produkt źródłowy nie trafił do
+top-30); 30.12.2026 dołączono 5 pomiarów `q_0044` (reguła rozszerzenia puli, patrz metoda), więc E4.2 ma też 300 pytań. Testy sparowane
 (bootstrap CI + Wilcoxon), korekta Holma w obrębie każdego eksperymentu (`analysis_spec.planned_families`). Szczegóły
 i wykresy: `experiments/rq4_topk_llm/analysis.ipynb` i strona RQ4 w dashboardzie.
 
@@ -192,23 +204,33 @@ i wykresy: `experiments/rq4_topk_llm/analysis.ipynb` i strona RQ4 w dashboardzie
 
 | Pozycja relevantnego chunka | 1 | 3 | 5 | 8 | 10 |
 |---|---|---|---|---|---|
-| Answer correctness | **0.940** | 0.789 | 0.789 | 0.783 | 0.783 |
-| Correctness bez odmów | 0.959 | 0.864 | 0.855 | 0.854 | 0.870 |
-| Odmowy (z 299) | 6 | 26 | 23 | 25 | 30 |
-| Faithfulness | 0.941 | 0.864 | 0.860 | 0.871 | 0.881 |
-| Answer relevance | 0.949 | 0.871 | 0.879 | 0.874 | 0.863 |
+| Answer correctness | **0.940** | 0.787 | 0.787 | 0.780 | 0.780 |
+| 95% CI (bootstrap) | 0.913–0.963 | 0.740–0.833 | 0.740–0.830 | 0.733–0.827 | 0.733–0.827 |
+| Correctness bez odmów | 0.959 | 0.861 | 0.852 | 0.851 | 0.867 |
+| Odmowy (z 300) | 6 | 26 | 23 | 25 | 30 |
+| Faithfulness | 0.942 | 0.864 | 0.860 | 0.872 | 0.881 |
+| Answer relevance | 0.948 | 0.870 | 0.878 | 0.873 | 0.862 |
 
-- **Silny efekt pierwszeństwa:** pozycja 1 jest o ok. 15 pp lepsza od każdej innej (p_holm < 0.001 dla 3, 5, 8 i 10).
-  Efekt pierwszeństwa = +0.153.
+- **Silny efekt pierwszeństwa:** pozycja 1 jest o 15.3–16.0 pp lepsza od każdej innej (p_holm < 0.001 dla 3, 5, 8 i 10;
+  np. 1 vs 10: −16.0 pp, 95% CI [−20.3, −11.7] pp). Efekt pierwszeństwa = +0.156.
 - **Brak efektu końca:** pozycja 10 jest tak samo słaba jak środek (różnice 0–0.7 pp, p_holm = 1). Efekt końca = −0.004.
   U-kształtu z pracy Liu et al. nie odtworzono. Spadek jest schodkowy: liczy się tylko to, czy relevantny chunk jest
   pierwszy.
 - Poza pozycją 1 model jednocześnie częściej odmawia (4–5× więcej odmów, zawsze przy odpowiedzi obecnej w kontekście)
   i częściej się myli, gdy odpowiada (correctness bez odmów 0.96 → 0.85–0.87). Prawdopodobnie bierze pierwszy chunk
   o pasującym typie produktu, bo pytania często nie podają nazwy produktu (patrz E4.3).
-- `lost_in_middle_score` z pierwotnej definicji wynosi +0.157, ale tę wartość daje sam efekt pierwszeństwa. Dlatego
+- `lost_in_middle_score` z pierwotnej definicji wynosi +0.160, ale tę wartość daje sam efekt pierwszeństwa. Dlatego
   raportujemy oba efekty osobno.
-- Kontekst miał ok. 3.6K tokenów. Brak efektu końca może wynikać z krótkiego kontekstu albo z nowszego modelu.
+- **Pytania bez nazwy produktu.** Efekt skupia się w pytaniach, które nie podają nazwy własnej produktu (heurystyka
+  `question_features.has_proper_noun` z RQ3): 39 pytań, correctness 0.897 na pozycji 1 i 0.41–0.49 na pozostałych
+  (−41 do −49 pp, p_holm < 0.001), wobec 0.946 i 0.83–0.84 (−11 do −12 pp, p_holm < 0.001) dla 261 pytań z nazwą.
+  `q_0044` należy do grupy bez nazwy (pierwotnie 38 pytań).
+- **Analiza wrażliwości (299 vs 300 pytań).** Na pierwotnych 299 pytaniach: correctness 0.940 / 0.789 / 0.789 / 0.783 /
+  0.783, efekt pierwszeństwa +0.153, efekt końca −0.004, `lost_in_middle_score` +0.157. Wszystkie decyzje o istotności
+  (Holm, rodzina E4.2, metryki dodatkowe i podgrupy) są identyczne dla 299 i 300 pytań; wnioski się nie zmieniły.
+  Tabele: `results/supplement_2026-12/rq4_e42_*.{before,after}.csv`, oryginalne pliki:
+  `results/rq4_topk_llm/e4_2/archive/2026-12-30_q_0044/`.
+- Kontekst miał ok. 3.6K tokenów (cały prompt: średnio 3954 tokeny wejściowe). Brak efektu końca może wynikać z krótkiego kontekstu albo z nowszego modelu.
 
 ### E4.3 — Porównanie modeli LLM (k = 3)
 

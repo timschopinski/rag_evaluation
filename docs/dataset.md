@@ -10,16 +10,37 @@
 
 ---
 
-## Dlaczego ten dataset
+## Cel badawczy i scenariusz zastosowania
 
-| Kryterium | Ocena |
+**Cel badawczy.** Praca bada, jak strategie przetwarzania (chunking, embedding) i wyszukiwania (vector, BM25, hybrid,
+reranking, top-k) wpływają na jakość odpowiedzi systemu RAG, jego odporność na pytania spoza bazy i koszt. Korpus jest
+narzędziem do tego pomiaru; wnioski dotyczą konfiguracji RAG na danych tego typu, a nie samego zbioru Amazon.
+
+**Scenariusz biznesowy (założenie projektowe).** Asystent sklepu internetowego z elektroniką wielu marek, który odpowiada
+na pytania klientów wyłącznie na podstawie kart produktowych. Scenariusz zakłada, że:
+
+- jakość i kompletność kart jest nierówna (różni wystawcy, różne szablony, część kart bez opisu);
+- sklep ma tylko informacje z karty (tytuł, lista cech, opis, specyfikacja), a nie pełną dokumentację techniczną;
+- karty są krótkie: większość produktu mieści się w jednym lub dwóch fragmentach;
+- klienci pytają o funkcje i parametry konkretnych produktów i muszą dostać odpowiedź o właściwym produkcie spośród
+  wielu podobnych (np. dziesiątki etui na tablety);
+- gdy karta nie zawiera odpowiedzi, poprawnym zachowaniem jest odmowa, a nie odpowiedź z pamięci modelu (RQ5);
+- obowiązują ograniczenia kosztowe: liczy się koszt zapytania i indeksowania, a nie tylko jakość (RQ6).
+
+**Właściwości zbioru (fakty, sekcja *Charakterystyka korpusu*).** 800 kart elektroniki z Amazon Reviews 2023; 662 różne
+wartości pola `store`; 21 kategorii pierwszego poziomu, z przewagą akcesoriów komputerowych (46%); 47.6% kart bez sekcji
+opisu; mediana 452.5 tokena na kartę. Te właściwości pasują do założeń scenariusza (wiele marek, nierówna kompletność,
+krótkie karty), ale korpus **nie jest reprezentatywną próbą rynku ani asortymentu sklepu**: to pierwsze 800 produktów
+spełniających filtr w kolejności pliku źródłowego, z jednej kategorii Amazon i jednego okresu (do 2023 r.). Wyniki należy
+przenosić na inne sklepy ostrożnie, zwłaszcza na korpusy z dłuższą dokumentacją lub z pytaniami bez nazw produktów.
+
+| Kryterium (pierwotne uzasadnienie wyboru) | Ocena |
 |-----------|-------|
 | Gotowy korpus opisów produktów | ✅ title + features + description + details |
-| Realistyczny use case RAG | ✅ e-commerce product search |
 | Testowalność BM25 vs Vector | ✅ numery modeli + opisy semantyczne |
-| Skalowalność (można wybrać podzbiór) | ✅ filtrujemy do ~800 produktów |
-| OOD pytania (RQ5) | ✅ pytania o produkty z innej kategorii |
-| Dostępność | ✅ HuggingFace, bez rejestracji |
+| Skalowalność (można wybrać podzbiór) | ✅ 800 produktów |
+| OOD pytania (RQ5) | ✅ pytania spoza korpusu i podchwytliwe pytania o produkty z korpusu |
+| Dostępność | ✅ HuggingFace, bez rejestracji, licencja badawcza |
 
 ---
 
@@ -52,7 +73,7 @@ Każdy produkt w datasecie ma następujące pola:
 | `price` | string | Cena w USD | opcjonalnie |
 | `average_rating` | float | Średnia ocena (1.0–5.0) | — |
 | `rating_number` | int | Liczba ocen | — |
-| `store` | string | Nazwa sprzedawcy/marki | — |
+| `store` | string | Nazwa sklepu/marki, pod którą wystawiono ofertę (nie identyfikator sprzedawcy ani zweryfikowany producent) | — |
 | `parent_asin` | string | ID produktu (unikalny) | klucz w QA dataset |
 | `images` | list | Zdjęcia produktu | — |
 | `bought_together` | list | Produkty kupowane razem | — |
@@ -117,7 +138,7 @@ Connectivity: Bluetooth | Impedance: 48 Ohm | Battery Life: 30 hours
 
 ---
 
-## Dlaczego Electronics to idealny domain dla tej pracy
+## Dlaczego Electronics pasuje do tej pracy
 
 ### BM25 vs Vector — przykłady kto wygrywa
 
@@ -133,29 +154,143 @@ To sprawia, że RQ3 (Search Strategies) da wyjątkowo czytelne i dobrze umotywow
 
 ---
 
-## Planowany podzbiór (corpus tego projektu)
+## Charakterystyka korpusu
+
+Statystyki liczy `data/analyze_corpus.py` (wynik: `results/corpus/corpus_stats.json`, per produkt:
+`results/corpus/per_product.csv`); tokeny `tiktoken cl100k_base`, tak jak w chunkerze. Wykresy:
+`docs/build_corpus_figures.py` → `docs/img/korpus/` (PNG 300 DPI + SVG). Wszystkie liczby poniżej zostały policzone
+niezależnie od wcześniejszego audytu i sprawdzone z indeksem Qdrant (1128 punktów).
+
+### Wybór produktów
 
 | Parametr | Wartość |
 |---------|---------|
-| Kategoria | Electronics |
-| Liczba produktów | ~800 |
-| Minimalna długość opisu | ≥ 100 tokenów |
-| Minimum ocen | ≥ 50 (filtr jakości) |
-| Plik wyjściowy | `data/raw/electronics_products.jsonl` |
+| Źródło | `raw_meta_Electronics`, `McAuley-Lab/Amazon-Reviews-2023` |
+| Filtr | niepusty tytuł; niepusty opis **lub** lista cech; ≥ 50 ocen (`data/prepare_dataset.py`) |
+| Dobór | **pierwsze 800** produktów spełniających filtr, w kolejności pliku (nie losowanie) |
+| Plik | `data/raw/electronics_products.jsonl` |
 
-### Rozkład sub-kategorii (plan)
+Pierwotny plan (≥ 100 tokenów opisu, zadany rozkład podkategorii: 200 słuchawek, 200 laptopów itd.) nie został
+zrealizowany: nie ma filtra długości (najkrótsza karta ma 79 tokenów), a rozkład kategorii wynika z kolejności w pliku.
 
-| Sub-kategoria | Liczba produktów | Uzasadnienie |
-|---------------|-----------------|-------------|
-| Headphones & Earbuds | ~200 | Bogate opisy, porównywalne produkty |
-| Laptops & Computers | ~200 | Dużo spec technicznych → BM25 |
-| Smartphones | ~150 | Mix semantycznych i technicznych pytań |
-| Cameras | ~150 | Dobre dla pytań eksperckich |
-| Smart Home | ~100 | Pytania o kompatybilność → OOD edge cases |
+### Pola `store`, marka i producent
+
+| Pole | Karty z wartością | Unikalne wartości |
+|---|---|---|
+| `store` | 800 | 662 (661 po normalizacji wielkości liter i spacji) |
+| `Brand` w specyfikacji | 690 | 574 |
+| `Manufacturer` w specyfikacji | 735 | 645 |
+
+`store` to nazwa sklepu lub marki, pod którą wystawiono ofertę (np. „Amazon Renewed” — 15 produktów, „ASUS” — 7).
+Nie jest to identyfikator sprzedawcy ani zweryfikowany producent: tę samą markę mogą sprzedawać różne sklepy, a jeden
+sklep może mieć produkty wielu producentów. 586 wartości `store` występuje tylko raz. Liczba 662 mówi więc
+o różnorodności wystawców, a nie o liczbie sprzedawców ani producentów.
+
+### Kategorie
+
+21 kategorii pierwszego poziomu (`categories[1]`), 244 kategorie liściowe; 14 produktów nie ma hierarchii kategorii.
+Najliczniejsze: Computers & Accessories 369 (46.1%), Camera & Photo 90, Headphones, Earbuds & Accessories 83,
+Television & Video 52, Portable Audio & Video 33, Wearable Technology 30, Car & Vehicle Electronics 30.
+
+![Kategorie produktów](img/korpus/korpus-kategorie.png)
+
+*Rys. K5. Liczba produktów w 10 najliczniejszych kategoriach pierwszego poziomu; pozostałe 11 kategorii i produkty bez
+kategorii zsumowane.* Interpretacja: prawie połowa korpusu to akcesoria komputerowe (etui, kable, huby, klawiatury),
+czyli wiele podobnych produktów różniących się detalami. To utrudnia rozróżnianie produktów, gdy pytanie nie podaje nazwy
+(RQ4 E4.2), ale ułatwia retrieval, gdy ją podaje.
+
+### Kompletność kart
+
+Dokument to konkatenacja sekcji: tytuł, `Features:`, `Description:`, `Specifications:`.
+
+| Sekcja / kombinacja | Produkty | Odsetek |
+|---|---|---|
+| tytuł | 800 | 100% |
+| lista cech | 787 | 98.4% |
+| opis | 419 | 52.4% |
+| specyfikacja | 795 | 99.4% |
+| **brak opisu** | **381** | **47.6%** |
+| cechy + opis + specyfikacja (wszystkie sekcje) | 406 | 50.8% |
+| cechy + specyfikacja | 376 | 47.0% |
+| opis + specyfikacja | 13 | 1.6% |
+| tylko cechy | 5 | 0.6% |
+| cena podana | 537 | 67.1% |
+
+Opis bywa formalny: w 10 kartach powtarza tylko tytuł, w 65 ma mniej niż 50 tokenów. Lista cech ma zwykle 5 punktów
+(mediana 5, średnio 5.06, max 13).
+
+![Kompletność kart](img/korpus/korpus-kompletnosc-kart.png)
+
+*Rys. K3. Obecność sekcji karty (lewy panel) i ich kombinacje (prawy panel).* Interpretacja: prawie każda karta ma listę
+cech i specyfikację, ale tylko połowa ma opis słowny. Odpowiedzi na pytania o parametry pochodzą więc głównie z krótkich,
+punktowanych list, co sprzyja dopasowaniu leksykalnemu (BM25) i sprawia, że jedna karta to zwykle jeden lub dwa fragmenty.
+
+### Długość kart
+
+| Statystyka (tokeny na kartę) | Wartość |
+|---|---|
+| min / max | 79 / 2922 |
+| średnia / mediana | 500.56 / 452.5 |
+| odchylenie standardowe | 256.69 |
+| Q1 / Q3 | 342.75 / 598 |
+| p90 / p95 / p99 | 782.2 / 883.4 / 1370.56 |
+| łącznie | 400 451 |
+
+Średnia długość sekcji (tylko karty, które ją mają): cechy 207.2 (mediana 198), opis 221.8 (mediana 177),
+specyfikacja 135.3 (mediana 124).
+
+![Histogram długości kart](img/korpus/korpus-histogram-dlugosci.png)
+
+*Rys. K1. Rozkład długości kart produktowych (przedziały po 50 tokenów) ze średnią, medianą i granicami 256, 512 i 1024
+tokenów.* Interpretacja: rozkład jest prawoskośny; typowa karta ma 340–600 tokenów, a karty dłuższe niż 1024 tokeny to
+2.75% korpusu. Rozmiar 512 tokenów leży tuż nad medianą, więc dla większości produktów cała karta to jeden fragment.
+
+### Karta a fragmenty (chunking)
+
+| Rozmiar | Cała karta mieści się w limicie | Odsetek | Jeden fragment (z pominięciem końcówki < 20 tok.) |
+|---|---|---|---|
+| 128 | 7 | 0.9% | 2.1% |
+| 256 | 84 | 10.5% | 12.9% |
+| 512 | **477** | **59.6%** | **62.75% (502)** |
+| 1024 | 778 | 97.3% | 97.4% |
+
+Przy **fixed-512, overlap 0%** (konfiguracja bazowa od RQ1) korpus daje **1128** fragmentów (1.41 na produkt):
+
+| Fragmentów na produkt | 1 | 2 | 3 | 4 | 6 |
+|---|---|---|---|---|---|
+| Produkty | 502 | 277 | 16 | 3 | 2 |
+
+`FixedSizeChunker` pomija końcowy fragment krótszy niż 20 tokenów. Dotyczy to 27 produktów (pominięte 272 tokeny, 0.068%
+korpusu; końcówki 1–19 tokenów, średnio 10.1). U 25 z nich to jedyny powód, dla którego produkt ma jeden fragment
+(karty 513–531 tokenów). **477 i 502 to więc różne wielkości:** 477 kart mieści się w 512 tokenach w całości, 502
+produkty są reprezentowane jednym fragmentem. Wcześniejszy audyt podawał 4 produkty z 4 fragmentami i 1 z 6; poprawny
+rozkład (zgodny z indeksem) to 3 i 2 — tamte liczby nie sumowały się do 1128. Chunker i wyniki RQ1 nie zostały zmienione.
+
+![Odsetek kart w jednym fragmencie](img/korpus/korpus-jeden-fragment.png)
+
+*Rys. K2. Odsetek kart, które mieszczą się w całości w jednym fragmencie danego rozmiaru, oraz odsetek produktów
+reprezentowanych jednym fragmentem po pominięciu końcówki < 20 tokenów.* Interpretacja: przejście z 256 na 512 tokenów
+zmienia sytuację z „produkt dzielony na kilka części” na „produkt w jednym kawałku” dla większości korpusu; dalsze
+zwiększanie do 1024 dotyczy już głównie długiego ogona. To tłumaczy, dlaczego 256 było wyraźnie najgorsze w RQ1,
+a 512 i 1024 dawały podobną jakość odpowiedzi.
+
+![Fragmenty na produkt](img/korpus/korpus-fragmenty-na-produkt.png)
+
+*Rys. K4. Liczba fragmentów na produkt przy fixed-512 bez overlapu.* Interpretacja: 97% produktów to jeden lub dwa
+fragmenty, więc overlap i late chunking mają niewiele granic do naprawienia, a k = 3 zwykle obejmuje cały produkt
+źródłowy (RQ1, RQ4).
 
 ---
 
 ## QA Dataset — generowanie syntetyczne
+
+> **Stan faktyczny.** Poniższy opis to pierwotny plan. Zbiory faktycznie użyte w pracy: 300 pytań in-scope
+> wygenerowanych bezpośrednio przez `gpt-4o-mini` (`data/generate_qa_dataset.py`, bez RAGAS TestsetGenerator; wszystkie
+> typu `factual`) i 300 pytań OOD w pięciu typach (`data/generate_ood_dataset.py` + `data/supplement_ood_partial.py`;
+> 100 inna kategoria, 50 bliskie, 50 dalekie, 50 częściowe, 50 z fałszywym założeniem). Opis: `docs/PRZEWODNIK.md`
+> (rozdz. 5.2–5.3) i `docs/RQ5_robustness.md`. W zbiorach są dokładne powtórzenia pytań: 1 para in-scope (o dwa różne
+> produkty) i 4 pary w typie `other_category` (z pierwotnego `out_of_scope_qa.jsonl`); zostały zachowane dla
+> porównywalności wyników.
 
 Nie używamy gotowych QA par — **generujemy je syntetycznie** za pomocą RAGAS `TestsetGenerator`. To jest standardowe i akceptowalne podejście akademickie (stosowane w papierach 2024–2026).
 

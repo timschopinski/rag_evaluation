@@ -485,11 +485,11 @@
       "options": [
         "0.940",
         "0.889",
-        "0.783",
+        "0.780",
         "0.650"
       ],
       "answer": 2,
-      "explanation": "Tyle samo co w środku. Krzywa U przewidywałaby wzrost na końcu.",
+      "explanation": "Tyle samo co w środku (0.780 przy 300 pytaniach; 0.783 przy pierwotnych 299). Krzywa U przewidywałaby wzrost na końcu.",
       "sources": [
         {
           "label": "PRZEWODNIK §12"

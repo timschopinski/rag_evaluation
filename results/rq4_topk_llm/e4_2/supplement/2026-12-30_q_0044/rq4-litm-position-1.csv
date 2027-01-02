@@ -1,0 +1,6 @@
+question_id,precision@10,recall@10,mrr,ndcg@10,retrieval_latency_ms,top1_score,query_embedding_ms,dense_search_ms,generation_latency_ms,input_tokens,output_tokens,refusal,provider_refusal,answer,total_latency_ms,answer_relevance,faithfulness,answer_correctness
+q_0044,0.0,0.0,0.0,0.0,747.7867091074586,0.6239403,735.9924998600036,11.78570813499391,2645.2203749213368,4599,85,0.0,0.0,"The case is compatible with the following models:
+- iPad 9.7 Inch 2018 (6th Gen) - A1893/A1954
+- iPad 9.7 Inch 2017 (5th Gen) - A1822 & A1823
+- iPad Air 2 - A1566/A1567
+- iPad Air 1 - A1474/A1475",3393.0070840287954,0.7207853267972361,1.0,1.0

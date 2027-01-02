@@ -8,6 +8,11 @@ from shared.types import LLMResponse
 
 logger = logging.getLogger(__name__)
 
+# (requested alias, served snapshot, system fingerprint) of every call in this process. An
+# alias such as gpt-4o-mini can point to a newer snapshot later, which matters when a run
+# is supplemented weeks after the original one (results/*/supplement/)
+SERVED_MODELS: set[tuple[str, str, str | None]] = set()
+
 LLMModel = Literal[
     "gpt-4o-mini",
     "gpt-4o",
@@ -69,6 +74,7 @@ class LLMClient:
         )
         input_tokens = completion.usage.prompt_tokens
         output_tokens = completion.usage.completion_tokens
+        SERVED_MODELS.add((self.model, getattr(completion, "model", self.model), getattr(completion, "system_fingerprint", None)))
         return LLMResponse(
             text=completion.choices[0].message.content or "",
             input_tokens=input_tokens,
@@ -99,6 +105,7 @@ class LLMClient:
             logger.warning(f"[{self.model}] odmowa (stop_reason=refusal, kategoria={category})")
         input_tokens = message.usage.input_tokens
         output_tokens = message.usage.output_tokens
+        SERVED_MODELS.add((self.model, getattr(message, "model", self.model), None))
         # With thinking on, the first block is a thinking block, not the answer
         text = "".join(b.text for b in message.content if b.type == "text")
         return LLMResponse(

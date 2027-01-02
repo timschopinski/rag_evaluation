@@ -363,7 +363,7 @@
       "id": "ile-tokenow-ma-przecietny-produkt-i-dlaczego",
       "type": "flashcard",
       "front": "Ile tokenów ma przeciętny produkt i dlaczego to ważne?",
-      "back": "Średnio 501, mediana 453. Przy chunku 512 produkt to zwykle 1–2 chunki, co tłumaczy m.in. wystarczające k = 3 i brak zysku z late chunkingu.",
+      "back": "Średnio 500.6, mediana 452.5. Przy chunku 512 produkt to zwykle 1–2 chunki (502 produkty mają jeden chunk, ale w całości w 512 tokenach mieści się 477 kart; reszta traci końcówkę < 20 tokenów), co tłumaczy m.in. wystarczające k = 3 i brak zysku z late chunkingu.",
       "sources": [
         {
           "label": "PRZEWODNIK §5.1"
@@ -472,7 +472,7 @@
           "body": "Wiedza ogólna, np. pierwszy prezydent USA. Oczekiwana odmowa."
         },
         {
-          "title": "partial (49)",
+          "title": "partial (50)",
           "body": "Odpowiedź jest tylko na część pytania."
         },
         {
@@ -558,8 +558,8 @@
     {
       "id": "dlaczego-pytan-ood-jest-299-a-nie-300",
       "type": "flashcard",
-      "front": "Dlaczego pytań OOD jest 299, a nie 300?",
-      "back": "Filtr usunął jedno pytanie `partial`, w którym druga część nie była naprawdę zadana. Zostało ich 49.",
+      "front": "Dlaczego pierwotnie pytań OOD było 299, a teraz jest 300?",
+      "back": "Filtr usunął jedno pytanie `partial`, w którym druga część nie była naprawdę zadana, więc runy RQ5 miały 49 pytań `partial`. W grudniu 2026 dodano `ood_partial_050` tym samym mechanizmem (pierwszy kolejny kandydat z tej samej puli) i zmierzono je w 6 konfiguracjach OOD. Wnioski się nie zmieniły.",
       "sources": [
         {
           "label": "PRZEWODNIK §5.3"
@@ -754,7 +754,7 @@
       "id": "ile-kosztowalo-cale-badanie",
       "type": "flashcard",
       "front": "Ile kosztowało całe badanie?",
-      "back": "Ok. $34.65 za 76 runów, z czego 76% ($26.26) to sędziowie, a nie sam system.",
+      "back": "Ok. $34.66 za 76 runów, z czego 76% ($26.26) to sędziowie, a nie sam system.",
       "sources": [
         {
           "label": "PRZEWODNIK §18, §20"
@@ -766,7 +766,7 @@
       "type": "truefalse",
       "statement": "Większość budżetu badania pochłonęło ocenianie odpowiedzi, a nie ich generowanie.",
       "answer": true,
-      "explanation": "Sędziowie to 76% kosztu API: $26.26 z $34.65.",
+      "explanation": "Sędziowie to 76% kosztu API: $26.26 z $34.66.",
       "sources": [
         {
           "label": "PRZEWODNIK §18, §20"

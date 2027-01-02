@@ -1,0 +1,136 @@
+{
+  "rq5": {
+    "cost_usd": 0.0018899999999999998,
+    "measured_utc": "2026-12-30T16:00:47+00:00",
+    "served_models": [
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_0472e11061"
+      ],
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_41daf16d27"
+      ],
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_a6dca886f6"
+      ]
+    ],
+    "runs": {
+      "rq5-ood-vector": {
+        "cost_usd": 0.00026385,
+        "cost_generation_usd": 0.00011609999999999999,
+        "cost_eval_usd": 0.00014775,
+        "total_latency_ms": 5273.859707871452
+      },
+      "rq5-ood-bm25": {
+        "cost_usd": 0.00043664999999999996,
+        "cost_generation_usd": 0.00020249999999999996,
+        "cost_eval_usd": 0.00023415,
+        "total_latency_ms": 1319.171833107248
+      },
+      "rq5-ood-hybrid": {
+        "cost_usd": 0.00036224999999999994,
+        "cost_generation_usd": 0.00016529999999999998,
+        "cost_eval_usd": 0.00019695,
+        "total_latency_ms": 1891.37779106386
+      },
+      "rq5-ood-hybrid-rerank": {
+        "cost_usd": 0.0003033,
+        "cost_generation_usd": 0.00013515,
+        "cost_eval_usd": 0.00016815,
+        "total_latency_ms": 16998.104583937675
+      },
+      "rq5-prompt-no-refusal-ood": {
+        "cost_usd": 0.0002601,
+        "cost_generation_usd": 0.00011235,
+        "cost_eval_usd": 0.00014775,
+        "total_latency_ms": 1577.491125324741
+      },
+      "rq5-prompt-gate-ood": {
+        "cost_usd": 0.00026385,
+        "cost_generation_usd": 0.00011609999999999999,
+        "cost_eval_usd": 0.00014775,
+        "total_latency_ms": 1946.6410840395838
+      }
+    }
+  },
+  "rq4_e42": {
+    "cost_usd": 0.0113055,
+    "measured_utc": "2026-12-30T16:06:39+00:00",
+    "served_models": [
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_00c645802c"
+      ],
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_72d48c7ead"
+      ],
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_9e30fa7913"
+      ],
+      [
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
+        "fp_f4601ed0db"
+      ]
+    ],
+    "runs": {
+      "rq4-litm-position-1": {
+        "cost_usd": 0.00217605,
+        "cost_generation_usd": 0.00074085,
+        "cost_eval_usd": 0.0014352,
+        "total_latency_ms": 3393.0070840287954
+      },
+      "rq4-litm-position-3": {
+        "cost_usd": 0.0022683,
+        "cost_generation_usd": 0.0007456499999999999,
+        "cost_eval_usd": 0.00152265,
+        "total_latency_ms": 3767.968999920413
+      },
+      "rq4-litm-position-5": {
+        "cost_usd": 0.00228555,
+        "cost_generation_usd": 0.0007456499999999999,
+        "cost_eval_usd": 0.0015399,
+        "total_latency_ms": 2449.181584175676
+      },
+      "rq4-litm-position-8": {
+        "cost_usd": 0.0022881,
+        "cost_generation_usd": 0.0007456499999999999,
+        "cost_eval_usd": 0.00154245,
+        "total_latency_ms": 2307.1694169193506
+      },
+      "rq4-litm-position-10": {
+        "cost_usd": 0.0022875,
+        "cost_generation_usd": 0.0007456499999999999,
+        "cost_eval_usd": 0.00154185,
+        "total_latency_ms": 2095.305042108521
+      }
+    }
+  },
+  "ood_generation": {
+    "cost_usd": 0.00016035000000000002,
+    "served_models": [
+      [
+        "gpt-4o-mini-2024-07-18",
+        "fp_caa65510a9"
+      ]
+    ]
+  },
+  "rq5_total": {
+    "before": 2.4337084499999992,
+    "after": 2.435598449999999
+  },
+  "rq4_e42_total": {
+    "before": 2.6038497000000005,
+    "after": 2.6151552000000002
+  }
+}

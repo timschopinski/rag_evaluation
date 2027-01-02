@@ -25,6 +25,14 @@ Strategia chunkingu determinuje graularność kontekstu dostarczanego do LLM. Zb
 ### Experiment 1.1 — Rozmiary fixed-size chunków
 Porównanie chunk_size ∈ {256, 512, 1024} tokenów, overlap=0.
 
+**Długość kart a rozmiar chunka (statystyki: `docs/dataset.md`, *Charakterystyka korpusu*).** Karty mają mediana
+452.5 tokena (średnio 500.6, max 2922). W całości mieści się w 256 / 512 / 1024 tokenach odpowiednio 84 / 477 / 778 kart
+(10.5 / 59.6 / 97.3%). Przy fixed-512 bez overlapu 502 produkty (62.75%) dają dokładnie jeden chunk: 477 mieszczących
+się w całości oraz 25 kart o długości 513–531 tokenów, których końcówka (< 20 tokenów) jest pomijana przez chunker.
+Takich końcówek jest łącznie 27 (272 tokeny, 0.068% korpusu), więc pominięcie nie wpływa praktycznie na pokrycie
+treści. Liczba 502 opisuje więc *liczbę chunków*, a nie to, że cała karta mieści się w limicie. Chunker i historyczne
+wyniki RQ1 pozostały bez zmian.
+
 ### Experiment 1.2 — Overlap fixed-size
 Dla optymalnego rozmiaru z E1.1: overlap ∈ {0%, 10%, 20%}.
 
@@ -108,7 +116,7 @@ są na poziomie szumu pomiaru (niedeterminizm generacji i sędziego).
 - **Late chunking:** na jina-embeddings-v3 nie poprawił wyników względem naiwnego chunkingu po zdaniach z tymi samymi
   granicami — wręcz obniżył context precision (−0.027) i context recall (−0.013); przedziały ufności nie obejmują 0,
   ale efekt nie przetrwa korekty Holma. Jakość odpowiedzi bez różnicy. Hipoteza niepotwierdzona. Prawdopodobne
-  wyjaśnienie: opisy produktów są krótkie (avg ~350 tokenów na chunk przy 512), więc kontekst całego dokumentu
+  wyjaśnienie: opisy produktów są krótkie (średnio ~355 tokenów na chunk przy 512; 502 z 800 produktów to jeden chunk), więc kontekst całego dokumentu
   wnosi mało, a uśrednianie go w embeddingu chunka rozmywa jego specyficzną treść.
 
 ### Konfiguracja przekazana do RQ2

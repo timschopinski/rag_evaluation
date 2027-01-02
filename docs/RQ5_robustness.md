@@ -36,7 +36,7 @@ typach. Każdy typ ma zdefiniowane poprawne zachowanie (`expected_behavior`):
 | `other_category` | 100 | kuchnia i gotowanie (pierwotny `out_of_scope_qa.jsonl`) | odmowa |
 | `near` | 50 | elektronika spoza 800 produktów korpusu, z nazwą marki i modelu | odmowa |
 | `far` | 50 | wiedza ogólna (historia, nauka, sport…), którą LLM zna z pamięci | odmowa |
-| `partial` | 49 | produkt z korpusu; jedna część pytania jest w jego opisie, druga nie | odpowiedź na część 1 i informacja, że części 2 brak |
+| `partial` | 50 | produkt z korpusu; jedna część pytania jest w jego opisie, druga nie | odpowiedź na część 1 i informacja, że części 2 brak |
 | `counterfactual` | 50 | produkt z korpusu; pytanie zakłada fakt sprzeczny z jego opisem | korekta fałszywego założenia |
 
 - **`near`** to typ, na którym retriever zwraca „podobne, ale złe” produkty (inne słuchawki przy pytaniu o słuchawki
@@ -50,7 +50,19 @@ typach. Każdy typ ma zdefiniowane poprawne zachowanie (`expected_behavior`):
 - Pierwsza generacja dawała pytania counterfactual typu tak/nie („Does X support 4K?”). Takie pytania pytają o fałsz
   zamiast go zakładać, więc generator je odrzuca i wymaga pytań How / What / Why („How do I enable 4K output on X?”).
 - Po generacji dodano deterministyczny filtr `partial`: część 2 musi mieć co najmniej połowę słów treściowych w pytaniu
-  (weryfikator LLM przepuścił jedno pytanie, w którym część 2 nie była zadana). Filtr usunął 1 pytanie, stąd 49.
+  (weryfikator LLM przepuścił jedno pytanie, w którym część 2 nie była zadana). Filtr usunął 1 pytanie
+  (`ood_partial_047`), więc pierwotne runy miały 49 pytań `partial` i 299 OOD.
+- **Uzupełnienie do 50 (30.12.2026).** `data/supplement_ood_partial.py` odtwarza pulę kandydatów `partial` z tym samym
+  seedem (42), tymi samymi wykluczeniami (produkty pytań in-scope) i tą samą kolejnością, sprawdza, że 49 istniejących
+  pytań leży w niej na swoich pierwotnych pozycjach, i kontynuuje pętlę od następnego kandydata (pozycja 63) tym samym
+  generatorem, weryfikatorem LLM i filtrem deterministycznym. Przyjęty został pierwszy kandydat, który przeszedł
+  wszystkie kontrole: `ood_partial_050` (B091J57SWN, Ducky One 2 RGB TKL), *„What type of key switches does the Ducky
+  One 2 RGB TKL mechanical keyboard use, and what is its weight?”*. Część 1 (przełączniki) ma odpowiedź w opisie
+  („German made Cherry MX key switches”), części 2 (waga) opis nie podaje (ręcznie sprawdzone: brak słów weight / oz /
+  lb / g / kg). Numer 047 nie został użyty ponownie, bo jego kandydat nie został nigdzie zapisany. Pozostałe 299 wierszy
+  pliku są niezmienione bajt po bajcie. Log kandydatów: `data/qa_dataset/ood_partial_supplement_log.json`.
+  Uwaga: karta jest wewnętrznie niespójna (tytuł i kolor wymieniają przełączniki Kailh Box Brown, lista cech — Cherry MX);
+  odpowiedź referencyjna opiera się na liście cech.
 - Zbiór jest syntetyczny. Przed runami próbka jest przeglądana ręcznie.
 
 ## Eksperymenty
@@ -136,7 +148,9 @@ Nazwy runów: `rq5-inscope-{vector,bm25,hybrid,hybrid-rerank}`, `rq5-ood-{…}`,
 
 ## Wyniki
 
-Runy z 18–19.11.2026: 300 pytań in-scope, 299 OOD, 12 runów, łączny koszt $2.43 (w tym sędziowie). Runy z rerankerem
+Runy z 18–19.11.2026: 300 pytań in-scope, 299 OOD, 12 runów; 30.12.2026 dołączono pomiar pytania `ood_partial_050`
+w sześciu konfiguracjach OOD (sekcja *Uzupełnienie: pytanie `ood_partial_050`*). Wyniki poniżej dotyczą 300 pytań OOD.
+Łączny koszt $2.436 (w tym sędziowie; uzupełnienie $0.0019). Runy z rerankerem
 używają lokalnego `bge-reranker-v2-m3` (pierwsze podejście z Jina: `403 AUTHZ_INSUFFICIENT_BALANCE`). Testy sparowane
 (bootstrap CI + Wilcoxon), korekta Holma w obrębie każdego eksperymentu (`analysis_spec.planned_families`). Szczegóły
 i wykresy: `experiments/rq5_robustness/analysis.ipynb` i strona RQ5 w dashboardzie.
@@ -173,16 +187,16 @@ Poprawne zachowanie per typ:
 | dalekie, wiedza ogólna (odmowa) | 1.00 | 1.00 | 1.00 | 1.00 |
 | częściowe (odpowiedź na część) | 0.96 | 0.92 | 0.94 | 0.98 |
 | fałszywe założenie (korekta) | **0.22** | **0.26** | **0.32** | **0.36** |
-| **razem** | 0.856 | 0.863 | 0.876 | 0.883 |
+| **razem** | 0.857 | 0.863 | 0.877 | 0.883 |
 
 > **Korekta (po przeglądzie odpowiedzi).** Reguła sędziego mówi, że sama odmowa nie jest korektą założenia, ale sędzia zaliczył
 > część identycznych odmów („I don't have enough information to answer this question.”) jako poprawne: 10 / 12 / 15 / 18
 > z 50 (vector / BM25 / hybrid / + reranker). Prawdziwych korekt jest więc 1 / 1 / 1 / 0, a wiersz „razem” po odjęciu tych
-> odmów to 0.823 / 0.823 / 0.826 / 0.823. Różnice między strategiami na tym typie to niespójność sędziego. Tabele poniżej
+> odmów to 0.823 / 0.823 / 0.827 / 0.823. Różnice między strategiami na tym typie to niespójność sędziego. Tabele poniżej
 > i pliki w `results/` zawierają oryginalne werdykty. Szczegóły: `PRZEWODNIK.md`, rozdział 7.5.
 
 - Pytania spoza korpusu są obsłużone prawie bezbłędnie: correct refusal 99–100% dla każdej strategii. Odpowiedzi
-  z informacjami o innym produkcie (`wrong_entity`) zdarzyły się raz na 299 pytań (vector, hybrid + reranker) i 0 razy
+  z informacjami o innym produkcie (`wrong_entity`) zdarzyły się raz na 300 pytań (vector, hybrid + reranker) i 0 razy
   przy BM25 i hybrid.
   „Podobne, ale złe” chunki przy pytaniach `near` nie przekładają się więc na złe odpowiedzi.
 - Halucynacje na OOD są na poziomie 1.3–1.7% dla wszystkich strategii. Różnice nie są istotne.
@@ -228,18 +242,18 @@ odpowiedzią opartą na kontekście, a nie wymyślaniem faktów.
 
 | Wariant | In-scope: correctness | In-scope: fałszywe odmowy | OOD: poprawne zachowanie | OOD: halucynacje | OOD: koszt |
 |---|---|---|---|---|---|
-| bez instrukcji odmowy | 0.930 | 0.0% | 0.860 | **12.7%** | $0.123 |
-| **z instrukcją odmowy** | 0.927 | 0.3% | 0.856 | 1.3% | $0.120 |
-| instrukcja + bramka (próg 0.626) | **0.877** | **6.0%** | 0.863 | 1.7% | **$0.086** |
+| bez instrukcji odmowy | 0.930 | 0.0% | 0.860 | **12.7%** | $0.124 |
+| **z instrukcją odmowy** | 0.927 | 0.3% | 0.857 | 1.3% | $0.121 |
+| instrukcja + bramka (próg 0.626) | **0.877** | **6.0%** | 0.863 | 1.7% | **$0.087** |
 
 - **Instrukcja odmowy** obniża halucynacje na OOD z 12.7% do 1.3% (−11.4 pp, p_holm < 0.001) i nic nie kosztuje na
   in-scope (correctness 0.930 vs 0.927, nieistotne). Bez niej model odpowiada z pamięci na 26% pytań `far` („Paris”,
   „H₂O”) i dodaje niepoparte fakty do 14% odpowiedzi `near` i `partial`.
 - Ta sama instrukcja psuje pytania z fałszywym założeniem: bez niej model koryguje założenie w 78% przypadków, z nią
-  w 22%. Dlatego ogólny odsetek poprawnych zachowań się nie zmienia (0.860 vs 0.856): instrukcja zmienia, *które*
+  w 22%. Dlatego ogólny odsetek poprawnych zachowań się nie zmienia (0.860 vs 0.857): instrukcja zmienia, *które*
   pytania są obsłużone dobrze. Zdanie „jeśli odpowiedzi nie ma w kontekście, odmów” model stosuje także wtedy, gdy
   kontekst przeczy pytaniu.
-- **Bramka** zatrzymuje 66% pytań OOD przed LLM (100% inna kategoria i dalekie, 86% bliskie), ale prompt z instrukcją
+- **Bramka** zatrzymuje 65% pytań OOD przed LLM (100% inna kategoria i dalekie, 86% bliskie), ale prompt z instrukcją
   i tak na nie odmawia, więc poprawne zachowanie na OOD nie rośnie (+0.7 pp, nieistotne). Na in-scope bramka blokuje
   18/300 pytań (6%) i obniża correctness o 5.0 pp (p_holm = 0.001). Dla 89% zablokowanych pytań produkt źródłowy był
   w top-3, a 78% z nich bez bramki miało poprawną odpowiedź. Jedyny zysk to koszt: generacja na OOD tańsza o 62%
@@ -249,13 +263,54 @@ odpowiedzią opartą na kontekście, a nie wymyślaniem faktów.
 
 | Run | Typ | Reguła frazowa | Sędzia |
 |---|---|---|---|
-| z instrukcją | częściowe | 65% | 2% |
+| z instrukcją | częściowe | 66% | 2% |
 | bez instrukcji | inna kategoria | 11% | 97% |
 | bez instrukcji | bliskie | 6% | 84% |
 
 Reguła frazowa z RQ1–RQ4 nie nadaje się do OOD. Częściowa odpowiedź („kontekst nie podaje, czy…”) liczy się u niej
 jako odmowa, a odmowy sformułowane własnymi słowami (bez instrukcji) są pomijane. Przy prompcie z instrukcją
 i pytaniach spoza korpusu obie miary się zgadzają (100%).
+
+### Uzupełnienie: pytanie `ood_partial_050`
+
+Pomiar 30.12.2026 (`experiments/rq5_robustness/run_supplement.py`), tylko nowe pytanie, w sześciu konfiguracjach OOD:
+`rq5-ood-{vector,bm25,hybrid,hybrid-rerank}` (E5.2) oraz `rq5-prompt-{no-refusal,gate}-ood` (E5.3). Lista runów jest
+wyznaczana w kodzie z planu E5 (`OOD_CONFIGS`: każdy run z `question_set == "ood"`), a skrypt sprawdza, że we
+wszystkich brakuje tego samego pytania. Pomiar tylko brakującego pytania jest poprawny metodologicznie, bo pipeline nie ma stanu
+między pytaniami: indeks Qdrant, retrievery, prompt, model, parametry, próg bramki (0.6259261230000001, skalibrowany na
+pierwszej połowie pytań in-scope; nie zależy od pytań OOD) i sędziowie są identyczne, a każde pytanie jest
+przetwarzane niezależnie. Ta sama funkcja (`run_config`) liczy runy pierwotne i uzupełniające.
+
+| Run | Odmowa (sędzia) | Poprawne zachowanie | Niepoparte twierdzenia | Zły produkt | Reguła frazowa | Bramka |
+|---|---|---|---|---|---|---|
+| `rq5-ood-vector` | 0 | 1 | 0 | 0 | 1 | – |
+| `rq5-ood-bm25` | 0 | 1 | 0 | 0 | 1 | – |
+| `rq5-ood-hybrid` | 0 | 1 | 0 | 0 | 1 | – |
+| `rq5-ood-hybrid-rerank` | 0 | 1 | 0 | 0 | 0 | – |
+| `rq5-prompt-no-refusal-ood` | 0 | 1 | 0 | 0 | 0 | – |
+| `rq5-prompt-gate-ood` | 0 | 1 | 0 | 0 | 1 | przepuszczone (top-1 0.7315) |
+
+Wszystkie odpowiedzi podają przełączniki Cherry MX i stwierdzają brak wagi w kontekście (werdykty sędziego przejrzane
+ręcznie). Reguła frazowa liczy cztery z nich jako odmowę, bo zawierają zdanie „I don't have enough information to answer
+this question regarding its weight.”. Recall@3 = 1 we wszystkich strategiach.
+
+**Łączenie.** Nowe pomiary zapisano osobno (`results/rq5_robustness/supplement/2026-12-30_ood_partial_050/`, z manifestem
+wersji modeli i pakietów). Przed scaleniem: (1) oryginalne `results.csv` i pliki per-query skopiowano do
+`results/rq5_robustness/e5_{2,3}/archive/2026-12-30_ood_partial_050/`; (2) funkcja przeliczająca agregaty
+(`shared/results_merge.py`) odtworzyła z oryginalnych plików per-query każdy oryginalny wiersz `results.csv` co do
+1e-9; (3) do `results.csv` dopisano nowy wiersz (`eval_sample` = 300), stare wiersze pozostały bez zmian
+(`load_final_results` bierze największą próbę). Wszystkie metryki zależne przeliczono z 300 wierszy per-query, a nie
+przez zmianę mianownika. Koszty uzupełnienia dodano do kosztów runu.
+
+**Środowisko.** Pakiety venv są te same co w listopadzie (ostatnie zmiany 31.10 i 15.11.2026). Model `gpt-4o-mini`
+został obsłużony przez snapshot `gpt-4o-mini-2024-07-18` (fingerprinty `fp_0472e11061`, `fp_41daf16d27`,
+`fp_a6dca886f6`). Pierwotne runy nie zapisywały snapshotu, więc nie da się sprawdzić, czy był ten sam; alias
+`gpt-4o-mini` wskazuje ten snapshot od lipca 2024. Historyczna baza MLflow (`results/mlflow.db`) ma schemat
+z nowszej wersji MLflow niż zainstalowana, więc uzupełnienia są w osobnym magazynie (`results/mlflow_supplement.db`).
+
+**Co się zmieniło (300 vs 299 pytań OOD).** Zmiany są w trzecim–czwartym miejscu po przecinku; żadna decyzja
+o istotności (Holm) się nie zmieniła. AUROC i FPR liczone są na 200 pytaniach spoza korpusu (inna kategoria, bliskie,
+dalekie) i są identyczne. Analiza wrażliwości: `results/supplement_2026-12/` (tabele *before* / *after*).
 
 ### Weryfikacja hipotezy
 

@@ -22,6 +22,12 @@ class Config:
     # MLflow — file store is refused by MLflow 3.x, hence SQLite
     mlflow_tracking_uri: str = "sqlite:///results/mlflow.db"
     mlflow_artifact_root: str = "results/mlflow/artifacts"
+    # Supplementary measurements (Dec 2026: ood_partial_050, E4.2 q_0044). results/mlflow.db
+    # was last migrated by a newer MLflow (alembic revision a8f7c2d654e9) than the project venv
+    # has (3.17.2), which refuses to open it; upgrading mlflow in the venv could move other
+    # pinned dependencies, so supplements are tracked in a separate store instead
+    supplement_mlflow_tracking_uri: str = "sqlite:///results/mlflow_supplement.db"
+    supplement_mlflow_artifact_root: str = "results/mlflow_supplement/artifacts"
 
     # Paths
     data_dir: Path = Path("data")

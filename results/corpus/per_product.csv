@@ -1,0 +1,801 @@
+id,tokens,title_tokens,features_tokens,description_tokens,specifications_tokens,has_title,has_features,has_description,has_specifications,description_repeats_title,n_features,chunks_512,dropped_tail_tokens,store,brand,manufacturer,category_l1,category_leaf,category_depth,has_price
+B07SM135LS,398,57,189,0,148,True,True,False,True,False,5,1,0,Digi-Tatoo,Digi-Tatoo,Digi-Tatoo,Computers & Accessories,Decals,5,True
+B089CNGZCW,358,44,292,0,17,True,True,False,True,False,5,1,0,NotoCity,,NotoCity,Wearable Technology,"Clips, Arm & Wristbands",3,True
+B004E2Z88O,133,8,27,41,49,True,True,True,True,False,3,1,0,Verizon,,Verizon,Computers & Accessories,Micro SD Cards,5,True
+B07BJ7ZZL7,430,44,112,152,115,True,True,True,True,False,5,1,0,QGHXO,,QGHXO,Wearable Technology,Arm & Wristband Accessories,3,True
+B00R6R82HS,224,27,49,50,91,True,True,True,True,False,5,1,0,Westlake Market,,Westlake Market,Car & Vehicle Electronics,Fish Finders & Depth Finders,4,True
+B07PXWYLQX,351,44,208,0,94,True,True,False,True,False,5,1,0,NANW,,NANW,Wearable Technology,Arm & Wristband Accessories,3,False
+B00ABEQ6TY,277,31,109,19,110,True,True,True,True,False,3,1,0,eForCity,eForCity,eForCity,Computers & Accessories,Cases,5,False
+B07Y6K1PRB,505,29,243,130,95,True,True,True,True,False,5,1,0,Fire Stone,Fire Stone,Fire Stone,Computers & Accessories,Data Storage,3,True
+B07Y6MRH7G,434,35,283,0,111,True,True,False,True,False,5,1,0,KEiiD,KEiiD,KEiiD Electronics,Computers & Accessories,Computer Speakers,5,False
+B0BPLX8B2K,540,41,235,107,149,True,True,True,True,False,5,2,0,Affoto,Affoto,Affoto,Computers & Accessories,Decals,5,True
+B07M9421GV,610,21,280,0,304,True,True,False,True,False,5,2,0,Street Guardian,Street Guardian,,Car & Vehicle Electronics,On-Dash Cameras,5,False
+B0822SL7JX,527,40,250,127,102,True,True,True,True,False,5,1,15,May Chen,May Chen,May Chen,Computers & Accessories,Hard Shell Cases,5,True
+B06XJHRP5G,295,19,75,107,87,True,True,True,True,False,4,1,0,MXditect,MXditect,MXditect,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B09M7TH3YC,786,54,478,0,248,True,True,False,True,False,7,2,0,Wenlaty,Wenlaty,Wenlaty,Computers & Accessories,Cases,5,True
+B07VJXK7BV,279,23,137,0,115,True,True,False,True,False,3,1,0,ARES VISION,ARES VISION,Ares Technology Group,Security & Surveillance,Surveillance Housing & Mounting Brackets,4,True
+B0BSQL7M51,673,54,171,239,201,True,True,True,True,False,5,2,0,PNY,PNY,PNY,Computers & Accessories,Micro SD Cards,5,True
+B08K2T4JFQ,545,25,269,113,131,True,True,True,True,False,5,2,0,Amazon Renewed,JBL,JBL,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B07C4YHF4L,393,48,116,134,89,True,True,True,True,False,5,1,0,AVIMABASICS,,AvimaBasics,"Headphones, Earbuds & Accessories",Earpads,3,True
+B07MVKYVVL,438,41,76,239,75,True,True,True,True,False,4,1,0,Tricon,,Tricon,"Headphones, Earbuds & Accessories",Earpads,3,True
+B0821M984B,266,16,114,16,111,True,True,True,True,True,5,1,0,Tenkful,Tenkful,Tenkful,Accessories & Supplies,Floor Cord Covers,4,True
+B09K67QXKT,458,48,305,0,100,True,True,False,True,False,5,1,0,Gsoemon,Gsoemon,Gsoemon,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B08GFTPQ5B,620,60,438,0,117,True,True,False,True,False,5,2,0,iCasso,ICasso,iCasso,Computers & Accessories,Hard Shell Cases,5,True
+B00OLZFM9Y,196,36,35,17,99,True,True,True,True,False,3,1,0,UIHY,UIHY,UIHY,Computers & Accessories,USB Cables,6,False
+B086W46TYP,314,43,151,0,115,True,True,False,True,False,5,1,0,SUPCASE,SUPCASE,SUPCASE,Computers & Accessories,Cases,5,True
+B0746NTYYD,316,46,103,45,113,True,True,True,True,True,5,1,0,Toshiba,Toshiba,Toshiba,Home Audio,Sound Bars,4,False
+B094JGVY16,569,56,406,0,102,True,True,False,True,False,5,2,0,BENTOBEN,BENTOBEN,BENTOBEN,Computers & Accessories,Cases,5,False
+B07DYJR44S,1033,20,326,613,67,True,True,True,True,False,6,2,9,dealcase,,dealcase,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B07YFFFPCZ,383,37,217,0,125,True,True,False,True,False,5,1,0,XIAOXI,XIAOXI,XIAOXI,Accessories & Supplies,Cable Straps,4,False
+B0C5XLH1HM,379,37,234,0,103,True,True,False,True,False,5,1,0,CoBak,CoBak,CoBak,eBook Readers & Accessories,Covers,3,True
+B073XD76GT,535,31,168,211,118,True,True,True,True,False,5,2,0,ACdream,ACdream,ACdream,Computers & Accessories,Cases,5,False
+B087V6XHNV,449,49,261,0,133,True,True,False,True,False,5,1,0,Plugable,Plugable,Plugable,Computers & Accessories,DVI-HDMI Adapters,5,True
+B00SK8LK1W,619,15,43,403,150,True,True,True,True,False,5,2,0,Adafruit,Adafruit,Adafruit,Computers & Accessories,USB Cables,6,True
+B08XQ8PS2J,587,36,183,236,125,True,True,True,True,False,5,2,0,XLL,XLL,XLL,Camera & Photo,Backgrounds,5,True
+B098ZFMY25,425,27,310,0,84,True,True,False,True,False,5,1,0,Aruba a Hewlett Packard Enterprise company,,Aruba a Hewlett Packard Enterprise company,Computers & Accessories,Wireless Access Points,4,True
+B00JX3Q28Y,442,27,207,0,203,True,True,False,True,False,5,1,0,Plugable,Plugable,Plugable,Computers & Accessories,KVM Switches,5,False
+B06XKRXLDR,784,47,199,181,351,True,True,True,True,False,5,2,0,KHOMO,KHOMO,Onix Electronics LLC,Computers & Accessories,Cases,5,True
+B0C1Q7DP2X,490,56,322,0,107,True,True,False,True,False,5,1,0,TRUE CABLE,TRUE CABLE,trueCABLE,Computers & Accessories,Cat 6 Cables,7,True
+B07GXM524L,917,55,263,499,92,True,True,True,True,False,5,2,0,Cookk,Cookk,Cookk,Computers & Accessories,Cases,5,True
+B0C3VJHW5Z,1000,42,377,430,143,True,True,True,True,False,5,2,0,BORIYUAN,BORIYUAN,Boriyuan,Computers & Accessories,Keyboard Cases,5,True
+B06Y99HVQ2,323,52,166,0,100,True,True,False,True,False,5,1,0,TBMax,TBMax,TBMax,Computers & Accessories,Cat 6 Cables,7,False
+B0BXKWKH5Z,351,34,204,0,108,True,True,False,True,False,5,1,0,Kinmac,Kinmac,Kinmac,Computers & Accessories,Sleeves,5,True
+B071JM6J36,567,37,231,143,148,True,True,True,True,False,5,2,0,Digittrade,Digittrade,Digittrade GmbH,Computers & Accessories,Sleeves,5,False
+B093GWXVC4,651,53,220,286,84,True,True,True,True,False,5,2,0,MonsDirect,MonsDirect,MonsDirect,Computers & Accessories,Cases,5,True
+B08254WPLJ,378,25,121,117,109,True,True,True,True,False,4,1,0,MMOBIEL,MMOBIEL,MMOBIEL,"Headphones, Earbuds & Accessories",Earpads,3,True
+B00XHY9YTE,466,18,96,232,111,True,True,True,True,False,10,1,0,Metra,,Axxess,Car & Vehicle Electronics,Radio Wiring Harnesses,5,True
+B074ZYJWPV,708,38,424,177,61,True,True,True,True,False,5,2,0,Tiehnom,,Tiehnom,"Headphones, Earbuds & Accessories",Earpads,3,False
+B08JPQVWGP,401,46,242,0,109,True,True,False,True,False,5,1,0,LENRUE,LENRUE,LENRUE,Computers & Accessories,Stands,4,False
+B000AQ8OFC,268,17,20,73,150,True,True,True,True,False,2,1,0,Power Acoustik,Power Acoustik,POWER ACOUSTIK,Car & Vehicle Electronics,Coaxial Speakers,6,True
+B01M14761Y,543,48,121,243,125,True,True,True,True,False,5,2,0,CoolBELL,CoolBELL,CoolBELL,Computers & Accessories,Sleeves,5,False
+B09WV945TZ,442,33,329,0,75,True,True,False,True,False,5,1,0,LOVEVOOK,LOVEVOOK,,Computers & Accessories,Backpacks,5,True
+B0B7WT4RZK,1081,59,420,0,597,True,True,False,True,False,5,3,0,Aiminu,Aiminu,Aiminu,Computers & Accessories,Lightning Cables,6,True
+B01N1TCT1Z,532,27,118,279,101,True,True,True,True,False,5,2,0,AK,,AK,Wearable Technology,Arm & Wristband Accessories,3,True
+B0067HY1EQ,519,30,21,332,128,True,True,True,True,False,4,1,7,Tiffen,Tiffen,Tiffen,Camera & Photo,Filter Sets,5,True
+B008GYKN68,772,85,95,464,119,True,True,True,True,False,5,2,0,Kastar,Kastar,Kastar,Camera & Photo,Camera & Photo,2,True
+B00K0LAPDQ,672,55,219,308,83,True,True,True,True,False,5,2,0,Pyle,Pyle,Pyle,Car & Vehicle Electronics,Component Subwoofers,6,True
+B01MZA1AB2,338,19,47,38,225,True,True,True,True,False,4,1,0,Intel,Intel,Intel,Computers & Accessories,Network Cards,5,True
+B07FHXH3S7,690,26,111,452,93,True,True,True,True,False,4,2,0,Sony,Sony,,Television & Video,LED & LCD TVs,4,False
+B08GQ2VHQ6,308,72,107,0,125,True,True,False,True,False,1,1,0,Lightdow,Lightdow,ZLY Tech,Camera & Photo,Accessory Kits,5,True
+B07WZT643Q,997,74,390,0,528,True,True,False,True,False,5,2,0,IFEART,IFEART,Shenzhen Mazepower Technology Ltd.,Computers & Accessories,Chargers & Adapters,4,True
+B00AZOIG9I,484,36,162,144,133,True,True,True,True,False,5,1,0,BM Premium,BM Premium,BM Premium,Camera & Photo,Camera Batteries,6,True
+B07G5TWZXK,526,26,59,323,111,True,True,True,True,False,3,1,14,Samyang,Samyang,Samyang,Camera & Photo,SLR Camera Lenses,5,True
+B09X983942,509,43,254,0,207,True,True,False,True,False,5,1,0,Macally,Macally,Mace Group Inc / Macally Peripherals,Computers & Accessories,Keyboards,5,True
+B00X4UDG36,787,78,290,307,104,True,True,True,True,False,5,2,0,Amcrest,Amcrest,Amcrest,Security & Surveillance,Surveillance Video Recorders,4,False
+B08BCB52MR,449,36,174,66,165,True,True,True,True,False,5,1,0,RUBANG,RUBANG,BUUG,Computers & Accessories,Decals,5,True
+B087NHW5FZ,218,30,92,0,90,True,True,False,True,False,5,1,0,GearFend,GearFend,GearFend,Camera & Photo,Cleaning Kits,5,True
+B09H2Z9MFL,508,76,302,0,125,True,True,False,True,False,5,1,0,Alapmk,Alapmk,shengsheng-USAstore,Computers & Accessories,"Bags, Cases & Sleeves",4,True
+B07Y8T5GTV,405,32,131,81,154,True,True,True,True,False,5,1,0,AIUNIT,,AIUNIT,Wearable Technology,Arm & Wristband Accessories,3,True
+B09D7Z71S3,294,43,204,0,42,True,True,False,True,False,5,1,0,OCEBEEC,,OCEBEEC,Wearable Technology,Arm & Wristband Accessories,3,False
+B08QJDMRHH,696,55,493,0,144,True,True,False,True,False,5,2,0,GWCASE,GWCASE,GWCASE,Computers & Accessories,USB Cables,6,False
+B01HME9RX2,547,34,345,0,164,True,True,False,True,False,6,2,0,Dexpt,Dexpt,Dexpt,Computers & Accessories,Chargers & Adapters,4,True
+B07CQ2C22B,360,47,141,64,100,True,True,True,True,False,5,1,0,Cavor,Cavor,Cavor,Computers & Accessories,Cases,5,False
+B00A493CNY,742,56,284,256,139,True,True,True,True,False,5,2,0,StarTech,,StarTech.com,Computers & Accessories,DVI,6,True
+B07M67FJDB,434,32,133,124,138,True,True,True,True,False,5,1,0,CaseBot,CaseBot,Fintie,eBook Readers & Accessories,Covers,3,True
+B010B0W1DW,231,37,48,0,140,True,True,False,True,False,4,1,0,TOPSKY,TOPSKY,TOPSKY(TM),Computers & Accessories,Cases,5,False
+B07ZZ595TG,267,31,154,0,77,True,True,False,True,False,5,1,0,Aproca,Aproca,,Camera & Photo,Camera Cases,4,True
+B01DLNTUYY,348,33,39,95,173,True,True,True,True,False,5,1,0,lcd4laptop,Lcd4laptop,lcd4laptop,Computers & Accessories,Replacement Screens,4,True
+B08JYXM5XD,788,45,247,367,122,True,True,True,True,False,5,2,0,meiyasy,Meiyasy,meiyasy,"Headphones, Earbuds & Accessories",Cases,3,True
+B0993H9FLR,860,64,281,385,123,True,True,True,True,False,5,2,0,SHREBORN,SHREBORN,SHREBORN,Computers & Accessories,Cases,5,True
+B07T9GCD14,186,17,28,2,131,True,True,True,True,False,5,1,0,Amazon Renewed,JBL,JBL,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B0B9JTJK7W,697,55,232,295,108,True,True,True,True,False,5,2,0,valkit,valkit,Valkit,Computers & Accessories,Cases,5,True
+B00JYFN9YG,224,20,44,44,109,True,True,True,True,False,5,1,0,ICE,ICE,ICE,Camera & Photo,Neutral Density Filters,5,True
+B0C559BCG4,318,55,83,48,124,True,True,True,True,False,5,1,0,Arlo,Arlo,Arlo,Security & Surveillance,Surveillance Housing & Mounting Brackets,4,True
+B008X9Z528,716,24,85,552,48,True,True,True,True,False,4,2,0,Belkin,,Belkin Inc.,Computers & Accessories,Cases,5,False
+B0B7JQWK1Q,555,57,410,0,84,True,True,False,True,False,5,2,0,byojia,Byojia,byojia,Computers & Accessories,Lightning Cables,6,True
+B0957L597Y,832,31,410,311,73,True,True,True,True,False,5,2,0,Arrontop,Arrontop,,Computers & Accessories,Backpacks,5,False
+B00Y0M32IG,177,11,0,8,152,True,False,True,True,True,0,1,0,Belkin,Belkin,Belkin Components,Computers & Accessories,Cooling Pads,5,False
+B099RB31ML,425,46,303,0,71,True,True,False,True,False,5,1,0,POHNUI,,POHNUI,Wearable Technology,Arm & Wristband Accessories,3,True
+B09TS8MB1T,388,57,187,0,139,True,True,False,True,False,5,1,0,Supveco,Supveco,Supveco,Computers & Accessories,Cases,5,True
+B07XHT7GM4,625,38,248,210,122,True,True,True,True,False,5,2,0,BLLQ,BLLQ,BLLQ,"Headphones, Earbuds & Accessories",Earpads,3,True
+B07FZ21VWY,677,61,192,316,101,True,True,True,True,False,5,2,0,Dteck,Dteck,Dteck,Computers & Accessories,Cases,5,True
+B08LF36XD2,167,48,58,0,56,True,True,False,True,False,5,1,0,Youkamoo,Youkamoo,Youkamoo,"Headphones, Earbuds & Accessories",Extension Cords,3,True
+B07GJV8JQ4,441,33,97,144,159,True,True,True,True,False,5,1,0,FormMount,FormMount,F3 Cycling,"GPS, Finders & Accessories",Vehicle Mounts,4,True
+B01N4IEZ67,946,64,376,320,179,True,True,True,True,False,5,2,0,LZCT,LZCT,LZCT,Television & Video,HDMI Cables,5,True
+B07VRPLCYM,421,54,241,0,122,True,True,False,True,False,5,1,0,Thankscase,Thankscase,Thankscase,Computers & Accessories,Cases,5,False
+B00XIT6C20,302,40,109,82,62,True,True,True,True,False,7,1,0,AXXESS,AXXESS,,Car & Vehicle Electronics,Radio Wiring Harnesses,5,True
+B000XUVOMA,244,13,35,73,114,True,True,True,True,False,5,1,0,Plantronics,Plantronics,Poly (Plantronics + Polycom),Computers & Accessories,Computer Headsets,5,False
+B00F361KLO,373,26,109,78,152,True,True,True,True,False,5,1,0,InvisibleShield,InvisibleShield,InvisibleShield,Computers & Accessories,Screen Protectors,4,False
+B081XKSMVS,429,60,260,0,104,True,True,False,True,False,5,1,0,Cunliwaa,Cunliwaa,FOPATI,Computers & Accessories,Sleeves,5,False
+B001T9NVK2,1722,28,86,1171,431,True,True,True,True,False,5,4,0,Canon,Canon,,Camera & Photo,Point & Shoot Digital Cameras,4,False
+B0187WUBU6,410,26,66,216,93,True,True,True,True,False,3,1,0,S.M.S.L,,SMSL,Home Audio,Amplifiers,5,False
+B08JZ5CFWZ,567,31,418,0,113,True,True,False,True,False,5,2,0,Lubardy,Lubardy,Lubardy,Computers & Accessories,Briefcases,5,True
+B000HHHP7C,135,6,12,32,76,True,True,True,True,False,1,1,0,K-Byte,,Kbyte,Security & Surveillance,Biometrics,3,True
+B01LX0VI1G,521,19,145,172,179,True,True,True,True,False,5,1,9,FiiO,FiiO,Fiio,Portable Audio & Video,MP3 & MP4 Players,3,False
+B08NTFX9BN,294,39,125,0,124,True,True,False,True,False,5,1,0,Freewell,FREEWELL,Freewell,Camera & Photo,Neutral Density Filters,5,False
+B07TB2C8QS,373,45,151,0,172,True,True,False,True,False,5,1,0,Apevia,Apevia,Apevia Corp,Computers & Accessories,Computer Cases,5,True
+B07Q1JN792,913,31,178,532,165,True,True,True,True,False,5,2,0,C&E,C&E,eDragon Inc.,Television & Video,HDMI Cables,5,True
+B07XFQGPCG,398,22,242,0,128,True,True,False,True,False,5,1,0,Rockford Fosgate,Rockford Fosgate,Rockford Fosgate,Car & Vehicle Electronics,Multichannel Amplifiers,6,True
+B07VLDQMV3,552,49,152,258,85,True,True,True,True,False,5,2,0,Tan QY,Tan QY,Tan QY,Computers & Accessories,USB Cables,6,True
+B08TW5XVYC,573,42,369,0,158,True,True,False,True,False,5,2,0,ESGAMING,ESGAMING,ESGAMING,Computers & Accessories,Stands,4,False
+B08Q6WKZ94,616,41,297,130,139,True,True,True,True,False,5,2,0,Bang & Olufsen,Bang & Olufsen,Bang & Olufsen,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B07H8QWTPH,454,19,78,121,228,True,True,True,True,False,1,1,0,Amazon Renewed,Apple,,Computers & Accessories,Tablets,4,True
+B07ZKDBY8J,464,31,264,0,164,True,True,False,True,False,5,1,0,XOSS,XOSS,Wantacme,"GPS, Finders & Accessories",Cycling GPS Units,4,False
+B08HCXS2L5,526,43,349,0,128,True,True,False,True,False,8,1,14,LOVEVOOK,LOVEVOOK,LOOK,Computers & Accessories,Backpacks,5,True
+B06XRK72GK,697,39,169,406,75,True,True,True,True,False,5,2,0,Ivation,Ivation,Ivation,Computers & Accessories,Anti-Glare & Privacy Filters,5,False
+B07XXNJX9C,610,35,432,0,139,True,True,False,True,False,5,2,0,WisFox,WisFox,WISFOX,Computers & Accessories,Keyboard & Mouse Combos,5,False
+B003Y2PK92,275,22,48,116,80,True,True,True,True,False,4,1,0,Fotodiox,,Fotodiox Inc.,Camera & Photo,Lens Caps,5,True
+B077BNJHVJ,668,42,118,213,288,True,True,True,True,False,5,2,0,ASUS,ASUS,,Computers & Accessories,Traditional Laptops,5,True
+B08X2DCF2B,412,32,114,152,106,True,True,True,True,False,5,1,0,Verbatim,Verbatim,DandH Home,Computers & Accessories,CD-R,5,True
+B07SVJXFV8,676,47,162,321,140,True,True,True,True,False,5,2,0,SAMSUNG,SAMSUNG,Samsung,Wearable Technology,Smartwatches,3,False
+B0963SZP12,510,42,348,0,115,True,True,False,True,False,5,1,0,SONRU,SONRU,SONRU,Car & Vehicle Electronics,Bluetooth Car Kits,5,False
+B00L9F3MVY,175,27,62,0,80,True,True,False,True,False,5,1,0,MagMod,,MagModÂ®,Camera & Photo,Diffusers,5,False
+B08LPNPFC4,240,34,110,0,91,True,True,False,True,False,5,1,0,Kate,Kate,Kate,Camera & Photo,Backgrounds,5,True
+B071YJFTV4,449,53,304,0,87,True,True,False,True,False,5,1,0,Hseok,Hseok,Hseok,Computers & Accessories,Sleeves,5,True
+B0B8CY1MJ4,687,56,490,0,136,True,True,False,True,False,5,2,0,SIMOLIO,SIMOLIO,Simolio,"Headphones, Earbuds & Accessories",Over-Ear Headphones,4,True
+B0B6S3PLNR,254,37,84,30,94,True,True,True,True,False,5,1,0,Wirenest,Wirenest,Wirenest,Computers & Accessories,Serial Cables,6,True
+B07PS6M97W,687,54,165,379,81,True,True,True,True,False,5,2,0,TENINYU,TENINYU,TENINYU INC.,Home Audio,Stereo Jack Cables,5,True
+B0915C35CH,639,57,472,0,106,True,True,False,True,False,5,2,0,H HIFIHEAR,H HIFIHEAR,H HIFIHEAR,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B07WWX18K5,597,49,223,194,125,True,True,True,True,False,5,2,0,erjigo,Erjigo,"Shenzhen Yuanze Electronic Co., Ltd","Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B08RJDB78J,1102,103,330,461,201,True,True,True,True,False,5,3,0,SKTU,SKTU,BST CAR,"GPS, Finders & Accessories",Screen Protector Foils,4,True
+B0BVLBJNF3,414,40,199,0,169,True,True,False,True,False,5,1,0,KEANBOLL,KEANBOLL,KEANBOLL,Computers & Accessories,Decals,5,True
+B016XL20UM,457,47,149,121,132,True,True,True,True,False,5,1,0,icolor,icolor,iColor,Computers & Accessories,Sleeves,5,True
+B07LBPWW3D,447,55,256,0,131,True,True,False,True,False,5,1,0,Suplik,Suplik,Suplik,Computers & Accessories,Cases,5,True
+B07CRQDTKM,517,52,338,0,121,True,True,False,True,False,5,1,5,ProCase,ProCase,ProCase,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B0BP7FT28L,383,16,260,0,103,True,True,False,True,False,5,1,0,AZMKIMI,AZMKIMI,AZMKIMI,Television & Video,Remote Controls,4,True
+B0BZY82YDR,247,47,99,0,96,True,True,False,True,False,5,1,0,CableCreation,CableCreation,CableCreation,Television & Video,HDMI Cables,5,True
+B07WVHLQTK,481,45,348,0,83,True,True,False,True,False,5,1,0,GMYLE,GMYLE,GMYLE,"Headphones, Earbuds & Accessories",Cases,3,True
+B0949F55S3,346,43,199,0,100,True,True,False,True,False,5,1,0,Moydolo,Moydolo,Moydolo,"Headphones, Earbuds & Accessories",Cases,3,True
+B0B852M28H,639,57,453,0,124,True,True,False,True,False,5,2,0,DETUOSI,DETUOSI,DETUOSI,Computers & Accessories,Cases,5,True
+B000I7VWKC,229,21,43,41,116,True,True,True,True,False,5,1,0,Dayton Audio,Dayton Audio,Dayton Audio,Home Audio,Satellite Speakers,4,True
+B07VP4PJ16,419,77,0,78,258,True,False,True,True,False,0,1,0,Lenovo,Lenovo,,(brak),(brak),0,True
+B00XISYQ06,336,11,44,35,239,True,True,True,True,False,4,1,0,Garmin,Garmin,Garmin,Car & Vehicle Electronics,Marine GPS Accessories,4,True
+B098NX26X2,471,30,305,0,131,True,True,False,True,False,5,1,0,VIIVY VIYIV,VIIVY VIYIV,VIIVY VIYIV,"GPS, Finders & Accessories",Item Finders,3,True
+B078YMYB9P,477,57,268,0,148,True,True,False,True,False,5,1,0,RICHEN,RICHEN,RICHEN,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B07RWDZ3HG,301,19,32,97,145,True,True,True,True,False,4,1,0,SilverStone Technology,SilverStone Technology,Silverstone,Computers & Accessories,Case Fans,6,True
+B078GTQQF9,430,49,104,166,103,True,True,True,True,False,5,1,0,Asng,Asng,Asng,Computers & Accessories,Cases,5,True
+B09SJ9192T,805,46,301,266,184,True,True,True,True,False,7,2,0,SAMSUNG,SAMSUNG,Samsung,Computers & Accessories,Monitors,3,True
+B09S9WMFQJ,486,65,275,0,141,True,True,False,True,False,5,1,0,DTTO,DTTO,DTTO,Computers & Accessories,Cases,5,True
+B00YW49ZJC,873,45,175,581,64,True,True,True,True,False,5,2,0,Seismic Audio,,,Home Audio,Speaker Repair,5,True
+B092891PY2,258,27,164,0,62,True,True,False,True,False,5,1,0,Baosha,,,Computers & Accessories,Backpacks,5,True
+B00EYBD9IQ,312,18,95,49,142,True,True,True,True,False,5,1,0,Soundfreaq,Soundfreaq,Soundfreaq,Portable Audio & Video,Portable Speakers & Docks,3,False
+B013DUOJV4,264,22,64,68,101,True,True,True,True,False,5,1,0,yueton,,yueton,"Household Batteries, Chargers & Accessories",Battery Holders,3,True
+B0952X8NBY,591,56,437,0,93,True,True,False,True,False,5,2,0,Desview,Desview,Desview,Camera & Photo,Teleprompters,5,True
+B06XSVW6GN,674,34,144,346,144,True,True,True,True,False,5,2,0,mCover,MCover,"iPearl Inc, USA",Computers & Accessories,"Bags, Cases & Sleeves",4,True
+B071ZBK244,130,9,48,0,67,True,True,False,True,False,5,1,0,JanSport,,JanSport,Computers & Accessories,Backpacks,5,False
+B08R5VXZBB,187,32,5,18,123,True,True,True,True,False,1,1,0,Adorox,Adorox,Adorox,Computers & Accessories,Monitor Stands,5,True
+B07K89WHJH,799,35,263,168,325,True,True,True,True,False,9,2,0,Google,Google,,Computers & Accessories,Tablets,4,True
+B07HCWJBSR,79,12,64,0,0,True,True,False,False,False,3,1,0,Apple,,,(brak),(brak),0,False
+B0742FH9TH,394,34,179,54,120,True,True,True,True,False,5,1,0,DestinationVinyl,DestinationVinyl,DestinationVinyl,Computers & Accessories,Skins & Decals,4,False
+B017GZTD2W,285,26,105,17,129,True,True,True,True,False,5,1,0,FeiyuTech,FeiyuTech,Feiyu Tech,Camera & Photo,Professional Video Accessories,4,False
+B0BGGCQ7QC,293,57,118,0,112,True,True,False,True,False,5,1,0,TEAMGROUP,TEAMGROUP,TEAMGROUP,Computers & Accessories,Micro SD Cards,5,True
+B07N5LN8CD,297,21,54,31,183,True,True,True,True,False,4,1,0,HOSA,HOSA,Hosa,Television & Video,RCA,5,False
+B093D3GTYP,403,43,251,0,105,True,True,False,True,False,5,1,0,Panutto,Panutto,Panutto,"Headphones, Earbuds & Accessories",Cases,3,False
+B00NAAW3SE,154,19,69,0,61,True,True,False,True,False,6,1,0,Berchirly,,,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B075388HVJ,387,49,194,0,139,True,True,False,True,False,5,1,0,Elegant Choise,Elegant Choise,EC™,Computers & Accessories,Cases,5,False
+B07VJLHW8V,619,37,123,344,107,True,True,True,True,False,5,2,0,THE CIMPLE CO,THE CIMPLE CO,THE CIMPLE CO,Home Audio,Connectors & Adapters,4,True
+B08CZHRS6L,824,46,322,297,152,True,True,True,True,False,5,2,0,Vention,VENTION,Vention,Television & Video,RCA,5,True
+B081JM7D75,334,44,119,43,119,True,True,True,True,False,5,1,0,Gylint,Gylint,Gylint,eBook Readers & Accessories,Covers,3,True
+B00CXOMGGW,390,21,79,78,203,True,True,True,True,False,8,1,0,MSI,MSI,MSI Computer,Computers & Accessories,Motherboards,5,True
+B08135DYZR,1370,54,345,570,394,True,True,True,True,False,5,3,0,AGVEE,AGVEE,AGVEE,Computers & Accessories,USB Cables,6,False
+B09V8DW4FF,481,39,343,0,94,True,True,False,True,False,5,1,0,Sanus,Sanus,SANUS,Accessories & Supplies,Speaker Mounts,4,True
+B000RNS2UA,1370,25,72,1161,104,True,True,True,True,False,4,3,0,Infinity,Infinity,Harman Kardon,Car & Vehicle Electronics,Amplifiers,5,False
+B003M5Z90Q,925,73,673,0,173,True,True,False,True,False,5,2,0,PWR+,PWR+,PWR+,Computers & Accessories,Chargers & Adapters,4,True
+B07MVNDJYW,288,23,97,9,151,True,True,True,True,False,5,1,0,Amazon Renewed,Klipsch,Klipsch,Computers & Accessories,Computer Speakers,5,False
+B088FSDX6B,394,56,193,0,141,True,True,False,True,False,5,1,0,imComor,ImComor,imComor,Computers & Accessories,Keyboard Skins,6,True
+B07PG5ZD9H,561,22,484,0,50,True,True,False,True,False,8,2,0,ProEtrade,,ProEtrade,Computers & Accessories,Backpacks,5,False
+B01LR1ZVNG,341,39,147,0,149,True,True,False,True,False,5,1,0,BRIDGECOM SYSTEMS,BridgeCom Systems,BridgeCom Systems,Portable Audio & Video,MP3 & MP4 Player Accessories,3,True
+B00L1S5HGW,598,19,34,450,88,True,True,True,True,False,3,2,0,Decibullz,Decibullz,Decibullz LLC,"Headphones, Earbuds & Accessories",Headphones & Earbuds,3,False
+B08HQCLFTX,92,27,0,10,50,True,False,True,True,False,0,1,0,De-Walt Original,,Dewalt,(brak),(brak),0,True
+B00H4J5B9U,335,34,200,0,96,True,True,False,True,False,5,1,0,Plugable,,Plugable,Computers & Accessories,HDMI-to-VGA Adapters,5,True
+B075S8H5LY,517,19,73,250,169,True,True,True,True,False,5,1,5,Fujifilm,Fujifilm,42101100,Camera & Photo,Instant Cameras,5,False
+B00OT7HSBO,287,25,163,0,93,True,True,False,True,False,5,1,0,EBL,EBL,EBL,"Household Batteries, Chargers & Accessories",Battery Chargers,3,True
+B0BKFX6FWW,393,24,241,0,122,True,True,False,True,False,10,1,0,mafiti,Mafiti,mafiti,Computers & Accessories,Keyboard & Mouse Combos,5,True
+B0B1M29CMT,565,55,413,0,93,True,True,False,True,False,6,2,0,Witzon,,Witzon,Wearable Technology,Replacement Bands,4,True
+B07MBDWZ31,319,23,82,48,158,True,True,True,True,False,5,1,0,PIONEER,PIONEER,Pioneer,Car & Vehicle Electronics,Mono Amplifiers,6,False
+B079ZNCN64,513,49,299,0,160,True,True,False,True,False,5,1,1,JLab,JLab,JLab Audio,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B07BRL5N2X,683,41,209,266,160,True,True,True,True,False,5,2,0,Postta,Postta,Postta,Television & Video,HDMI Cables,5,True
+B07WHCF5X7,218,23,55,0,135,True,True,False,True,False,5,1,0,KS K-STORM,KS K-STORM,KS K-STORM,Portable Audio & Video,Headsets & Microphones,5,True
+B08Y8FSTMT,367,58,199,0,106,True,True,False,True,False,5,1,0,Anker,Anker,Anker,Accessories & Supplies,Power Strips,4,False
+B08CC5VP3D,307,45,130,0,126,True,True,False,True,False,5,1,0,SXDOOL,SXDOOL,SXDOOL,Computers & Accessories,Case Fans,6,True
+B09DCFC9HM,336,50,162,0,120,True,True,False,True,False,5,1,0,KECC,KECC,KECC,Computers & Accessories,Hard Shell Cases,5,True
+B0BWM2ZWQP,549,48,349,0,147,True,True,False,True,False,5,2,0,Esky,Esky,Esky,Portable Audio & Video,Weather Radios,4,False
+B09PSK629S,423,45,165,0,207,True,True,False,True,False,5,1,0,KABLE KONTROL,KABLE KONTROL,Duraline,Accessories & Supplies,Cable Ties,4,True
+B0B5Y4FVYY,590,35,169,267,111,True,True,True,True,False,5,2,0,RedSkyPower,RedSkyPower,RedSkyPower,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B07NW764SS,250,11,67,0,166,True,True,False,True,False,5,1,0,Flexson,Flexson,Flexson,Television & Video,TV Wall & Ceiling Mounts,5,True
+B00EEF8HKW,516,15,71,325,97,True,True,True,True,False,5,1,4,Coloud,Coloud,Coloud,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B009UNGWG4,283,11,33,62,169,True,True,True,True,False,4,1,0,Plantronics,Plantronics,Plantronics,"Headphones, Earbuds & Accessories",Earpads,3,False
+B07C655VGH,569,42,128,257,134,True,True,True,True,False,4,2,0,MPD Digital,MPD Digital,Kimberly Distribution LLC dba MPD Digital - US,Computers & Accessories,Gender Changers,5,True
+B077XLGT5H,720,16,193,263,241,True,True,True,True,False,5,2,0,Amazon Renewed,Garmin,Garmin,"GPS, Finders & Accessories",Running GPS Units,4,True
+B0776TH62T,655,38,212,261,136,True,True,True,True,False,5,2,0,RUBAN,RUBAN,RUBAN,Computers & Accessories,Cases,5,True
+B08TLRTWYR,339,34,189,0,111,True,True,False,True,False,5,1,0,Mocsicka,Mocsicka,Mocsicka,Camera & Photo,Backgrounds,5,True
+B082VTTP7L,387,24,79,38,239,True,True,True,True,False,5,1,0,Pro-Ject,Pro-Ject,Pro-Ject Audio Systems,Home Audio,Turntables,4,True
+B00USEZ7W4,279,20,97,22,132,True,True,True,True,False,6,1,0,SEIKI,SEIKI,,Television & Video,LED & LCD TVs,4,False
+B08NVRF2QL,404,52,222,0,126,True,True,False,True,False,5,1,0,BEFORE,BEFORE,FOEVER LLC,Television & Video,TV Antennas,5,True
+B01JMD8CE6,316,22,138,50,99,True,True,True,True,False,8,1,0,Novoflex,Novoflex,Novoflex,Camera & Photo,Adapters & Converters,5,True
+B09WZSDM22,333,60,107,63,96,True,True,True,True,False,5,1,0,SUPCASE,SUPCASE,SUPCASE,Computers & Accessories,Hard Shell Cases,5,True
+B08BCTB6HF,440,48,144,116,125,True,True,True,True,False,5,1,0,BINGFU,BINGFU,Bingfu,Television & Video,Radio Antennas,5,True
+B07PQFHXPF,935,72,269,252,335,True,True,True,True,False,5,2,0,HP,HP,,Computers & Accessories,2 in 1 Laptops,5,False
+B07582Z8CD,439,51,224,0,160,True,True,False,True,False,5,1,0,Cables Direct Online,Cables Direct Online,Cable Direct Online,Television & Video,Coaxial Cables,5,True
+B07CVSXMZJ,282,26,127,0,125,True,True,False,True,False,5,1,0,Aenllosi,Aenllosi,Anellosi,Camera & Photo,Camera & Photo,2,True
+B01LDAUB2W,170,23,43,0,98,True,True,False,True,False,5,1,0,Synergy Digital,Synergy Digital,Synergy Digital,Computers & Accessories,SD Cards,5,True
+B07FLQL253,645,83,450,0,107,True,True,False,True,False,5,2,0,Alapmk,Alapmk,shengsheng-USAstore,Computers & Accessories,Sleeves,5,True
+B01MZFKIOY,351,25,87,58,174,True,True,True,True,False,5,1,0,LG,LG,,Television & Video,LED & LCD TVs,4,False
+B092HNJNDW,294,34,163,0,93,True,True,False,True,False,5,1,0,WOEIEOW,WOEIEOW,WOEIEOW,Camera & Photo,Backgrounds,5,False
+B0BNVR5WRR,646,52,470,0,120,True,True,False,True,False,6,2,0,TaIYanG,TaiYang,TaIYanG,Computers & Accessories,Cases,5,True
+B0BWYJJLSF,574,41,439,0,90,True,True,False,True,False,5,2,0,EDJO,EDJO,EDJO,Computers & Accessories,Keyboard & Mouse Combos,5,True
+B076DKFYF9,534,55,33,73,365,True,True,True,True,False,4,2,0,Amazon Renewed,Dell,,Computers & Accessories,Traditional Laptops,5,True
+B07RJKWQCT,229,33,105,0,85,True,True,False,True,False,5,1,0,Meffort Inc,,Meffort Inc,Computers & Accessories,Skins & Decals,4,True
+B0C65FBHHL,614,52,382,52,120,True,True,True,True,True,5,2,0,Fujimoto Dengyo,Fujimoto Dengyo,Fujimoto Dengyo,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B01E69G40U,426,43,194,0,185,True,True,False,True,False,5,1,0,gofanco,gofanco,"gofanco, LLC",Computers & Accessories,Lightning Cables,6,True
+B075WKS4D8,926,23,243,536,116,True,True,True,True,False,6,2,0,Ultimate Ears,Ultimate Ears,Logitech,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B08JLW25Q3,510,42,313,0,150,True,True,False,True,False,5,1,0,FDUCE,FDUCE,,Computers & Accessories,Computer Microphones,5,False
+B096FWZTMD,470,63,296,0,107,True,True,False,True,False,5,1,0,BATYUE,BATYUE,BATYUE,Computers & Accessories,Cases,5,True
+B00L7O2AGA,459,77,109,176,88,True,True,True,True,False,5,1,0,Mudder,Mudder,Mudder,Camera & Photo,Remote Controls,4,False
+B08L72SL1F,386,45,134,126,72,True,True,True,True,False,5,1,0,Temlock,,,Home Audio,Turntables,4,True
+B00B7UOILY,272,16,70,60,118,True,True,True,True,False,5,1,0,iFrogz,iFrogz,iFrogz,"Headphones, Earbuds & Accessories",Headphones & Earbuds,3,True
+B0C36PD19N,444,45,169,0,225,True,True,False,True,False,5,1,0,UNAWUDOH,UNAWUDOH,DongGuan Simer Electronics Co LTD,Computers & Accessories,Chargers & Adapters,4,True
+B000LJ5B8Q,360,13,73,139,127,True,True,True,True,False,4,1,0,Linksys,Linksys,Linksys,Computers & Accessories,Powerline Network Adapters,5,False
+B0845ML6WD,470,43,205,74,141,True,True,True,True,False,7,1,0,Sony,Sony,Sony,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B0189XZ0KY,344,40,302,0,0,True,True,False,False,False,10,1,0,Amazon Renewed,,,(brak),(brak),0,False
+B08B1WQY3D,368,28,92,0,242,True,True,False,True,False,5,1,0,Patriot Memory,Patriot Memory,Patriot Memory,Computers & Accessories,Internal Solid State Drives,4,True
+B095LCZKVR,549,65,155,89,232,True,True,True,True,False,6,2,0,ASUS,ASUS,ASUS,Computers & Accessories,Monitors,3,False
+B00AB0YYJM,147,9,9,9,111,True,True,True,True,False,1,1,0,Microsoft,Microsoft,Microsof,Computers & Accessories,Internal Power Supplies,5,False
+B0B97BKQJV,313,45,158,0,105,True,True,False,True,False,5,1,0,Thinlerain,Thinlerain,Thinlerain,Computers & Accessories,Monitors,3,True
+B00B22NUZC,206,13,31,30,125,True,True,True,True,False,1,1,0,Garmin,,Garmin,Wearable Technology,Replacement Bands,4,True
+B091HP8YCB,470,60,301,0,104,True,True,False,True,False,5,1,0,Fintie,Fintie,FINTIE,Computers & Accessories,Cases,5,True
+B00DI3K5MY,489,30,70,232,150,True,True,True,True,False,5,1,0,V7,V7,Vandalia Press,Computers & Accessories,Cat 5e Cables,7,False
+B07RQLDZS2,321,51,55,66,140,True,True,True,True,False,5,1,0,ABBREE,ABBREE,ABBREE,Car & Vehicle Electronics,Antennas,5,True
+B07JYX2XFY,502,33,385,0,80,True,True,False,True,False,5,1,0,Sherpani,,SHERPANI,Computers & Accessories,Backpacks,5,True
+B07QF4W8L9,216,18,177,0,17,True,True,False,True,False,4,1,0,ASURION,,ASURION,Electronics Warranties,Electronics Warranties,2,True
+B094CWR957,644,53,444,0,142,True,True,False,True,False,5,2,0,SoundPEATS,SoundPEATS,SoundPEATS,Wearable Technology,Glasses,3,False
+B0756TDJ9R,442,36,153,135,109,True,True,True,True,False,5,1,0,FUERAN,,FUERAN,Computers & Accessories,HDMI-to-VGA Adapters,5,True
+B089NYGBCK,643,28,229,215,164,True,True,True,True,False,5,2,0,Incholl,Incholl,Incholl,Computers & Accessories,Skins & Decals,4,True
+B08FCY7NSH,104,9,8,7,74,True,True,True,True,False,1,1,0,Bytes,Bytes,tzumi,Computers & Accessories,USB Cables,6,False
+B09MTXVMH2,280,42,46,0,186,True,True,False,True,False,5,1,0,Shot Scope Technologies,Shot Scope Technologies,Shot Scope Technologies,"GPS, Finders & Accessories",Golf Course GPS Units,4,True
+B07QFCJNR3,440,36,255,0,145,True,True,False,True,False,5,1,0,elago,Elago,elago,"Headphones, Earbuds & Accessories",Cases,3,True
+B084MD3MBZ,990,40,348,485,109,True,True,True,True,False,5,2,0,AOFOTO,AOFOTO,AOFOTO,Camera & Photo,Backgrounds,5,True
+B0BHNCHF3H,645,35,283,169,150,True,True,True,True,False,5,2,0,Polk Audio,Polk Audio,Polk Audio,Home Audio,Outdoor Speakers,4,True
+B07TXNDZHZ,129,14,13,0,96,True,True,False,True,False,1,1,0,FiiO,,FiiO,"Headphones, Earbuds & Accessories",Amplifiers,3,True
+B01G6R3VEM,125,8,0,5,106,True,False,True,True,False,0,1,0,iGreely,IGreely,iGreely,Television & Video,Video Converters,4,False
+B08Y5C187B,569,28,233,194,107,True,True,True,True,False,5,2,0,Elook,Elook,Elook Direct,Portable Audio & Video,Cassette Player Adapters,4,True
+B08B59F6WT,833,45,298,371,111,True,True,True,True,False,5,2,0,jvomk,Jvomk,Macbook pro 16 inch 2019 A2141,Computers & Accessories,Hard Shell Cases,5,False
+B08LN5LK85,347,23,138,22,156,True,True,True,True,False,5,1,0,Nicpower,Nicpower,Nicpower,Computers & Accessories,Chargers & Adapters,4,True
+B08D8YCYP5,378,59,223,0,92,True,True,False,True,False,5,1,0,MARINAVIDA,MARINAVIDA,MARINAVIDA,Computers & Accessories,Cases,5,False
+B07BM9DS5S,384,57,143,0,178,True,True,False,True,False,5,1,0,Aurum Cables,AURUM CABLES,Aurum Cables,Television & Video,HDMI Cables,5,True
+B005MYEEVA,413,9,49,252,97,True,True,True,True,False,4,1,0,Gear4,Gear4,Gear4,Computers & Accessories,Computer Speakers,5,False
+B08ZYX4D4K,435,35,106,92,194,True,True,True,True,False,5,1,0,Corsair,Corsair,Corsair,Computers & Accessories,Memory,5,True
+B0BCVGZJN6,555,62,392,0,96,True,True,False,True,False,5,2,0,enablink,Enablink,"Shenzhen Youxuan Electronics Technology Co.,Ltd.",Computers & Accessories,USB Cables,6,True
+B01N6BOWFJ,891,56,301,228,298,True,True,True,True,False,5,2,0,ASUS,ASUS,,Computers & Accessories,Traditional Laptops,5,True
+B09NVVSGKK,389,32,238,0,114,True,True,False,True,False,6,1,0,K&F Concept,K&F Concept,Shenzhen Zhuoer Photograph,Camera & Photo,Skylight & UV Filters,5,True
+B001M97PJM,531,65,320,0,141,True,True,False,True,False,5,1,19,Mount-It!,Mount-It!,Mount-It!,Television & Video,TV Wall & Ceiling Mounts,5,True
+B096NCPQC2,313,9,9,149,137,True,True,True,True,False,1,1,0,Sony,Sony,Sony,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B09S6THZJ1,613,37,344,0,227,True,True,False,True,False,5,2,0,GrandPad,GrandPad,,Computers & Accessories,Tablets,4,True
+B07PMBBMNF,559,41,340,0,174,True,True,False,True,False,5,2,0,Little Moments,Little Moments,,Camera & Photo,Posing Props,5,True
+B07SHM5RK8,307,41,183,0,78,True,True,False,True,False,5,1,0,MOSISO,MOSISO,Mosiso,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B091J57SWN,228,23,87,23,88,True,True,True,True,True,5,1,0,DUCKY PRODUCTS,DUCKY PRODUCTS,Ducky,Computers & Accessories,Keyboards,5,False
+B07Z94FBJ1,690,43,219,297,125,True,True,True,True,False,5,2,0,ZOSTLAND,ZOSTLAND,ZOEAST,"Headphones, Earbuds & Accessories",Cases,3,True
+B0B5LDPJLD,832,35,277,364,149,True,True,True,True,False,5,2,0,RunElves,RunElves,RunElves,Computers & Accessories,Stands,4,True
+B06XVFM6XM,401,27,234,0,136,True,True,False,True,False,5,1,0,Gobe,Gobe,Gobe,Camera & Photo,Filter Sets,5,True
+B00DBR5EOQ,235,16,66,42,102,True,True,True,True,False,6,1,0,Guerrilla,Guerrilla,BHRS Group,Accessories & Supplies,Office Electronics Accessories,3,False
+B07WTXJNTT,488,52,209,53,168,True,True,True,True,False,5,1,0,DS18,DS18,DS18Sound (Automotive Dummy vendor code for NIS),Car & Vehicle Electronics,Coaxial Speakers,6,True
+B01DI8CVVG,498,12,293,0,187,True,True,False,True,False,8,1,0,Zalman,Zalman,Zalman,Computers & Accessories,CPU Cooling Fans,6,False
+B07R33NSM2,266,18,51,68,121,True,True,True,True,False,5,1,0,TXesign,TXesign,TXesign,"Headphones, Earbuds & Accessories",Cases,3,True
+B0784SY515,515,39,78,128,262,True,True,True,True,False,4,1,3,Crucial,Crucial,CRUCIAL TECHNOLOGY,Computers & Accessories,Internal Components,4,False
+B09WYNC99N,445,41,297,0,102,True,True,False,True,False,5,1,0,HANSSHOW,Tesplus,tesplus,"GPS, Finders & Accessories",Vehicle Mounts,4,True
+B085HJYKZ1,525,47,252,0,220,True,True,False,True,False,5,1,13,SAMSUNG,SAMSUNG,,Television & Video,QLED TVs,4,False
+B01CZFUOD0,493,43,86,195,162,True,True,True,True,False,5,1,0,Security-01,Security-01,HK,Computers & Accessories,Case Fans,6,True
+B0BVMNQD9F,760,60,367,0,329,True,True,False,True,False,5,2,0,Cionum,Cionum,Cionum,Computers & Accessories,Lightning Cables,6,True
+B07N8F9143,284,43,47,65,123,True,True,True,True,False,3,1,0,JacobsParts,JacobsParts,JACOBSPARTS,Security & Surveillance,Surveillance Camera Cables,4,True
+B01DZZPR72,172,31,29,14,90,True,True,True,True,False,3,1,0,Synergy Digital,Synergy Digital,Dynamic Power,Computers & Accessories,USB Cables,6,True
+B0B1HGJC84,366,51,203,0,108,True,True,False,True,False,5,1,0,Moydolo,Moydolo,Moydolo,"Headphones, Earbuds & Accessories",Cases,3,True
+B00EYIRKE8,226,31,0,103,88,True,False,True,True,False,0,1,0,HDE,HDE,HDE,Computers & Accessories,Mice,5,False
+B00N3UL7E2,778,30,105,559,77,True,True,True,True,False,5,2,0,Amzer,Amzer,Amzer,Computers & Accessories,Sleeves,5,False
+B0195SV998,262,20,30,27,178,True,True,True,True,False,5,1,0,YCS basics,YCS basics,Your Cable Store,Computers & Accessories,Serial Cables,6,True
+B0BBG3WMBK,552,44,377,0,127,True,True,False,True,False,5,2,0,FILMEXT,FILMEXT,FILMEXT,Computers & Accessories,Anti-Glare & Privacy Filters,5,True
+B09QLDY5K6,1251,52,425,536,231,True,True,True,True,False,5,3,0,Canon,Canon,,Camera & Photo,DSLR Cameras,4,True
+B01FB654PI,697,33,135,263,260,True,True,True,True,False,6,2,0,NETGEAR,NETGEAR,Netgear Inc,Computers & Accessories,Modem Router Combos,4,True
+B07KP91KYG,648,40,155,279,167,True,True,True,True,False,4,2,0,Amazon Renewed,DJI,,Camera & Photo,Quadcopters & Accessories,4,False
+B000BSKO84,359,14,34,196,107,True,True,True,True,False,5,1,0,Channel Master,Channel Master,Channel Master,Television & Video,TV Antennas,5,False
+B004KABOZG,426,37,191,37,152,True,True,True,True,True,8,1,0,ASRock,ASRock,ASRock,Computers & Accessories,Motherboards,5,False
+B07X98BD2G,511,52,127,232,93,True,True,True,True,False,5,1,0,MoKo,,MoKo,Computers & Accessories,Cases,5,True
+B007JYTEYS,656,54,150,332,112,True,True,True,True,False,5,2,0,TOP CASE,TOP CASE,TOP CASE,Computers & Accessories,"Bags, Cases & Sleeves",4,False
+B09CQ2XJGW,811,30,278,337,159,True,True,True,True,False,5,2,0,Nicama,Nicama,Baofeng,Portable Audio & Video,Two-Way Radios,4,False
+B0B85ZC718,476,44,298,0,129,True,True,False,True,False,5,1,0,Asnish,Asnish,Asnish,Video Projectors,Video Projectors,2,True
+B0B17KRCJ1,543,31,251,0,256,True,True,False,True,False,5,2,0,Lowrance,Lowrance,Lowrance,Car & Vehicle Electronics,Fish Finders & Depth Finders,4,True
+B01N2Y54WM,729,67,493,0,163,True,True,False,True,False,5,2,0,PWR+,PWR+,PWR+,Computers & Accessories,Chargers & Adapters,4,True
+B008I63HDA,831,15,0,757,55,True,False,True,True,False,0,2,0,SquareTrade,SquareTrade,SquareTrade,Electronics Warranties,Electronics Warranties,2,False
+B0C4T41XL9,529,57,121,204,138,True,True,True,True,False,5,1,17,defean,Defean,defean,"Headphones, Earbuds & Accessories",Earpads,3,True
+B084HR4X5P,676,64,176,309,119,True,True,True,True,False,5,2,0,Dteck,Dteck,Dteck,Computers & Accessories,Cases,5,True
+B00SK0FOHG,480,21,162,110,180,True,True,True,True,False,5,1,0,Amazon Renewed,Logitech,Logitech,Computers & Accessories,Keyboards,5,True
+B07P2T34MV,304,46,119,14,118,True,True,True,True,False,5,1,0,Greenting,Greenting,Greenting,Portable Audio & Video,Cases,4,False
+B073ZVQD3R,245,52,108,0,79,True,True,False,True,False,5,1,0,Newmowa,,Newmowa,Camera & Photo,Battery Grips,5,True
+B0BT1TM3S2,808,47,186,333,234,True,True,True,True,False,5,2,0,GE home electrical,GE home electrical,GE,Security & Surveillance,Home Security Systems,3,True
+B0BBZ2JGW4,568,42,365,0,157,True,True,False,True,False,5,2,0,YUSONIC,YUSONIC,YUSONIC,"Headphones, Earbuds & Accessories",Over-Ear Headphones,4,True
+B00LP3E05C,654,58,214,188,185,True,True,True,True,False,6,2,0,TRENDnet,TRENDnet,TRENDnet,Computers & Accessories,Switches,4,True
+B004KNVK84,747,22,50,330,337,True,True,True,True,False,5,2,0,ASUS,ASUS,,Computers & Accessories,Traditional Laptops,5,False
+B0028295R2,190,50,63,0,71,True,True,False,True,False,5,1,0,Grantwood Technology,Grantwood Technology,Grantwood Technology,Portable Audio & Video,Screen Protectors,4,False
+B083WJ9MX4,900,87,316,345,144,True,True,True,True,False,5,2,0,AIDITIYMI,AIDITIYMI,AIDITIYMI Factory,Television & Video,Remote Controls,4,True
+B0C2V2XN6T,615,76,370,0,164,True,True,False,True,False,5,2,0,Fibergaga,Fibergaga,Fibergaga,Television & Video,Optical,5,True
+B0B4PVNQYB,807,46,307,370,76,True,True,True,True,False,4,2,0,ANTIER,ANTIER,antier,Television & Video,TV Antennas,5,False
+B07CPSFYGJ,356,53,141,64,90,True,True,True,True,False,5,1,0,Cavor,Cavor,Cavor,Computers & Accessories,Cases,5,False
+B09MJYC5DN,398,46,270,0,77,True,True,False,True,False,5,1,0,Powerextra,Powerextra,Powerextra,Camera & Photo,Camera,6,True
+B07L8YT6PG,235,29,98,0,103,True,True,False,True,False,5,1,0,ISSUNTEX,ISSUNTEX,ISSUNTEX,Camera & Photo,Backgrounds,5,True
+B08KFYKSQ8,740,32,399,113,189,True,True,True,True,False,8,2,0,Amazon Renewed,NETGEAR,Netgear,Computers & Accessories,Routers,4,False
+B08HSMSLRH,303,25,127,36,108,True,True,True,True,False,5,1,0,Electriduct,Electriduct,Electriduct,Accessories & Supplies,Floor Cord Covers,4,True
+B08W7S3NMK,527,38,74,263,144,True,True,True,True,False,5,1,15,C2G,C2G,C2G,Computers & Accessories,USB Cables,6,True
+B0C5D7Y5DS,604,57,409,0,133,True,True,False,True,False,6,2,0,DBPOWER,DBPOWER,DBPOWER,Portable Audio & Video,Portable DVD Players,3,True
+B08SCLGXRV,585,40,239,281,17,True,True,True,True,False,5,2,0,YOUKEX,,Misker,Wearable Technology,Arm & Wristband Accessories,3,True
+B07G3K1PQL,459,50,259,0,145,True,True,False,True,False,5,1,0,InstallerParts,InstallerParts,InstallerParts,Computers & Accessories,Cat 6 Cables,7,True
+B078X446S7,240,38,92,0,105,True,True,False,True,False,5,1,0,Fovitec,Fovitec,Fovitec,Camera & Photo,Reflectors,6,True
+B08JCB3V5V,350,45,210,0,91,True,True,False,True,False,5,1,0,OOX,OOX,OOX HISOOS,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B000T57Y0A,612,22,87,396,100,True,True,True,True,False,5,2,0,Zalman,Zalman,Zalman USA,"Headphones, Earbuds & Accessories",Over-Ear Headphones,4,False
+B074H1KSG7,349,57,164,0,124,True,True,False,True,False,5,1,0,Jarmor,Jarmor,JARMOR,"Headphones, Earbuds & Accessories",Earpads,3,True
+B08FZ7517T,409,80,99,150,72,True,True,True,True,False,5,1,0,LeFix,,LeFix,Computers & Accessories,Laptop Replacement Parts,4,False
+B01GO1T2TS,882,52,170,299,353,True,True,True,True,False,4,2,0,HP,HP,,Computers & Accessories,Traditional Laptops,5,False
+B00U7M4E4E,330,36,61,128,97,True,True,True,True,False,5,1,0,Sewell,Sewell,Sewell Development Corp. dba Sewell Direct,Security & Surveillance,Surveillance Camera Cables,4,True
+B001SER460,1979,35,95,1478,365,True,True,True,True,False,5,4,0,Canon,Canon,,Camera & Photo,Point & Shoot Digital Cameras,4,True
+B07VV6TT69,308,39,146,0,118,True,True,False,True,False,4,1,0,Flight Flap,Flight Flap,Flight Flap,Computers & Accessories,Stands,4,True
+B09P5NQH7Q,286,31,85,0,166,True,True,False,True,False,6,1,0,Spigen,Spigen,Spigen,Computers & Accessories,Screen Protectors,4,True
+B09LP5FF4T,411,30,124,64,186,True,True,True,True,False,5,1,0,ASUS,ASUS,ASUS,Computers & Accessories,Webcams,6,False
+B07PZSH4CV,254,29,74,0,145,True,True,False,True,False,5,1,0,KALANDO,KALANDO,ENERGIT,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B01N6FOE0U,756,41,227,323,157,True,True,True,True,False,5,2,0,Ceeyali,Ceeyali,Ceeyali,Accessories & Supplies,Cable Straps,4,False
+B01M9C31OR,258,26,80,0,146,True,True,False,True,False,5,1,0,HYS,HYS,HYS,Portable Audio & Video,Headsets & Microphones,5,True
+B0BS2CZQ2G,710,55,123,273,251,True,True,True,True,False,5,2,0,ASUS,ASUS,,Computers & Accessories,Traditional Laptops,5,True
+B071QZ5JL1,812,54,280,301,170,True,True,True,True,False,5,2,0,Tanbin,Tanbin,Tanbin,Computers & Accessories,USB Cables,6,True
+B0BD8BG5R6,564,51,346,0,162,True,True,False,True,False,5,2,0,HCSOWD,HCSOWD,HCSOWD,Computers & Accessories,Cases,5,True
+B086MBFBFM,399,54,199,0,140,True,True,False,True,False,5,1,0,Comfyable,Comfyable,Comfyable,Computers & Accessories,Sleeves,5,True
+B07FTSFGXH,391,36,264,0,85,True,True,False,True,False,4,1,0,Ultra Clarity Cables,Ultra Clarity Cables,Ultra Clarity Cables,Computers & Accessories,Cat 6 Cables,7,True
+B08GCKRG7Z,654,42,244,291,69,True,True,True,True,False,5,2,0,KEFO,,KeFo,Computers & Accessories,Cooling Pads,5,False
+B074SH8XD7,295,61,8,7,211,True,True,True,True,False,1,1,0,Tenda,Tenda,Tenda,Computers & Accessories,Wireless Access Points,4,False
+B0C2LMM8X3,239,36,76,0,121,True,True,False,True,False,5,1,0,GS Power,GS Power,GS Power,Vehicle Electronics Accessories,Power & Ground Cable,5,True
+B0BTPFWK69,339,42,192,0,100,True,True,False,True,False,5,1,0,R-fun,R-fun,R-fun,"Headphones, Earbuds & Accessories",Cases,3,True
+B00RVFCFI2,440,20,165,122,127,True,True,True,True,False,5,1,0,ExpertPower,ExpertPower,Expert Computer,Television & Video,Radio Antennas,5,True
+B09N97YBZC,415,42,232,0,137,True,True,False,True,False,5,1,0,FRKNER,FRKNER,FRKNER,Accessories & Supplies,Cable Ties,4,True
+B07ZFKHTCV,409,11,68,111,212,True,True,True,True,False,5,1,0,Ubiquiti Networks,Ubiquiti Networks,Ubiquiti,Computers & Accessories,Routers,4,False
+B00CO9XREG,158,20,64,0,69,True,True,False,True,False,4,1,0,DecalGirl,,Decalgirl - Consignment (Kindle Accessories),Computers & Accessories,Tablet Accessories,3,True
+B00JKRRGU6,322,31,53,133,99,True,True,True,True,False,3,1,0,Elitech,Elitech,Elitech,Television & Video,Projector,5,False
+B009WLH4QQ,834,48,178,500,100,True,True,True,True,False,5,2,0,TENVIS,TENVIS,TENVIS,Camera & Photo,Bullet Cameras,5,False
+B0BCG4YDFJ,424,54,241,0,124,True,True,False,True,False,5,1,0,cantis,cantis,Cantis,Computers & Accessories,Cases,5,True
+B07Y8BCWPS,366,43,208,0,110,True,True,False,True,False,4,1,0,Vimorco,Vimorco,Dopup,Computers & Accessories,Cases,5,False
+B0C49KQRX4,502,39,321,0,137,True,True,False,True,False,5,1,0,Tzowla,Tzowla,Tzowla,Computers & Accessories,Backpacks,5,True
+B07G57JHYP,1246,55,622,447,115,True,True,True,True,False,5,3,0,LSS,LSS,Laptop Skin Shop,Computers & Accessories,Skins,5,True
+B07FLXV8TT,549,26,181,79,256,True,True,True,True,False,10,2,0,ASUS,ASUS,ASUS Computer International Direct,Computers & Accessories,Motherboards,5,True
+B09QP99422,211,20,67,47,70,True,True,True,True,False,5,1,0,MP BATT,,MP BATT,Camera & Photo,Background Support Equipment,5,True
+B0BP3ZSMH5,652,34,152,283,176,True,True,True,True,False,5,2,0,BTECH,BTECH,BTECH,Portable Audio & Video,Batteries,5,True
+B09L5QZCD9,481,59,317,0,101,True,True,False,True,False,5,1,0,DbillionDa,DbillionDa,DbillionDa,Computers & Accessories,Cat 7 Cables,7,True
+B01IBEWAH2,526,41,76,215,186,True,True,True,True,False,5,1,14,Tripp Lite,Tripp Lite,TRIPP LITE,Computers & Accessories,Cat 6 Cables,7,True
+B082TK16SM,270,11,256,0,0,True,True,False,False,False,9,1,0,Amazon,,,(brak),(brak),0,False
+B078GNGF61,269,30,125,0,108,True,True,False,True,False,4,1,0,Dizywiee,,Dizywiee,Wearable Technology,Arm & Wristband Accessories,3,False
+B09C962K8L,467,34,194,131,101,True,True,True,True,False,6,1,0,Aluratek,Aluratek,Aluratek,Camera & Photo,Digital Picture Frames,6,True
+B0B51GS8DB,590,45,374,0,166,True,True,False,True,False,5,2,0,moonka,moonka,moonka,Camera & Photo,Digital Picture Frames,6,True
+B072QW2X9P,326,46,152,0,123,True,True,False,True,False,5,1,0,honic,Honic,honic,Camera & Photo,Dome Cameras,5,True
+B00113ZBYA,556,16,71,330,132,True,True,True,True,False,5,2,0,Logitech,Logitech,Logitech,Computers & Accessories,Mice,5,True
+B07TGTHC8D,387,37,243,0,102,True,True,False,True,False,5,1,0,CTYBB,CTYBB,CTYBB,"Headphones, Earbuds & Accessories",Cases,3,False
+B0BL78QGLK,664,36,470,0,152,True,True,False,True,False,6,2,0,WINONLY,WINONLY,WINONLY,"Headphones, Earbuds & Accessories",Over-Ear Headphones,4,True
+B07S3VWXPL,925,51,371,315,180,True,True,True,True,False,5,2,0,HAGIBISTECH,HAGIBISTECH,"Shanghai Xinxie Industrial Co., Ltd.",Computers & Accessories,USB Cables,6,False
+B00E4TOWR0,386,10,70,116,182,True,True,True,True,False,4,1,0,HP,HP,HP,Computers & Accessories,Keyboards,5,False
+B0814KN87M,452,35,296,0,115,True,True,False,True,False,6,1,0,findway,,Findway,Wearable Technology,Arm & Wristband Accessories,3,False
+B0B524CWDV,562,74,354,0,130,True,True,False,True,False,6,2,0,Arybroourd,Arybroourd,Anrytech,Power Accessories,AC Adapters,3,True
+B094YSL845,301,41,135,0,121,True,True,False,True,False,5,1,0,KECC,KECC,KECC,Computers & Accessories,Hard Shell Cases,5,True
+B09MHGPL53,612,39,316,198,52,True,True,True,True,False,5,2,0,Runostrich,,Runostrich,Wearable Technology,Arm & Wristband Accessories,3,True
+B08PP8PN4L,558,58,273,0,221,True,True,False,True,False,5,2,0,MoKo,MoKo,MoKo,Computers & Accessories,Cases,5,True
+B0838YFW8Z,433,51,260,0,117,True,True,False,True,False,5,1,0,Newseego,Newseego,Newseego,"Headphones, Earbuds & Accessories",Cases,3,True
+B01IQEIX82,143,11,111,0,16,True,True,False,True,False,8,1,0,SquareTrade,,SquareTrade,Amazon Device Accessories,Protection Plans,3,True
+B07FYS6MTC,636,53,179,193,204,True,True,True,True,False,5,2,0,IFLASH,IFLASH,iFlash,Computers & Accessories,Screen Protectors,4,True
+B0B1485CZF,444,27,277,0,135,True,True,False,True,False,5,1,0,Blue Tees Golf,Blue Tees Golf,Blue Tees Golf,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B08GY96C6R,769,47,264,326,124,True,True,True,True,False,5,2,0,KEROM,KEROM,KEROM,Computers & Accessories,Cases,5,True
+B002RL9A2O,277,11,56,101,101,True,True,True,True,False,5,1,0,Razer,,Razer,Gaming Accessories,Razer,5,False
+B0B188F42X,510,43,372,0,90,True,True,False,True,False,5,1,0,LEKVKM,LEKVKM,LEKVKM,Computers & Accessories,Cat 7 Cables,7,True
+B01AV3FRXK,721,9,330,196,177,True,True,True,True,False,5,2,0,Dell,Dell,Dell Computers,Computers & Accessories,Chargers & Adapters,4,True
+B09K742CMP,530,53,311,0,161,True,True,False,True,False,5,1,18,SUPFIVES,SUPFIVES,SUPFIVES,Computers & Accessories,Cases,5,True
+B002LK2F2I,609,24,273,111,193,True,True,True,True,False,11,2,0,Dell,Dell,Dell,Computers & Accessories,Docking Stations,4,True
+B08252JW1J,853,41,265,409,131,True,True,True,True,False,5,2,0,CISOO,CiSoo,CiSoo,Computers & Accessories,Sleeves,5,False
+B07RCJ719J,679,51,207,305,109,True,True,True,True,False,5,2,0,ULBTER,ULBTER,BTER,Camera & Photo,Lens Caps,5,True
+B08CBQ5M11,263,16,86,16,136,True,True,True,True,True,8,1,0,Ubiquiti Networks,Ubiquiti Networks,Ubiquiti Networks,Camera & Photo,Bullet Cameras,5,False
+B0062EZ8NM,961,56,100,616,183,True,True,True,True,False,4,2,0,PowerSmart,PowerSmart,PSE,Computers & Accessories,Batteries,4,False
+B00V8Y6OMK,536,34,113,274,108,True,True,True,True,False,5,2,0,Nikon,Nikon,Nikon,Camera & Photo,SLR Camera Lenses,5,True
+B08JQN56GW,295,29,131,19,107,True,True,True,True,False,5,1,0,SoundXtreme,SoundXtreme,SoundXtreme,Car & Vehicle Electronics,Mono Amplifiers,6,True
+B06VY62QHB,271,28,121,0,118,True,True,False,True,False,5,1,0,Sqrmekoko,Sqrmekoko,Mekoko,"Headphones, Earbuds & Accessories",Earpads,3,True
+B09DYJNDXM,580,46,388,0,141,True,True,False,True,False,5,2,0,XIWMIX,XIWMIX,XIWMIX,Computers & Accessories,Keyboard Cases,5,True
+B01N58LK7L,659,37,228,304,84,True,True,True,True,False,5,2,0,Dakine,,Dakine,Computers & Accessories,Backpacks,5,False
+B01452SP1O,733,43,87,403,192,True,True,True,True,False,5,2,0,Sedna,Sedna,Sedna,Computers & Accessories,Internal Components,4,True
+B01NCECNOK,216,28,68,0,115,True,True,False,True,False,5,1,0,OtterBox,OtterBox,OtterBox,(brak),(brak),0,True
+B07HCT4QGB,695,50,169,287,182,True,True,True,True,False,8,2,0,Macally,Macally,Macally,Computers & Accessories,Keyboards,5,False
+B07B2FTVB1,398,53,222,0,118,True,True,False,True,False,5,1,0,LENSKINS,LENSKINS,LENSKINS,Camera & Photo,Filter Sets,5,True
+B007BJC3O4,2922,35,50,2375,454,True,True,True,True,False,5,6,0,Sony,Sony,,Camera & Photo,Digital Cameras,3,False
+B097GVVY8M,1135,67,445,483,133,True,True,True,True,False,5,3,0,BINGFU,BINGFU,Bingfu,Portable Audio & Video,Antennas,5,True
+B08KFJTWBV,547,50,354,0,138,True,True,False,True,False,5,2,0,TOYOUTHS,,TOYOUTHS,Wearable Technology,Arm & Wristband Accessories,3,True
+B0B9XMWFLN,568,41,294,0,228,True,True,False,True,False,5,2,0,LIUHE,LIUHE,LIUHE,Computers & Accessories,CD & DVD Drives,6,True
+B0BPSV5GT4,564,65,385,0,109,True,True,False,True,False,5,2,0,Viagkiki,Viagkiki,Viagkiki,Computers & Accessories,Enclosures,5,True
+B01EILW1QC,276,47,96,0,127,True,True,False,True,False,5,1,0,TOP CASE,TOP CASE,TOP CASE,Computers & Accessories,Hard Shell Cases,5,False
+B0B6FWFR1P,310,47,160,0,99,True,True,False,True,False,5,1,0,defean,Defean,defean,"Headphones, Earbuds & Accessories",Earpads,3,True
+B09R1VT1MW,586,30,370,0,182,True,True,False,True,False,5,2,0,SANSUI,SANSUI,,Television & Video,LED & LCD TVs,4,False
+B093Q3RZGY,553,61,252,0,236,True,True,False,True,False,5,2,0,LEDNICEKER,LEDNICEKER,LEDNICEKER,Computers & Accessories,Cases,5,False
+B08ZYWYWZW,418,21,45,237,107,True,True,True,True,False,5,1,0,Lensbaby,Lensbaby,Lensbaby,Camera & Photo,Mirrorless Camera Lenses,5,True
+B0B8D6RHDJ,379,61,195,0,118,True,True,False,True,False,5,1,0,Se7enline,Se7enline,Se7enline,Computers & Accessories,Hard Shell Cases,5,True
+B0002YXGSC,279,21,43,39,168,True,True,True,True,False,5,1,0,General Electric,General Electric,GE Lighting,Camera & Photo,Reflectors,6,True
+B01MSAL0VF,439,51,227,0,156,True,True,False,True,False,5,1,0,MegaGear,MegaGear,Mega West,Camera & Photo,Camera Cases,4,True
+B09WHLTT9V,470,47,323,0,96,True,True,False,True,False,5,1,0,MageGee,MageGee,MageGee,Computers & Accessories,Keyboard & Mouse Combos,5,True
+B07GZNGX4F,193,37,40,32,75,True,True,True,True,False,1,1,0,MINGER,,MINGER,"GPS, Finders & Accessories",Item Finders,3,False
+B098HRK3MZ,403,65,169,88,73,True,True,True,True,False,5,1,0,Zalman,,"Zalman Tech Co., Ltd",Computers & Accessories,Silicon Grease,7,True
+B07BRNYNZ1,633,36,141,256,191,True,True,True,True,False,5,2,0,LFOTPP,LFOTPP,LiFan,"GPS, Finders & Accessories",Screen Protector Foils,4,True
+B006J73RAI,469,38,172,114,137,True,True,True,True,False,5,1,0,SDcardholder com,VAIMEST,VAIMEST,Computers & Accessories,Micro SD Cards,5,False
+B0B37WTM91,605,42,259,152,145,True,True,True,True,False,5,2,0,Skullcandy,Skullcandy,Skullcandy,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B008UXN07Y,378,19,138,102,111,True,True,True,True,False,5,1,0,Pyle,Pyle,Pyle,Car & Vehicle Electronics,Car & Vehicle Electronics,2,False
+B00WRO8ZSQ,744,29,183,333,190,True,True,True,True,False,5,2,0,MILANIX,MILANIX,,Portable Audio & Video,Portable & Handheld TVs,3,False
+B08BR3ZB9R,362,43,216,0,98,True,True,False,True,False,5,1,0,Poetic,,Poetic,Computers & Accessories,Cases,5,False
+B006G1UFWA,458,42,95,220,93,True,True,True,True,False,5,1,0,TOP CASE,TOP CASE,TOP CASE,Computers & Accessories,"Bags, Cases & Sleeves",4,False
+B08TWJZ5HC,681,60,262,0,354,True,True,False,True,False,5,2,0,MINISFORUM,MINISFORUM,,Computers & Accessories,Minis,5,True
+B08SM393WB,556,71,345,0,134,True,True,False,True,False,5,2,0,dockteck,dockteck,Dockteck,Computers & Accessories,USB Hubs,4,True
+B08DXTHKQ7,358,59,199,0,95,True,True,False,True,False,5,1,0,Neepanda,Neepanda,Neepanda,Computers & Accessories,Cases,5,True
+B08NWS9V3V,479,47,319,0,109,True,True,False,True,False,5,1,0,RONHAN,RONHAN,RONHAN,Camera & Photo,Binoculars,4,False
+B0093PEIOC,598,36,238,194,122,True,True,True,True,False,5,2,0,Polaroid,Polaroid,Polaroid,Camera & Photo,Filter Sets,5,False
+B09ZTC6LGP,798,37,341,305,108,True,True,True,True,False,5,2,0,KLO,KLO,KLO GD,Computers & Accessories,Mice,5,True
+B09W4C22XT,331,39,152,0,135,True,True,False,True,False,5,1,0,MZELQ,MZELQ,MZELQ,"Headphones, Earbuds & Accessories",Cases,3,True
+B00BSGJPQK,326,14,43,90,171,True,True,True,True,False,4,1,0,Field Optics Research,Field Optics Research,Field Optics Research,Camera & Photo,Binoculars,4,True
+B08T1TMN58,506,55,279,0,168,True,True,False,True,False,5,1,0,BESTGOT,BESTGOT,BestGot,"Headphones, Earbuds & Accessories",Extension Cords,3,True
+B09N3GGL4L,442,46,229,0,162,True,True,False,True,False,5,1,0,DTTO,DTTO,DTTO,Computers & Accessories,Cases,5,True
+B07SZD7T5K,548,71,332,0,140,True,True,False,True,False,5,2,0,JINTU,JINTU,jintu,Camera & Photo,Lenses,3,True
+B006VYHZ2A,366,14,94,188,64,True,True,True,True,False,5,1,0,AT&T,,A T & T,Accessories & Supplies,Phone Cards,4,True
+B07F4P3JH7,139,25,112,0,0,True,True,False,False,False,9,1,0,Amazon,,,(brak),(brak),0,False
+B083WCDNST,297,51,162,0,80,True,True,False,True,False,5,1,0,CAVN,,CAVN,Wearable Technology,Arm & Wristband Accessories,3,False
+B000KW3FA0,346,12,85,106,135,True,True,True,True,False,5,1,0,Genius,Genius,Genius,Computers & Accessories,Computer Microphones,5,False
+B01LYSVG0C,475,50,280,0,141,True,True,False,True,False,5,1,0,KIQ,KIQ,KIQ,Computers & Accessories,Cases,5,False
+B0BVLGGGBM,712,54,528,0,125,True,True,False,True,False,5,2,0,FXWONTY,FXWONTY,FXWONTY,"Headphones, Earbuds & Accessories",On-Ear Headphones,4,True
+B00GLS9UOM,1426,54,279,947,139,True,True,True,True,False,5,3,0,Lanzar,LANZAR,Sound Around,Car & Vehicle Electronics,Marine Speakers,4,True
+B00R3HMSTO,450,47,162,147,86,True,True,True,True,False,5,1,0,Pyle,Pyle,Pyle,Car & Vehicle Electronics,Enclosed Subwoofer Systems,6,True
+B07P7LBGD3,525,71,238,0,211,True,True,False,True,False,5,1,13,IEFUU,IEFUU,"Dong Guan Simer Electronics Co., LTD",Computers & Accessories,Chargers & Adapters,4,True
+B08NFDSBLS,480,42,308,0,125,True,True,False,True,False,5,1,0,Yeoman,Yeoman,Yeoman,Camera & Photo,Dome Cameras,5,False
+B07ZWYLYFR,275,28,83,27,128,True,True,True,True,True,7,1,0,be quiet!,Be quiet!,be quiet!,Computers & Accessories,Internal Power Supplies,5,True
+B08J7BB3BK,340,46,152,0,137,True,True,False,True,False,5,1,0,CHIN FAI,CHIN FAI,CHIN FAI,Computers & Accessories,Cases,5,True
+B09LS7XJCC,251,42,133,0,70,True,True,False,True,False,5,1,0,J&D,J&D,J&D Tech,Television & Video,RCA,5,True
+B0B9386QR9,426,43,276,0,102,True,True,False,True,False,5,1,0,BesChase,BesChase,BesChase,Accessories & Supplies,Cable Raceways,4,False
+B087LFTDFY,510,36,197,209,61,True,True,True,True,False,5,1,0,BoxWave Corporation,,BoxWave Corporation,Computers & Accessories,Chargers & Adapters,4,True
+B08VJ6CX3B,504,40,153,185,119,True,True,True,True,False,5,1,0,Litumfen,,Litumfen,Computers & Accessories,Sleeves,5,True
+B087RMRLNK,774,43,347,263,115,True,True,True,True,False,5,2,0,JRSHOME,,Leonnnnn,Portable Audio & Video,Bluetooth Transmitters,5,True
+B08L11NCH3,396,52,187,0,152,True,True,False,True,False,5,1,0,Arae,Arae,eTemall,Computers & Accessories,Cases,5,True
+B0BKKC4JNY,555,25,373,0,151,True,True,False,True,False,5,2,0,SZHTFX,SZHTFX,SZHTFX,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B0BCK7FTRH,545,47,327,0,165,True,True,False,True,False,5,2,0,JOUGU,JOUGU,JOUGU,Accessories & Supplies,Cable Ties,4,True
+B092HVN365,389,48,228,0,108,True,True,False,True,False,5,1,0,Retraction Built,Retraction Built,Retraction Built,Accessories & Supplies,Power Strips,4,True
+B086R79PBC,209,12,64,12,112,True,True,True,True,True,4,1,0,Blackmagic Design,Blackmagic Design,Black Magic,Television & Video,Streaming Media Players,3,True
+B06Y145L3X,400,45,122,163,62,True,True,True,True,False,5,1,0,Mignova,,Mignova,Computers & Accessories,Tablet Accessories,3,False
+B096LRM6BN,567,38,225,193,105,True,True,True,True,False,5,2,0,nuiflash,Nuiflash,nuiflash,Computers & Accessories,Micro SD Cards,5,False
+B0719MKLLB,577,19,470,0,83,True,True,False,True,False,5,2,0,Viosi,,Viosi,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B009NPLXGS,520,39,55,322,97,True,True,True,True,False,4,1,8,Allstarry,Allstarry,Allstarry,"Headphones, Earbuds & Accessories",Headphones & Earbuds,3,False
+B07JNFR4MS,198,40,87,0,66,True,True,False,True,False,5,1,0,Eyeskey,,Eyeskey,Camera & Photo,"Binocular, Camera & Camcorder Straps",4,True
+B0B769Y393,518,48,346,0,120,True,True,False,True,False,5,1,6,EKYLIN,EKYLIN,EKYLIN,Power Accessories,Power Converters,3,True
+B0BLCW7BP6,361,52,207,0,97,True,True,False,True,False,5,1,0,LDKCOK,LDKCOK,LDKCOK-cat7,Computers & Accessories,Cat 6 Cables,7,True
+B07RR3C4RN,855,46,294,350,159,True,True,True,True,False,5,2,0,Kbinter,Kbinter,Kbinter,Computers & Accessories,USB Fans,5,True
+B00UFRRW1I,542,19,86,271,158,True,True,True,True,False,5,2,0,Kensington,Kensington,Kensington,Computers & Accessories,Backpacks,5,False
+B09Q8XXXXJ,492,40,302,30,112,True,True,True,True,False,5,1,0,AMAFACE,AMAFACE,AMAFACE,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B08Z499ZN3,550,22,401,0,121,True,True,False,True,False,5,2,0,AQIRUI,AQIRUI,Aqirui,Camera & Photo,Backgrounds,5,True
+B07F5Y79LQ,356,19,87,78,165,True,True,True,True,False,5,1,0,Uniden,Uniden,Uniden,Portable Audio & Video,Two-Way Radios,4,True
+B074VMZ8JB,444,46,63,116,212,True,True,True,True,False,5,1,0,Vantec,Vantec,Vantec,Computers & Accessories,SATA Cables,6,True
+B08WJLGFWF,306,35,95,33,136,True,True,True,True,False,6,1,0,MICRO CONNECTORS,MICRO CONNECTORS,"Micro Connectors, Inc",Home Audio,Connectors & Adapters,4,True
+B08MZWGBWB,334,51,178,0,100,True,True,False,True,False,5,1,0,Claev,Claev,Claev,Television & Video,TV Antennas,5,False
+B07WRJZDJS,343,55,139,0,143,True,True,False,True,False,5,1,0,ESR,ESR,Electronic Silk Road Corp,Computers & Accessories,Cases,5,False
+B0085SNN4O,150,22,0,20,102,True,False,True,True,False,0,1,0,eForCity,eForCity,eForCity,Computers & Accessories,Cables & Interconnects,5,False
+B07C4J56NS,764,45,230,404,78,True,True,True,True,False,5,2,0,AVIMABASICS,,AvimaBasics,"Headphones, Earbuds & Accessories",Earpads,3,True
+B08YP4H8HS,736,10,397,198,124,True,True,True,True,False,4,2,0,Sakar,Sakar,Sakar,"Headphones, Earbuds & Accessories",On-Ear Headphones,4,False
+B07ZYLV296,498,34,387,0,72,True,True,False,True,False,5,1,0,NUBILY,,NUBILY,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B07VYXQC9K,709,32,160,406,102,True,True,True,True,False,5,2,0,POSHAF,POSHAF,POSHAF,Camera & Photo,Backgrounds,5,False
+B098KC5G1P,367,28,235,0,100,True,True,False,True,False,5,1,0,COFFEA,COFFEA,Coffea,"Headphones, Earbuds & Accessories",Cases,3,True
+B00L2Z9PU8,412,57,123,88,136,True,True,True,True,False,5,1,0,CaseBuy,CaseBuy,CaseBuy,Computers & Accessories,Skins & Decals,4,False
+B09GG9M8J6,672,67,255,247,96,True,True,True,True,False,5,2,0,WORLDBOYU,WORLDBOYU,WORLDBOYU,Home Audio,Stereo Jack Cables,5,True
+B0C5C6XQJC,610,52,403,0,151,True,True,False,True,False,5,2,0,RAOYI,RAOYI,RAOYI,Computers & Accessories,USB Flash Drives,4,True
+B08CVJJ72K,414,63,239,0,106,True,True,False,True,False,5,1,0,LTROP,LTROP,LTROP,Computers & Accessories,Cases,5,True
+B0BBM8MVW3,457,43,266,0,142,True,True,False,True,False,5,1,0,DmgicPro,DmgicPro,DmgicPro,Portable Audio & Video,Shortwave Radios,4,True
+B0856481P2,475,15,120,151,181,True,True,True,True,False,5,1,0,Fujifilm,Fujifilm,Fujifilm,Camera & Photo,Instant Cameras,5,False
+B07X94BPNF,541,34,0,398,105,True,False,True,True,False,0,2,0,HoomDirect,HoomDirect,HoomDirect,Car & Vehicle Electronics,Radar Detectors,4,True
+B07R32PZZ6,491,38,219,137,90,True,True,True,True,False,5,1,0,fhong,Fhong,fhong,Computers & Accessories,Mice,5,True
+B09B74LJNF,433,24,223,114,65,True,True,True,True,False,7,1,0,Texbo,,Texbo,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B07QQQR8ZY,860,36,203,525,90,True,True,True,True,False,5,2,0,iShoppingdeals,iShoppingdeals,iShoppingdeals,Computers & Accessories,Cases,5,True
+B08ZXMG25V,420,60,200,55,96,True,True,True,True,False,5,1,0,KetDirect,KetDirect,KetDirect,"Headphones, Earbuds & Accessories",Extension Cords,3,True
+B07VDFY95M,145,17,46,0,76,True,True,False,True,False,5,1,0,Fjallraven,,FJALLRAVEN,Computers & Accessories,"Bags, Cases & Sleeves",4,False
+B07211DT7N,617,36,194,236,144,True,True,True,True,False,5,2,0,Tainston,Tainston,Tainston,Television & Video,HDMI Cables,5,False
+B08HN78S5G,329,19,105,111,88,True,True,True,True,False,5,1,0,Olort,Olort,Olort,Computers & Accessories,USB Cables,6,True
+B0B7DTZ18B,328,41,203,0,80,True,True,False,True,False,5,1,0,CoolBELL,,CoolBELL,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B08F7Z46SF,284,20,243,0,17,True,True,False,True,False,5,1,0,ASURION,,ASURION,Electronics Warranties,Electronics Warranties,2,True
+B09Q554LTP,460,59,303,0,93,True,True,False,True,False,5,1,0,MOXOTEK,MOXOTEK,MOXOTEK,Computers & Accessories,Cases,5,True
+B09133J43T,862,66,612,0,179,True,True,False,True,False,8,2,0,NEW POW,NEW POW,Shenzhen Niuda Electronics Co Ltd,Computers & Accessories,Chargers & Adapters,4,False
+B01443P08K,416,15,85,139,169,True,True,True,True,False,5,1,0,Transcend,Transcend,TRANSCEND,Computers & Accessories,Memory Card Accessories,4,True
+B089YTVFDR,534,48,306,0,175,True,True,False,True,False,5,2,0,Anysun,,SY003AD-30M,Car & Vehicle Electronics,Fish Finders & Depth Finders,4,False
+B08K15DV9M,457,21,138,55,234,True,True,True,True,False,5,1,0,Gigabyte,Gigabyte,Gigabyte,Computers & Accessories,Motherboards,5,True
+B07BKZVWDM,619,52,167,292,99,True,True,True,True,False,5,2,0,Cmple,Cmple,Cmple,Television & Video,RCA,5,True
+B094N8ZB1Z,357,51,212,0,89,True,True,False,True,False,5,1,0,Ultra Clarity Cables,Ultra Clarity Cables,Ultra Clarity Cables,Television & Video,Coaxial Cables,5,True
+B00EQ4MK4U,321,15,194,19,85,True,True,True,True,False,5,1,0,HXYPPY,,HXYPPY,"Headphones, Earbuds & Accessories",Adapters,3,False
+B0BF49HNPV,356,37,200,26,85,True,True,True,True,False,5,1,0,Recyphi,Recyphi,Recyphi,Computers & Accessories,USB Cables,6,True
+B09YLX1834,555,29,342,0,179,True,True,False,True,False,5,2,0,eMACROS,EMACROS,eMACROS,Security & Surveillance,Motion Detectors,3,True
+B0C58RXBPQ,574,57,270,0,242,True,True,False,True,False,5,2,0,FEEL2NICE,FEEL2NICE,FEEL2NICE,Computers & Accessories,Lightning Cables,6,True
+B0B3197C4B,610,36,382,0,187,True,True,False,True,False,6,2,0,seenda,seenda,seenda,Computers & Accessories,Keyboards,5,True
+B082CYJHF9,644,57,156,277,147,True,True,True,True,False,4,2,0,YMDK,YMDK,WPL,Computers & Accessories,Keyboards,5,True
+B08CS9L1NS,313,40,187,0,81,True,True,False,True,False,5,1,0,Seltureone,,Seltureone,Wearable Technology,Arm & Wristband Accessories,3,False
+B0829QQD7W,746,44,138,340,217,True,True,True,True,False,4,2,0,StarTech,StarTech,StarTech.com,Computers & Accessories,Monitor Stands,5,True
+B089YRLVYG,510,46,204,190,64,True,True,True,True,False,5,1,0,Pefecon,,Pefecon,Security & Surveillance,Surveillance Housing & Mounting Brackets,4,False
+B005NIYVJK,420,35,168,52,158,True,True,True,True,False,8,1,0,Corsair,Corsair,Corsair,Computers & Accessories,Internal Power Supplies,5,True
+B0B4FCTDL1,528,47,231,86,156,True,True,True,True,False,7,1,16,Monoprice,Monoprice,Monoprice Inc.,Television & Video,HDMI Cables,5,True
+B0C3S953X2,720,44,189,359,121,True,True,True,True,False,5,2,0,RUBAN,RUBAN,RUBAN,Computers & Accessories,Hard Shell Cases,5,True
+B08QVC9K7B,681,46,233,334,62,True,True,True,True,False,5,2,0,Alvar,,ALVAR,Computers & Accessories,Screens,4,False
+B07T8BG572,624,57,440,0,122,True,True,False,True,False,5,2,0,FlyLong,FlyLong,FlyLong,Accessories & Supplies,Labeling Tapes,4,True
+B07CZ9BBTR,465,45,159,118,135,True,True,True,True,False,5,1,0,ZRM&E,ZRM&E,,Computers & Accessories,SATA Cables,6,True
+B09ZV61VFW,433,38,316,0,75,True,True,False,True,False,5,1,0,GOLF SUPAGS,,,Computers & Accessories,Backpacks,5,True
+B003MB0YDC,222,14,57,55,88,True,True,True,True,False,6,1,0,Sony,Sony,Sony,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B07YBKQ7HV,1103,53,377,375,290,True,True,True,True,False,5,3,0,Canon,Canon,,Camera & Photo,DSLR Cameras,4,False
+B0BBYZWD71,492,58,272,0,157,True,True,False,True,False,5,1,0,TIRIN,TIRIN,TIRIN,Computers & Accessories,Cases,5,True
+B08FC4NRSS,746,47,311,247,134,True,True,True,True,False,5,2,0,Pefcase,Pefcase,Pefcase,Computers & Accessories,Cases,5,True
+B003IZHG6K,527,25,88,192,214,True,True,True,True,False,5,1,15,Wacom,Wacom,WACOM,Computers & Accessories,Graphics Tablets,5,False
+B0013IWYHU,2730,16,74,2476,156,True,True,True,True,False,5,6,0,Logitech,Logitech,Logitech,Home Audio,Internet Radios,4,True
+B0B1MPKCS8,582,42,372,0,162,True,True,False,True,False,5,2,0,Punoge,Punoge,,Computers & Accessories,USB Fans,5,False
+B09FSWNTLF,640,57,478,0,99,True,True,False,True,False,5,2,0,CKK,CKK,CKK,Camera & Photo,Dome Cameras,5,True
+B088TMH9TL,432,50,242,0,135,True,True,False,True,False,5,1,0,Batianda,Batianda,Batianda,Computers & Accessories,Hard Shell Cases,5,True
+B01MATYHRD,1541,78,553,703,199,True,True,True,True,False,5,3,5,innovate 360,innovate 360,KUANTEN LTD,Computers & Accessories,Chargers & Adapters,4,True
+B08RYZGXLL,481,45,322,0,109,True,True,False,True,False,5,1,0,HESTECH,HESTECH,HESTECH,Computers & Accessories,Sleeves,5,True
+B07W35Z4X5,511,30,148,223,101,True,True,True,True,False,5,1,0,MegaGear,MegaGear,MegaGear,Camera & Photo,Camera Cases,4,False
+B09ZYG8ZM2,550,57,349,0,140,True,True,False,True,False,5,2,0,Mooyavia,Mooyavia,Mooyavia,"Headphones, Earbuds & Accessories",Cases,3,True
+B005GM60EC,289,14,8,134,124,True,True,True,True,False,1,1,0,FI Lamps,FI Lamps,FI Lamps,Television & Video,TV Replacement Lamps,4,True
+B07NNXNGJD,441,49,287,0,100,True,True,False,True,False,5,1,0,Repair Parts Plus,,Repair Parts Plus,Computers & Accessories,Tablet Replacement Parts,3,False
+B08MFKFCKY,900,78,665,0,152,True,True,False,True,False,5,2,0,Ostrich,Ostrich,Ostrich,Computers & Accessories,Chargers & Adapters,4,True
+B07PBD6NVL,286,18,247,0,17,True,True,False,True,False,5,1,0,ASURION,,ASURION,Electronics Warranties,Electronics Warranties,2,True
+B09HL7J22V,595,58,413,0,120,True,True,False,True,False,5,2,0,ZOSI,ZOSI,ZOSI,Security & Surveillance,Surveillance DVR Kits,4,True
+B07HVZDBWS,340,24,219,0,92,True,True,False,True,False,5,1,0,VKO,,VKO,Camera & Photo,"Binocular, Camera & Camcorder Straps",4,True
+B07Z5TGT5C,673,62,258,219,126,True,True,True,True,False,5,2,0,MakerSpot,MakerSpot,MakerSpot,Power Accessories,AC Adapters,3,False
+B07YWTTTNH,462,52,293,0,111,True,True,False,True,False,5,1,0,LOMTAP,LOMTAP,Lomia,Camera & Photo,Soft Boxes,6,False
+B08GWQ1YK4,307,55,98,0,149,True,True,False,True,False,5,1,0,SIKOT,SIKOT,SIKOT,Accessories & Supplies,Labeling Tapes,4,True
+B004RS9VFQ,383,47,122,140,66,True,True,True,True,False,8,1,0,BOSS Audio Systems,,"Boss Audio Systems, Inc.",Car & Vehicle Electronics,Mono Amplifiers,6,False
+B09DK7WRMB,437,42,243,0,147,True,True,False,True,False,5,1,0,mCover,MCover,"iPearl Inc, USA",Computers & Accessories,Hard Shell Cases,5,True
+B017R01OQY,581,57,152,221,143,True,True,True,True,False,5,2,0,ACdream,ACdream,ACdream,eBook Readers & Accessories,Covers,3,False
+B00XU1EVG0,551,49,170,226,99,True,True,True,True,False,5,2,0,Evecase,Evecase,Evecase,Computers & Accessories,Sleeves,5,False
+B09YQGB2XX,435,34,294,0,102,True,True,False,True,False,5,1,0,Devonwide,Devonwide,,Accessories & Supplies,Cable Organizer Bags & Cases,3,True
+B09MHHRTRD,576,52,366,0,152,True,True,False,True,False,5,2,0,NexTrend,NexTrend,COOLBUY100,Security & Surveillance,Surveillance DVR Kits,4,True
+B07NZ3F79Z,360,30,151,62,110,True,True,True,True,False,5,1,0,Beneges,Beneges,Beneges,Car & Vehicle Electronics,Antennas,5,True
+B09YD6B334,380,50,188,0,138,True,True,False,True,False,5,1,0,Unipows,Unipows,Unipows,Computers & Accessories,Keyboards,5,False
+B078Y727F7,356,35,117,67,129,True,True,True,True,False,5,1,0,Security-01,Security-01,Ronghua,Security & Surveillance,Surveillance Camera Cables,4,True
+B0099UPQQU,267,28,74,66,92,True,True,True,True,False,5,1,0,Ionic,Ionic,Crazy on Digital,Portable Audio & Video,Cases,4,False
+B09JZ1QSFL,814,50,291,245,220,True,True,True,True,False,8,2,0,VZOOZCN,VZOOZCN,VZOOZCN,Home Audio,Clock Radios,4,False
+B08Y5LDGQB,651,61,444,0,141,True,True,False,True,False,5,2,0,iMangoo,IMangoo,iMangoo,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B0824SHCJZ,737,23,387,212,108,True,True,True,True,False,5,2,0,skyjffj,skyjffj,skyjffj,Camera & Photo,Camera Mounts & Clamps,5,True
+B07CQVWJH1,532,45,156,146,177,True,True,True,True,False,4,2,0,YiwerDer,YiwerDer,YiwerDer,Computers & Accessories,Hard Drive Bags & Cases,5,True
+B07KNGLV7Y,252,25,97,0,124,True,True,False,True,False,4,1,0,Vinyl Junkie Graphics,Vinyl Junkie Graphics,vinyl junkie graphics,Computers & Accessories,Skins & Decals,4,True
+B08M5M3XKP,560,36,324,0,195,True,True,False,True,False,5,2,0,OUTADOnamicit,OUTADOnamicit,A,Wearable Technology,Smartwatches,3,True
+B01NBXUPMX,278,13,52,145,60,True,True,True,True,False,5,1,0,Interlogix,,Interlogix,Security & Surveillance,Home Security Systems,3,True
+B073C8Z4SX,946,20,77,101,740,True,True,True,True,False,5,2,0,Canon,Canon,,Camera & Photo,DSLR Cameras,4,False
+B0817WJVM3,700,28,261,263,142,True,True,True,True,False,5,2,0,TROOX,TROOX,"Dongguan Lewe Electronics Co., Ltd",Home Audio,Connectors & Adapters,4,False
+B09G3CL3Y3,883,61,176,440,198,True,True,True,True,False,12,2,0,StarTech,StarTech,StarTech.com,Computers & Accessories,Cat 6 Cables,7,True
+B07L78RQ8M,493,43,223,78,142,True,True,True,True,False,4,1,0,Monoprice,Monoprice,Monoprice,Computers & Accessories,Cat 6 Cables,7,True
+B01MD0CGGS,194,45,57,0,87,True,True,False,True,False,5,1,0,Apple,Apple,,(brak),(brak),0,True
+B01HM21RP0,692,47,270,223,145,True,True,True,True,False,4,2,0,Fovitec,Fovitec,Fovitec (USA) International Inc.,Camera & Photo,Monolights,6,True
+B00U0FCC5Q,453,36,258,0,153,True,True,False,True,False,5,1,0,Mount-It!,Mount-It!,,Television & Video,TV Wall & Ceiling Mounts,5,True
+B0777PFWDV,504,14,311,84,88,True,True,True,True,False,5,1,0,Kipling,,Kipling,Computers & Accessories,Backpacks,5,True
+B09MBMJ8BT,438,58,243,0,132,True,True,False,True,False,5,1,0,ZtotopCase,ZtotopCase,ZtotopCase,Computers & Accessories,Cases,5,False
+B00Z7ECSKO,205,18,54,39,86,True,True,True,True,False,6,1,0,PHILIPS,PHILIPS,Gibson Innovations,"Headphones, Earbuds & Accessories",Headphones & Earbuds,3,False
+B08JCKTL8Q,562,36,244,194,80,True,True,True,True,False,5,2,0,POY,,POY,Wearable Technology,Arm & Wristband Accessories,3,False
+B09HXQ2GM7,358,39,197,0,117,True,True,False,True,False,5,1,0,APPHOME,APPHOME,APPHOME,"Headphones, Earbuds & Accessories",Cases,3,True
+B087N2GRSX,422,32,264,35,83,True,True,True,True,False,5,1,0,SATLITOG,SATLITOG,SATLITOG,"Headphones, Earbuds & Accessories",Cases,3,False
+B098437JRS,968,43,344,0,576,True,True,False,True,False,5,2,0,Lamicall,Lamicall,Lamicall,Computers & Accessories,Stands,4,True
+B08S6MKPL4,427,37,254,0,131,True,True,False,True,False,5,1,0,PARKVISION,PARKVISION,PARKVISION,Car & Vehicle Electronics,Vehicle Backup Cameras,5,False
+B077GRJW64,435,48,271,0,112,True,True,False,True,False,5,1,0,MATATA,MATATA,MATATA,Power Accessories,Power Converters,3,False
+B08TMPJNGV,679,32,196,199,245,True,True,True,True,False,5,2,0,MPD DIGITAL KEEPING YOU CONNECTED QUALITY US MADE CABLE ASSEMBLY,MPD DIGITAL KEEPING YOU CONNECTED QUALITY US MADE CABLE ASSEMBLY,MPD Digital,Television & Video,Radio Antennas,5,True
+B08XBPZCNK,594,42,303,131,110,True,True,True,True,False,5,2,0,VISOOM,VISOOM,VISOOM,"Headphones, Earbuds & Accessories",Cases,3,True
+B09Z6JD942,282,30,122,0,125,True,True,False,True,False,5,1,0,NANRIDAO,NANRIDAO,NANRIDAO,"Headphones, Earbuds & Accessories",Cases,3,True
+B0822QQZSW,426,50,250,0,120,True,True,False,True,False,4,1,0,QGeeM,QGeeM,QGeeM,Computers & Accessories,Docking Stations,4,False
+B00FEOSP1S,593,29,76,341,138,True,True,True,True,False,5,2,0,Kaito,Kaito,Kaito,Portable Audio & Video,Weather Radios,4,False
+B088GQXSV7,357,45,175,0,132,True,True,False,True,False,5,1,0,REYTRIC,REYTRIC,TANAKA INC,Computers & Accessories,Batteries,4,True
+B09QGTMZJH,509,48,339,0,117,True,True,False,True,False,5,1,0,LENCENT,LENCENT,"LENCENT Technology Co.,Ltd.",Accessories & Supplies,Power Strips,4,True
+B089VK84SC,491,37,189,180,76,True,True,True,True,False,5,1,0,nobranded,,nobranded,Wearable Technology,Arm & Wristband Accessories,3,True
+B07KM2PCNK,400,34,244,0,117,True,True,False,True,False,6,1,0,Wekin,,Wekin,Wearable Technology,Arm & Wristband Accessories,3,True
+B09G84V1L5,578,52,295,72,152,True,True,True,True,False,10,2,0,Corsair,Corsair,Corsair,Computers & Accessories,Water Cooling Systems,6,False
+B004Y9BG4C,188,15,44,19,102,True,True,True,True,False,3,1,0,Skullcandy,Skullcandy,Skull Candy Headphones 1158123636,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B07HHY1MWS,424,25,283,0,111,True,True,False,True,False,5,1,0,AUPET,AUPET,ProfessionalBags,Computers & Accessories,Sleeves,5,True
+B0919WR2XD,710,58,549,0,98,True,True,False,True,False,5,2,0,COOYA,COOYA,COOYA,Computers & Accessories,USB Cables,6,True
+B09YRGYD9J,429,41,271,0,113,True,True,False,True,False,6,1,0,iKF,IKF,iKF,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B09RZVGSF2,296,23,144,0,124,True,True,False,True,False,5,1,0,Funnytree,Funnytree,Funnytree,Camera & Photo,Backgrounds,5,True
+B082SQ3MS8,437,36,237,0,160,True,True,False,True,False,5,1,0,Porch Shield,Porch Shield,Porch Shield,Television & Video,TV Display Protectors,4,True
+B08PK66218,404,49,205,0,145,True,True,False,True,False,5,1,0,PQI,PQI,pqi,Computers & Accessories,Lightning Cables,6,True
+B08XBC4M5D,468,63,282,0,118,True,True,False,True,False,5,1,0,IDSONIX SMART INTERACTIVE,IDSONIX SMART INTERACTIVE,"Dongguan Hao Ren Electronic Technology Co.,Ltd",Computers & Accessories,USB Hubs,4,False
+B009485H2K,373,21,60,163,121,True,True,True,True,False,6,1,0,CaseCrown,CaseCrown,Casecrown,Computers & Accessories,Cases,5,False
+B08Y7J1Y1W,494,47,298,0,144,True,True,False,True,False,10,1,0,KNZ,KNZ,KNZ Technology,Portable Audio & Video,Portable Bluetooth Speakers,4,False
+B01K1W9S90,365,31,201,0,128,True,True,False,True,False,5,1,0,gorsun,Gorsun,Dongguan Gorsun Electronic Co.Ltd,"Headphones, Earbuds & Accessories",On-Ear Headphones,4,True
+B0C662M3GG,673,59,153,227,226,True,True,True,True,False,5,2,0,ViewSonic,ViewSonic,ViewSonic,Computers & Accessories,Monitors,3,True
+B07BGRDV9D,421,54,204,0,158,True,True,False,True,False,5,1,0,REYTRIC,REYTRIC,"Dongguan Hengkaida Energy Technology Co. , Ltd.",Computers & Accessories,Batteries,4,True
+B08YRKL1FF,495,40,311,0,139,True,True,False,True,False,5,1,0,ROCK&ROWN,ROCK&ROWN,Rock&Rown,Computers & Accessories,Keyboards,5,True
+B07JVMPPSV,438,28,37,146,219,True,True,True,True,False,3,1,0,KODAK,KODAK,Kodak,Camera & Photo,Film,4,True
+B07F21MGBY,667,46,177,192,246,True,True,True,True,False,5,2,0,Midland,Midland,Midland,Portable Audio & Video,Two-Way Radios,4,True
+B07GVGDRR7,386,34,304,0,43,True,True,False,True,False,6,1,0,Wekin,,wekin,Wearable Technology,Arm & Wristband Accessories,3,True
+B07W91RGTF,695,46,267,254,121,True,True,True,True,False,5,2,0,VORI,VORI,VORI,Computers & Accessories,Cases,5,False
+B00K5KEKRE,534,25,108,249,145,True,True,True,True,False,5,2,0,HUASIRU,HUASIRU,HUASIRU,eBook Readers & Accessories,Covers,3,False
+B07C64RPH5,701,23,93,449,129,True,True,True,True,False,5,2,0,Xfinity,Xfinity,XFINITY,Television & Video,Remote Controls,4,True
+B01N9IR64U,243,29,34,38,134,True,True,True,True,False,4,1,0,QualGear,QualGear,QualGear LLC,Television & Video,Projector,5,True
+B078GFVGQZ,388,64,176,0,143,True,True,False,True,False,5,1,0,TIRIN,TIRIN,TIRIN,Computers & Accessories,Cases,5,False
+B08YDDM4FV,455,47,358,0,45,True,True,False,True,False,5,1,0,AOPUTTRIVER,,AOPUTTRIVER,Camera & Photo,Light Meters,5,True
+B09GKG8HSD,450,71,289,0,85,True,True,False,True,False,5,1,0,OVERSTEP,,Generic,"GPS, Finders & Accessories",Running GPS Units,4,True
+B07Y85G1P5,603,50,196,186,164,True,True,True,True,False,5,2,0,freedomK,FreedomK,freedomK,Computers & Accessories,Keyboard Cases,5,False
+B096MFS66S,660,39,266,72,276,True,True,True,True,False,8,2,0,Withings,Withings,Withings,Wearable Technology,Smartwatches,3,True
+B00708WMH4,229,12,33,87,90,True,True,True,True,False,5,1,0,WeSC,WeSC,WeSC,"Headphones, Earbuds & Accessories",Over-Ear Headphones,4,False
+B01LZIUJUX,378,18,58,179,115,True,True,True,True,False,5,1,0,AJA Video Systems,AJA Video Systems,AJA,Television & Video,Video Converters,4,True
+B09W4DT316,579,35,371,0,167,True,True,False,True,False,5,2,0,OhO sunshine,OhO sunshine,OhO sunshine,Wearable Technology,Glasses,3,True
+B0762H626L,432,52,145,127,102,True,True,True,True,False,5,1,0,TAIDY,TAIDY,TAIDY,Computers & Accessories,Sleeves,5,False
+B0C646DKWC,472,42,297,0,128,True,True,False,True,False,5,1,0,Yersan,,MTNL,Camera & Photo,Bullet Cameras,5,True
+B0BPS6FPF4,340,51,217,0,68,True,True,False,True,False,5,1,0,Wasserstein,,Wasserstein,Camera & Photo,Camera,6,True
+B015IAN5YE,215,31,67,0,111,True,True,False,True,False,4,1,0,Sky High Car Audio,Sky High Car Audio,Sky High Car Audio,Car & Vehicle Electronics,Installation Services,4,True
+B07V2KTV4F,231,33,73,0,121,True,True,False,True,False,1,1,0,KZ,KZ,"Shenzhen Yuanze Electronic Co., Ltd","Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B08HSN4PB1,292,31,52,113,89,True,True,True,True,False,4,1,0,Amazon Renewed,SAMSUNG,Samsung,Home Audio,Sound Bars,4,False
+B07VV2641X,422,51,262,0,104,True,True,False,True,False,5,1,0,CLARKCAS,CLARKCAS,CLARKCAS,eBook Readers & Accessories,Covers,3,True
+B09TMGHDGK,753,42,194,412,96,True,True,True,True,False,7,2,0,Product Journey,Product Journey,Product Journey,Television & Video,Remote Controls,4,True
+B085RFBY3Q,437,35,144,114,136,True,True,True,True,False,5,1,0,Wasabi Power,Wasabi Power,Wasabi Power,Camera & Photo,Camera Batteries,6,True
+B00H5NID9K,318,33,90,66,121,True,True,True,True,False,5,1,0,Hifonics,Hifonics,"Maxxsonics USA, Inc.",Car & Vehicle Electronics,Amplifiers,5,False
+B07WZKWMM3,562,31,214,203,107,True,True,True,True,False,5,2,0,GOLDSHIP,GOLDSHIP,GOLDSHIP,Home Audio,Turntables,4,False
+B08D7B3B4S,234,25,92,0,113,True,True,False,True,False,5,1,0,HARBORY,,HARBORY,"Headphones, Earbuds & Accessories",Cases,3,True
+B07N3FTR1P,348,24,105,86,125,True,True,True,True,False,5,1,0,Cooler Master,Cooler Master,"Cooler Master USA, Inc.","Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B0BXL6BSXM,293,38,152,0,99,True,True,False,True,False,5,1,0,KECC,KECC,KECC,Computers & Accessories,Sleeves,5,False
+B091K8FMGD,450,49,328,0,68,True,True,False,True,False,5,1,0,TARION,,TARION,Camera & Photo,Booms & Stands,5,True
+B088YJ97GH,587,46,457,0,79,True,True,False,True,False,5,2,0,WAVLINK,,WAVLINK,Computers & Accessories,Routers,4,False
+B098ZBYVC9,392,47,176,0,164,True,True,False,True,False,6,1,0,Zalman,Zalman,"Zalman Tech Co., Ltd",Computers & Accessories,Internal Power Supplies,5,True
+B07DPCKLW9,387,35,91,164,90,True,True,True,True,False,5,1,0,SEVROK,SEVROK,sevrok,Computers & Accessories,Cases,5,False
+B01K2SN272,524,37,176,169,134,True,True,True,True,False,7,1,12,VIZIO,VIZIO,,Home Audio,Sound Bars,4,True
+B00ESVCHA8,466,25,69,209,155,True,True,True,True,False,4,1,0,Rosewill,Rosewill,Rosewill,Computers & Accessories,Internal Power Supplies,5,False
+B088XCZM3B,304,6,165,0,127,True,True,False,True,False,5,1,0,ecobee,ecobee,ecobee,Security & Surveillance,Home Security Systems,3,True
+B09J9467DM,575,34,299,82,153,True,True,True,True,False,10,2,0,Corsair,Corsair,Corsair,Computers & Accessories,Water Cooling Systems,6,False
+B009756DPK,678,35,333,155,148,True,True,True,True,False,6,2,0,Tripp Lite,Tripp Lite,TRIPP LITE,Computers & Accessories,Cat 6 Cables,7,False
+B0C657NVXY,768,47,375,230,110,True,True,True,True,False,5,2,0,BAKAH,BAKAH,BAKAH,Car & Vehicle Electronics,In-Dash Navigation,5,True
+B099HXQ26M,398,44,235,0,114,True,True,False,True,False,5,1,0,ULAK,ULAK,ULAK,"Headphones, Earbuds & Accessories",Cases,3,True
+B07KW69Y35,433,30,301,0,97,True,True,False,True,False,5,1,0,Sosoon,Sosoon,DB-004,Computers & Accessories,Backpacks,5,False
+B09HJFC6DK,782,51,113,288,322,True,True,True,True,False,4,2,0,StarTech,StarTech,Startech.com,Computers & Accessories,USB Cables,6,True
+B09LRVXH6B,337,73,146,0,113,True,True,False,True,False,5,1,0,JRTAL,JRTAL,JRTAL-STORE-EU,Computers & Accessories,Cases,5,True
+B075TC8VMM,805,63,209,398,128,True,True,True,True,False,5,2,0,BRAECNstock,BRAECNstock,BRAECNstock,Computers & Accessories,Sleeves,5,False
+B07TCH28B8,481,24,159,190,102,True,True,True,True,False,5,1,0,MegaGear,MegaGear,MegaGear,Camera & Photo,Camera Cases,4,True
+B002DUEE0W,936,27,294,453,155,True,True,True,True,False,10,2,0,Coby,Coby,Coby,Camera & Photo,Camcorders,4,False
+B08HVQN1QB,346,35,212,0,93,True,True,False,True,False,5,1,0,FeiYen,FeiYen,FeiYen,Computers & Accessories,Computers & Accessories,2,False
+B09J92H67M,360,44,48,123,137,True,True,True,True,False,5,1,0,XPG,XPG,ADATA,Computers & Accessories,Memory,5,False
+B0BPMNM5J3,383,26,153,0,198,True,True,False,True,False,5,1,0,JETech,JETech,JETech,Computers & Accessories,Screen Protectors,4,True
+B08BV43RF7,226,27,47,24,119,True,True,True,True,False,4,1,0,APC,APC,APC,Accessories & Supplies,Power Strips,4,True
+B00W0XW2XS,367,54,222,0,86,True,True,False,True,False,4,1,0,BAXIA TECHNOLOGY,BAXIA TECHNOLOGY,BAXIA TECHNOLOGY®,Camera & Photo,Camcorder Bundles,4,False
+B09XD93QW7,597,40,216,180,154,True,True,True,True,False,5,2,0,Thrcat,Thrcat,Thrcatus,Computers & Accessories,Decals,5,False
+B01BY92NHS,327,59,172,0,91,True,True,False,True,False,5,1,0,FixCracked,,FixCracked,Computers & Accessories,Digitizers,4,True
+B09NJK4YZS,353,37,198,0,113,True,True,False,True,False,5,1,0,Weewooday,Weewooday,Weewooday,Computers & Accessories,Single Board Computers,4,True
+B0B4JVPWMJ,590,44,313,0,229,True,True,False,True,False,5,2,0,COLSUR,COLSUR,COLSUR,Home Audio,Clock Radios,4,True
+B08D71PVXG,813,64,285,258,198,True,True,True,True,False,7,2,0,TP-Link,TP-Link,TP-Link,Computers & Accessories,Network Cards,5,True
+B01DGA17O8,448,28,108,173,131,True,True,True,True,False,8,1,0,SilverStone Technology,SilverStone Technology,Silverstone,Computers & Accessories,Fans & Cooling,5,False
+B07B7FYP8Q,134,20,0,2,106,True,False,True,True,False,0,1,0,JIEJIA,JIEJIA,JIEJIA,Computers & Accessories,Memory Card Adapters,5,False
+B0882S92LT,480,44,295,0,136,True,True,False,True,False,5,1,0,MOUNT PRO,MOUNT PRO,,Computers & Accessories,Monitor Arms,5,True
+B0BBR4BKLG,376,39,234,0,98,True,True,False,True,False,5,1,0,Trlyc,Trlyc,TRLYC,Camera & Photo,Backgrounds,5,True
+B07KMFD6RQ,399,46,239,0,109,True,True,False,True,False,5,1,0,Snugg,Snugg,Snugg,Computers & Accessories,Cases,5,True
+B0B6H12ZLP,316,42,252,0,17,True,True,False,True,False,5,1,0,Amzpas,,,Wearable Technology,Replacement Bands,4,True
+B08LPH88X7,254,34,115,0,100,True,True,False,True,False,5,1,0,ZhiYo,ZhiYo,ZhiYo,Accessories & Supplies,Cable Sleeves,4,True
+B0C69CCSJW,867,76,544,0,242,True,True,False,True,False,5,2,0,Beelink,Beelink,,Computers & Accessories,Minis,5,True
+B097Y88GH4,569,44,409,0,111,True,True,False,True,False,5,2,0,KOOSLA,KOOSLA,"Dongguan Topely Commodity Technology Co.,Ltd",Accessories & Supplies,Power Strips,4,True
+B0BFWFVD7J,363,36,172,0,149,True,True,False,True,False,5,1,0,SODI,SODI,SODI,"Headphones, Earbuds & Accessories",Cases,3,True
+B08136WJXW,593,51,404,0,133,True,True,False,True,False,5,2,0,Wansenda,Wansenda,WANSENDA,Computers & Accessories,USB Flash Drives,4,True
+B07HYG9FPT,468,49,292,0,121,True,True,False,True,False,5,1,0,bXterra,bXterra,Bxterra Power Technology,Computers & Accessories,Uninterruptible Power Supply (UPS),4,False
+B08Q852L6N,546,36,246,0,259,True,True,False,True,False,7,2,0,Retevis,Retevis,Retevis,Portable Audio & Video,Two-Way Radios,4,True
+B09J2DS33Q,360,39,219,0,98,True,True,False,True,False,5,1,0,Winceed,Winceed,Winceed,Television & Video,Remote Controls,4,True
+B01N2LVCQC,298,13,211,0,69,True,True,False,True,False,5,1,0,S-ZONE,,S-ZONE,Computers & Accessories,Backpacks,5,False
+B071NFDHX3,301,21,0,138,137,True,False,True,True,False,0,1,0,Logitech,Logitech,Logitech,Computers & Accessories,Mice,5,False
+B07GT9W3YG,440,31,72,200,130,True,True,True,True,False,4,1,0,PIONEER,PIONEER,Pioneer,Car & Vehicle Electronics,Coaxial Speakers,6,True
+B00SBMQO8G,107,6,15,18,59,True,True,True,True,False,1,1,0,Kipling,,"Vanity Fair Brands, LP - Kipling",Computers & Accessories,Backpacks,5,False
+B00F0XQWUO,112,20,70,0,17,True,True,False,True,False,5,1,0,Assurant,,Assurant,Electronics Warranties,Electronics Warranties,2,True
+B0971XBV8M,285,24,258,0,0,True,True,False,False,False,8,1,0,Amazon,,,(brak),(brak),0,True
+B07YQ6LNJM,219,29,41,3,138,True,True,True,True,False,5,1,0,Amazon Renewed,JBL,JBL,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B074CQ8QQF,156,12,36,14,85,True,True,True,True,False,4,1,0,DJI,DJI,DJI,(brak),(brak),0,False
+B0744FVVHT,426,44,229,0,149,True,True,False,True,False,5,1,0,mCover,mCover,"iPearl Inc, USA",Computers & Accessories,Hard Shell Cases,5,True
+B091GM2BDS,372,73,161,0,133,True,True,False,True,False,5,1,0,Fintie,Fintie,FINTIE,Computers & Accessories,Cases,5,False
+B00095OAQG,540,33,118,262,119,True,True,True,True,False,10,2,0,SABRENT,SABRENT,SABRENT,Computers & Accessories,Enclosures,5,False
+B0979ZFGMJ,598,47,348,0,198,True,True,False,True,False,6,2,0,SOCOTRAN,SOCOTRAN,Anybetter,Portable Audio & Video,Two-Way Radios,4,True
+B0160EA2C0,358,40,161,0,152,True,True,False,True,False,5,1,0,Mount-It!,Mount-It!,,Television & Video,TV Wall & Ceiling Mounts,5,True
+B00A1PM340,234,34,122,0,73,True,True,False,True,False,8,1,0,i-Blason,i-Blason,i-Blason,Computers & Accessories,Tablet Accessories,3,False
+B08L4YB3QC,857,71,546,0,235,True,True,False,True,False,5,2,0,Ostrich,Ostrich,Ostrich,Computers & Accessories,Chargers & Adapters,4,True
+B00KPR031E,733,63,46,484,131,True,True,True,True,False,5,2,0,Jensen,Jensen,ASA Electronics,Car & Vehicle Electronics,Coaxial Speakers,6,True
+B0BCW7WS61,358,59,172,0,121,True,True,False,True,False,5,1,0,J&D,J&D,J&D Tech,Television & Video,RCA,5,True
+B0B5FV5J5H,822,43,655,0,119,True,True,False,True,False,7,2,0,CAVIX,CAVIX,CAVIX,Camera & Photo,Tripod Heads,4,True
+B0BMTVYH9G,379,33,240,0,101,True,True,False,True,False,5,1,0,Silicloak,Silicloak,Silicloak,Television & Video,Remote Controls,4,True
+B073K3LPGF,660,24,227,249,153,True,True,True,True,False,7,2,0,LG,LG,,Television & Video,OLED TVs,4,False
+B08JQ1QW8B,582,66,360,0,151,True,True,False,True,False,5,2,0,ausleben,ausleben,ausleben,Computers & Accessories,Screen Protectors,4,False
+B09BC3V9S7,566,38,59,235,225,True,True,True,True,False,5,2,0,キングストンテクノロジー,キングストンテクノロジー,キングストンテクノロジー,Computers & Accessories,Memory,5,True
+B0B48FLMLF,317,70,136,0,106,True,True,False,True,False,5,1,0,OWC,OWC,Other World Computing,(brak),(brak),0,True
+B0BHVM4D6R,695,27,165,373,124,True,True,True,True,False,5,2,0,SAMSUNG,SAMSUNG,Samsung,(brak),(brak),0,True
+B08NT1V647,458,45,272,0,135,True,True,False,True,False,5,1,0,Comfyable,Comfyable,Comfyable,Computers & Accessories,Sleeves,5,False
+B07X2586Y5,438,50,258,0,125,True,True,False,True,False,6,1,0,DOSS,DOSS,Wonders Tech,Portable Audio & Video,Portable Bluetooth Speakers,4,True
+B01ID76MOE,285,38,163,0,78,True,True,False,True,False,5,1,0,INFILAND,,Infiland,Computers & Accessories,Cases,5,False
+B0B1ZH2KHS,557,78,350,0,124,True,True,False,True,False,5,2,0,JSAUX,JSAUX,"Shenzhen Wuyishi Technology Co.,Ltd",Home Audio,Selector Switch Boxes,5,True
+B0B8ZHF99W,291,43,232,0,11,True,True,False,True,False,6,1,0,enkic,,,Wearable Technology,Replacement Bands,4,True
+B0BQJJV8MP,396,41,244,0,106,True,True,False,True,False,5,1,0,AMOCAM,AMOCAM,AMOCAM,Security & Surveillance,Home Security Systems,3,True
+B09JVKRNMK,661,84,476,0,96,True,True,False,True,False,5,2,0,Dadanism,Dadanism,Dadanism,Computers & Accessories,Sleeves,5,True
+B00M559KGI,402,21,27,185,161,True,True,True,True,False,3,1,0,Disney,Disney,,Amazon Cloud Drive T&C Offer,Amazon Cloud Drive T&C Offer,2,False
+B0B2K1PVRJ,255,36,92,0,122,True,True,False,True,False,4,1,0,kwmobile,kwmobile,KW-Commerce,Television & Video,Remote Controls,4,True
+B07VPYYP9B,591,59,380,0,147,True,True,False,True,False,5,2,0,UGREEN,UGREEN,UGREEN GROUP LIMITED,Computers & Accessories,USB Cables,6,False
+B07S1NCJYB,703,50,203,350,94,True,True,True,True,False,5,2,0,Buruis,Buruis,Buruis,Computers & Accessories,Sleeves,5,False
+B07JB9Q3FW,598,17,89,358,125,True,True,True,True,False,5,2,0,SEGA,SEGA,Sega Toys,Camera & Photo,Telescopes,4,True
+B09S5H5J4R,1256,77,500,351,319,True,True,True,True,False,5,3,0,HP,HP,,Computers & Accessories,Traditional Laptops,5,True
+B08YXVYZ2Q,519,30,215,154,113,True,True,True,True,False,10,1,7,Verbatim,Verbatim,VERBATIM CORPORATION,Computers & Accessories,CD-R,5,True
+B0BM9MWZ3K,436,42,220,0,170,True,True,False,True,False,5,1,0,Bolt Dropper,Bolt Dropper,Bolt Dropper,Accessories & Supplies,Cable Ties,4,True
+B00F144HSG,1482,23,138,1178,135,True,True,True,True,False,5,3,0,Epson,Epson,,Video Projectors,Video Projectors,2,False
+B0B4GK8FBL,1576,32,122,1267,147,True,True,True,True,False,5,4,0,Tripp Lite,Tripp Lite,Tripp Lite,Computers & Accessories,Uninterruptible Power Supply (UPS),4,True
+B005HSG3YC,246,30,63,86,60,True,True,True,True,False,5,1,0,Marware,,MarBlue (Kindle Accessories),Computers & Accessories,Screen Protectors,4,False
+B09H41CDM8,410,49,245,3,106,True,True,True,True,False,5,1,0,LORELEI,LORELEI,LORELEI,"Headphones, Earbuds & Accessories",On-Ear Headphones,4,True
+B005FNBEUW,325,19,62,73,162,True,True,True,True,False,6,1,0,Sennheiser Consumer Audio,Sennheiser Consumer Audio,Sennheiser,Home Audio,Stereo Jack Cables,5,True
+B07VRBHH93,216,21,31,0,159,True,True,False,True,False,4,1,0,DJI,DJI,DJI,Camera & Photo,Camera Mounts & Clamps,5,True
+B09Z13GX17,1287,73,266,597,344,True,True,True,True,False,5,3,0,HP,HP,,Computers & Accessories,Traditional Laptops,5,False
+B08T9H7WPD,309,36,51,56,158,True,True,True,True,False,4,1,0,C2G,C2G,C2G,Computers & Accessories,DVI,6,True
+B07TPLKYQK,559,51,171,230,100,True,True,True,True,False,5,2,0,Dteck,Dteck,Dteck,Computers & Accessories,Cases,5,False
+B07MLRYVLX,551,86,296,0,164,True,True,False,True,False,4,2,0,VUOHOEG,VUOHOEG,VUOHOEG,Computers & Accessories,Chargers & Adapters,4,True
+B09M86GV7D,288,41,166,0,76,True,True,False,True,False,5,1,0,Fintie,Fintie,FINTIE,eBook Readers & Accessories,Covers,3,True
+B083M8MZK1,143,20,0,19,99,True,False,True,True,False,0,1,0,Amazon Renewed,Apple,Apple Computer,Computers & Accessories,Mice,5,True
+B083SJFN5K,516,40,222,157,91,True,True,True,True,False,5,1,4,AyaWico,AyaWico,AyaWico,"Headphones, Earbuds & Accessories",Cases,3,False
+B06XGD2GYR,1090,48,293,610,132,True,True,True,True,False,5,3,0,Fancy Buying,Fancy Buying,"Dongguan Lewe Electronics Co., Ltd",Computers & Accessories,Batteries,4,True
+B07CVFNQS1,422,47,238,0,133,True,True,False,True,False,5,1,0,FD,FD,FD,Computers & Accessories,Mice,5,False
+B09KP2195S,820,58,312,206,235,True,True,True,True,False,5,2,0,HP,HP,,Computers & Accessories,Minis,5,False
+B08YXSVKQQ,569,73,348,0,143,True,True,False,True,False,5,2,0,PEUZAVA,PEUZAVA,PEUZAVA,Television & Video,HDMI Cables,5,True
+B08KY36YGC,333,42,228,0,58,True,True,False,True,False,6,1,0,IMPAWFAN,,IMPAWFAN,Wearable Technology,Replacement Bands,4,True
+B08N5ZKHY8,384,81,92,0,206,True,True,False,True,False,5,1,0,Mushkin,Mushkin,Mushkin Enhanced,Computers & Accessories,Memory,5,True
+B09ZK7FPHP,642,44,444,0,149,True,True,False,True,False,6,2,0,Xhwykzz,,Xhwykzz 010,Computers & Accessories,HDMI-to-VGA Adapters,5,False
+B097LLYFRR,478,44,335,0,94,True,True,False,True,False,5,1,0,ONE LIFE,ONE LIFE,ONE LIFE,Computers & Accessories,Sleeves,5,True
+B086F84DYN,408,36,133,102,130,True,True,True,True,False,5,1,0,Nanuk,Nanuk,"Plasticase, Inc.",Camera & Photo,Camera Cases,4,True
+B071JNNVT7,237,43,114,0,75,True,True,False,True,False,9,1,0,Apple,Apple,,(brak),(brak),0,False
+B07SLNM6L1,260,41,123,0,91,True,True,False,True,False,5,1,0,Keybudz,Keybudz,Keybudz,"Headphones, Earbuds & Accessories",Cases,3,False
+B08DMGTDQL,722,32,159,353,169,True,True,True,True,False,5,2,0,Lenovo,Lenovo,Lenovo,Computers & Accessories,Traditional Laptops,5,True
+B0098TAGHQ,467,32,66,232,128,True,True,True,True,False,5,1,0,Kastar,Kastar,Kastar,Camera & Photo,Camera Batteries,6,True
+B09V4T218C,1003,58,242,571,124,True,True,True,True,False,5,2,0,TNP Products,TNP Products,TNP Products,Home Audio,Power Cords,5,True
+B0BFR3QPWR,217,22,59,12,115,True,True,True,True,False,5,1,0,ZOVITS,ZOVITS,ZOVITS,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B07DBYS7DG,424,46,110,151,109,True,True,True,True,False,5,1,0,AKWOX,AKWOX,Akwox,Television & Video,Remote Controls,4,True
+B073XLLY98,612,12,120,347,124,True,True,True,True,False,5,2,0,SLIK,SLIK,SLIK,Camera & Photo,Complete Tripods,4,False
+B0BHW77SMD,631,52,480,0,94,True,True,False,True,False,5,2,0,NECESPOW,NECESPOW,NECESPOW,Portable Audio & Video,FM Transmitters,5,True
+B08131DLP8,362,59,225,0,74,True,True,False,True,False,5,1,0,Velavior,,Velavior,Wearable Technology,Replacement Bands,4,True
+B08YKGSTCT,341,15,127,62,130,True,True,True,True,False,4,1,0,Amazon Renewed,RCA,,Video Projectors,Video Projectors,2,True
+B00ATD9QKS,387,26,0,228,127,True,False,True,True,False,0,1,0,Cable Matters,Cable Matters,Acedining,Television & Video,HDMI Cables,5,False
+B095C8FYJ8,556,43,377,0,131,True,True,False,True,False,8,2,0,LETTON,LETTON,"SHENZHEN LETTON DIGITAL TECHNOLOGY CO.,LTD",Computers & Accessories,Keyboard & Mouse Combos,5,True
+B0BHHXCCCM,1098,41,898,0,154,True,True,False,True,False,5,3,0,EURANS,EURANS,EURANS,Wearable Technology,Smartwatches,3,True
+B01HD07G56,1288,59,258,811,153,True,True,True,True,False,5,3,0,Pyle,Pyle,Sound Around,Car & Vehicle Electronics,Marine Speakers,4,True
+B008XEGXMO,364,13,117,151,74,True,True,True,True,False,4,1,0,Orion,Orion,Orion,Camera & Photo,Eyepieces,6,False
+B086357NVS,412,50,224,0,132,True,True,False,True,False,5,1,0,ProCase,ProCase,ProCase,Computers & Accessories,Cases,5,False
+B0C69JB9SM,558,54,326,53,117,True,True,True,True,False,5,2,0,EYIW,EYIW,EYIW,"Headphones, Earbuds & Accessories",Earbud Headphones,4,True
+B0B3TRT8WM,666,41,173,208,236,True,True,True,True,False,6,2,0,Logitech,Logitech,Logitech,Computers & Accessories,Mice,5,True
+B09JP9TZMJ,389,44,242,0,99,True,True,False,True,False,3,1,0,seeed studio,Seeed studio,seeed studio,Computers & Accessories,Single Board Computers,4,True
+B004XMWBMQ,239,26,53,54,98,True,True,True,True,False,5,1,0,Fancierstudio,Fancierstudio,fancierstudio,Camera & Photo,Backgrounds,5,False
+B092TTGTWM,473,37,221,98,110,True,True,True,True,False,5,1,0,FooHOOK,,FooHOOK,"Headphones, Earbuds & Accessories",Cases,3,True
+B07SCZCCPN,574,57,341,0,172,True,True,False,True,False,7,2,0,BAOFENG,BAOFENG,BAOFENG,Portable Audio & Video,Two-Way Radios,4,True
+B009XGH2HG,793,19,209,400,157,True,True,True,True,False,13,2,0,Edifier,Edifier,Edifier,Computers & Accessories,Computer Speakers,5,False
+B00NHVZ2MU,288,51,132,0,100,True,True,False,True,False,5,1,0,MagicMobile,MagicMobile,MagicMobile,Portable Audio & Video,Cases,4,False
+B073KRWLGV,830,45,293,386,99,True,True,True,True,False,5,2,0,PHAT SATELLITE,PHAT SATELLITE,PHAT SATELLITE,Television & Video,Coaxial Cables,5,True
+B07BV9JGYR,155,27,10,3,106,True,True,True,True,False,1,1,0,Blackvue,Blackvue,PITTASOFT,(brak),(brak),0,True
+B07W6CN749,418,33,131,98,148,True,True,True,True,False,5,1,0,LG,LG,"Systor Systems, Inc.",Computers & Accessories,Internal Blu-ray Drives,6,False
+B01CCY0ACO,853,40,306,382,117,True,True,True,True,False,5,2,0,YAHE,YAHE,YAHE,Computers & Accessories,CD & DVD Drives,6,False
+B07NLNJQ25,574,23,60,360,123,True,True,True,True,False,5,2,0,Fotodiox,Fotodiox,Fotodiox Inc.,Camera & Photo,Adapters & Converters,5,True
+B071JLZP1K,798,43,216,439,91,True,True,True,True,False,5,2,0,Feisman,Feisman,,Computers & Accessories,Sleeves,5,False
+B09F9N66Q3,443,45,240,0,153,True,True,False,True,False,5,1,0,Fintie,Fintie,FINTIE,Computers & Accessories,Keyboard Cases,5,True
+B09729PBJB,374,35,179,0,155,True,True,False,True,False,5,1,0,AOKLANT,AOKLANT,AOKLANT,Accessories & Supplies,Cable Ties,4,True
+B01GCQHO7W,538,20,188,172,150,True,True,True,True,False,5,2,0,ZYD,ZYD,G-Cord,Computers & Accessories,Lightning Cables,6,False
+B0BCJ3TS73,516,39,294,73,102,True,True,True,True,False,5,1,4,Smatree,Smatree,Smatree,Computers & Accessories,Sleeves,5,True
+B005177HS0,265,23,83,54,97,True,True,True,True,False,5,1,0,Kingston,Kingston,"Kingston Digital, Inc.",Computers & Accessories,USB Flash Drives,4,False
+B07ZQ3BVFX,764,51,214,372,121,True,True,True,True,False,5,2,0,RICHEN,RICHEN,RICHEN,Computers & Accessories,Messenger & Shoulder Bags,5,True
+B0BXPH6DQ1,557,37,130,189,194,True,True,True,True,False,5,2,0,GTSE,GTSE,GTSE,Accessories & Supplies,Cable Ties,4,True
+B07QQVFG8J,201,26,46,22,99,True,True,True,True,False,2,1,0,TP-Link,TP-Link,TP-Link,Camera & Photo,Dome Cameras,5,False
+B008I64Y1E,859,16,51,757,28,True,True,True,True,False,4,2,0,SquareTrade,,SquareTrade,Electronics Warranties,Electronics Warranties,2,False
+B0716JX8WG,287,29,138,0,115,True,True,False,True,False,5,1,0,BalsaCircle,BalsaCircle,BalsaCircle,Camera & Photo,Backgrounds,5,True
+B091GG2T37,793,46,407,0,335,True,True,False,True,False,5,2,0,Samzuy,Samzuy,,Computers & Accessories,Webcams,6,True
+B00U77TFOS,340,18,5,181,128,True,True,True,True,False,1,1,0,SOL REPUBLIC,SOL REPUBLIC,Sol Republic,"Headphones, Earbuds & Accessories",On-Ear Headphones,4,False
+B07F2M3SKV,591,49,342,0,195,True,True,False,True,False,5,2,0,Ruaeoda,Ruaeoda,Ruaeoda,Computers & Accessories,USB Cables,6,True
+B07XH1XWPC,394,41,233,0,115,True,True,False,True,False,5,1,0,PRUNUS,PRUNUS,PRUNUS,Portable Audio & Video,Personal Radios,4,False
+B07Z2PTQXM,333,59,152,0,118,True,True,False,True,False,5,1,0,Jarmor,Jarmor,JARMOR,"Headphones, Earbuds & Accessories",Earpads,3,True
+B09BJKQTZS,330,38,172,0,116,True,True,False,True,False,5,1,0,NIUTRENDZ,NIUTRENDZ,NIUTRENDZ,"Headphones, Earbuds & Accessories",Cases,3,True
+B07JYP8CVZ,242,12,9,87,127,True,True,True,True,False,1,1,0,DJI,DJI,DJI,Camera & Photo,Film Cameras,4,True
+B08H4GT438,551,49,193,237,66,True,True,True,True,False,5,2,0,Zora,,Zora,"Headphones, Earbuds & Accessories",Cases,3,True
+B09F6BNZFJ,412,46,263,0,98,True,True,False,True,False,5,1,0,geekboy,geekboy,geekboy,"Headphones, Earbuds & Accessories",Cases,3,True
+B0BKWGCSK5,633,67,220,123,216,True,True,True,True,False,7,2,0,NETGEAR,NETGEAR,NETGEAR,Computers & Accessories,Routers,4,True
+B08MPJZ9PS,706,37,296,241,125,True,True,True,True,False,5,2,0,CHDENUO,Flywrun,Cokosoxo,Camera & Photo,Dome Cameras,5,False
+B00MGKZZHK,242,10,119,0,109,True,True,False,True,False,5,1,0,Lab C,Lab C,Lab C,Computers & Accessories,Stands,4,False
+B09ZXL1KB1,551,44,384,0,119,True,True,False,True,False,5,2,0,VINTEZ,VINTEZ,VINTEZ,Computers & Accessories,Screen Protectors,5,True
+B0B4BP5WSY,553,39,327,0,182,True,True,False,True,False,5,2,0,DGLK,DGLK,,Computers & Accessories,USB Fans,5,True
+B088P35N4W,720,56,448,0,211,True,True,False,True,False,5,2,0,Greuame,Greuame,Greuame,Computers & Accessories,USB Fans,5,False
+B08KPX617R,464,49,261,0,149,True,True,False,True,False,5,1,0,INFILAND,INFILAND,INFILAND,Computers & Accessories,Cases,5,True
+B08PD31F68,106,3,0,3,94,True,False,True,True,True,0,1,0,ZYF,ZYF,PhirePhul,Television & Video,Remote Controls,4,False
+B00HARCHZ2,428,49,54,52,266,True,True,True,True,False,4,1,0,Amazon Renewed,Lenovo,,Computers & Accessories,Towers,5,True
+B00LZKRRRI,262,24,68,5,156,True,True,True,True,False,6,1,0,Corsair,Corsair,Corsair,Computers & Accessories,Case Fans,6,True
+B09CF6Y7PB,389,25,73,72,210,True,True,True,True,False,5,1,0,Lian Li,Lian Li,Lian Li,Computers & Accessories,Computer Cases,5,True
+B0894NYLQ4,508,50,347,0,107,True,True,False,True,False,5,1,0,MagicHold,MagicHold,MagicHold,Computers & Accessories,Laptop Accessories,3,True
+B08J4CX39L,878,40,725,0,108,True,True,False,True,False,5,2,0,Newaner,Newaner,Newaner,Computers & Accessories,Stands,4,False
+B07RX265NW,704,51,283,232,131,True,True,True,True,False,5,2,0,VAESIDA,VAESIDA,VAESIDA,Computers & Accessories,Keyboard Skins,6,True
+B08HGZCFRY,487,51,259,0,171,True,True,False,True,False,5,1,0,Fintie,Fintie,FINTIE,Computers & Accessories,Keyboard Cases,5,True
+B08YD73VLT,726,54,255,281,129,True,True,True,True,False,5,2,0,Feams,Feams,Feams,Computers & Accessories,Cases,5,False
+B09PYKYXDX,370,44,251,0,71,True,True,False,True,False,5,1,0,DTTO,DTTO,DTTO,eBook Readers & Accessories,Covers,3,True
+B094FSKBZ4,392,55,193,0,139,True,True,False,True,False,5,1,0,MoKo,MoKo,MoKo,Computers & Accessories,Cases,5,False
+B06XF1LZJ4,809,41,266,380,115,True,True,True,True,False,5,2,0,FreedConn,FreedConn,FreedConn,Car & Vehicle Electronics,Bluetooth Headsets,5,False
+B07RJXBFBW,342,54,198,0,85,True,True,False,True,False,5,1,0,Guker,Guker,Guker,Computers & Accessories,Cases,5,True
+B088C36NJV,372,14,233,0,120,True,True,False,True,False,5,1,0,Urth,Urth,Urth,Camera & Photo,Polarizing Filters,5,True
+B00A36R32Y,214,21,22,51,112,True,True,True,True,False,3,1,0,Fotodiox,Fotodiox,Fotodiox Inc.,Camera & Photo,Lens Hoods,5,True
+B01H3JMJ2M,378,33,201,0,140,True,True,False,True,False,5,1,0,YIKESHU,YIKESHU,YIKESHU,"Headphones, Earbuds & Accessories",Earbud Headphones,4,False
+B014RK39N8,232,43,77,0,107,True,True,False,True,False,5,1,0,WirelessFinest,WirelessFinest,WirelessFinest,Accessories & Supplies,Headsets,4,True
+B084Z647VL,380,68,199,0,108,True,True,False,True,False,5,1,0,JJC,JJC,"Jinjiacheng Photography Equipment Co.,Ltd.",Camera & Photo,Lens Hoods,5,True
+B07P1B9PSV,419,40,100,148,122,True,True,True,True,False,5,1,0,SAMSUNG,SAMSUNG,Samsung & Everything But Stromboli,Computers & Accessories,Micro SD Cards,5,False
+B0B5XKDZTB,386,41,232,0,108,True,True,False,True,False,5,1,0,Assistrust,Assistrust,Assistrust,Home Audio,Sound Bars,4,True
+B00SA9G5R0,575,84,143,109,231,True,True,True,True,False,5,2,0,T POWER,T POWER,T POWER,Power Accessories,AC Adapters,3,True
+B084BPXNC5,364,27,200,0,132,True,True,False,True,False,5,1,0,Midland,Midland,Midland,Television & Video,Radio Antennas,5,True

@@ -202,7 +202,10 @@ with tab_42:
         st.plotly_chart(style(fig, height=420), width="stretch")
         st.caption("10 kontekstów: 1 chunk z produktu, o który pyta pytanie, i 9 najlepiej ocenionych chunków innych "
                    "produktów. Dla danego pytania te same chunki na każdej pozycji, więc porównanie jest sparowane. "
-                   "U-kształt (Liu et al. 2023) wymaga, by obie krawędzie (1 i 10) były lepsze od środka.")
+                   "U-kształt (Liu et al. 2023) wymaga, by obie krawędzie (1 i 10) były lepsze od środka. "
+                   "Pula kandydatów: top-30; gdy produktu źródłowego tam nie ma, jego najlepszy chunk jest dobierany "
+                   "tym samym zapytaniem zawężonym do produktu (jedna reguła dla wszystkich pytań; dotyczy tylko "
+                   "q_0044, ranga 36, dodanego 30.12.2026). To kontrolowany kontekst, nie wynik wyszukiwarki.")
 
         st.subheader("Istotność: pozycja − pozycja brzegowa")
         significance_block("E4.2", "Pozycja B − krawędź A (95% CI)")

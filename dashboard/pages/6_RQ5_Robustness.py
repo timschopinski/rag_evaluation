@@ -153,7 +153,8 @@ def type_bars(runs: list[str], names: dict[str, str], colors: dict[str, str], me
 
 first = next(iter(res.values())).iloc[0]
 st.caption(
-    f"300 pytań in-scope + 299 OOD w 5 typach · embedding: {first['embedding_model']} · chunking: fixed-size "
+    f"{int(res['e5.1']['eval_sample'].max()) if 'e5.1' in res else '?'} pytań in-scope + "
+    f"{int(res['e5.2']['eval_sample'].max()) if 'e5.2' in res else '?'} OOD w 5 typach · embedding: {first['embedding_model']} · chunking: fixed-size "
     f"{int(first['chunk_size'])} tokenów · top-k = {int(first['top_k'])} · LLM: {first['llm_model']} · "
     f"sędzia: {first['eval_llm_model']} (zachowanie, poprawność, RAGAS)"
 )

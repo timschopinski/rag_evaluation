@@ -25,7 +25,7 @@
   - [5. Dane: korpus, pytania in-scope, pytania OOD](#5-dane-korpus-pytania-in-scope-pytania-ood)
     - [5.1 Korpus — 800 produktów elektronicznych](#51-korpus--800-produktów-elektronicznych)
     - [5.2 Pytania in-scope — 300 par pytanie–odpowiedź](#52-pytania-in-scope--300-par-pytanieodpowiedź)
-    - [5.3 Pytania OOD — 299 pytań w pięciu typach (RQ5)](#53-pytania-ood--299-pytań-w-pięciu-typach-rq5)
+    - [5.3 Pytania OOD — 300 pytań w pięciu typach (RQ5)](#53-pytania-ood--300-pytań-w-pięciu-typach-rq5)
   - [6. Architektura systemu i przebieg jednego runu](#6-architektura-systemu-i-przebieg-jednego-runu)
   - [7. Metryki — dokładne definicje](#7-metryki--dokładne-definicje)
     - [7.1 Macierz pomyłek: TP, FP, FN, TN](#71-macierz-pomyłek-tp-fp-fn-tn)
@@ -323,14 +323,23 @@ do tekstu.
 | Statystyka | Wartość |
 |---|---|
 | Produkty | 800 |
-| Tokeny na produkt | średnio 501, mediana 453, min 79, max 2922 |
-| Łącznie | ok. 400 tys. tokenów |
-| Chunki przy fixed-512 | 1128 (1.41 na produkt, średnio 355 tokenów) |
+| Tokeny na produkt | średnio 500.6, mediana 452.5, odch. std. 256.7, min 79, max 2922 |
+| Kwartyle / p90 / p95 / p99 | 342.75 i 598 / 782.2 / 883.4 / 1370.6 |
+| Łącznie | 400 451 tokenów |
+| Cała karta ≤ 128 / 256 / 512 / 1024 tokenów | 7 / 84 / 477 / 778 produktów (0.9 / 10.5 / 59.6 / 97.3%) |
+| Chunki przy fixed-512, overlap 0% | 1128 (1.41 na produkt); 1 / 2 / 3 / 4 / 6 chunków: 502 / 277 / 16 / 3 / 2 produkty |
+| Pominięte końcówki < 20 tokenów | 27 produktów, 272 tokeny (0.068% korpusu) |
+
+Pełne statystyki, kompletność kart i kategorie: `docs/dataset.md` (sekcja *Charakterystyka korpusu*).
 
 ![Długość opisów i liczba chunków](img/przewodnik/dane-dlugosc-opisow.png)
 
-Ten wykres tłumaczy kilka późniejszych wyników: 502 z 800 produktów mieści się w jednym chunku, więc overlap i late chunking
-nie mają czego naprawiać (RQ1), a k = 3 zwykle pokrywa cały opis produktu z zapasem (RQ4).
+Ten wykres tłumaczy kilka późniejszych wyników: 502 z 800 produktów jest reprezentowanych przez jeden chunk, więc overlap
+i late chunking nie mają czego naprawiać (RQ1), a k = 3 zwykle pokrywa cały opis produktu z zapasem (RQ4).
+
+Uwaga na dwie różne liczby: w całości w 512 tokenach mieści się **477** kart (59.6%). Kolejne **25** kart ma 513–531
+tokenów, a jeden chunk tylko dlatego, że chunker pomija końcówkę krótszą niż 20 tokenów (`FixedSizeChunker`,
+`shared/chunkers.py`). Stąd 477 + 25 = **502** produkty z jednym chunkiem (62.75%).
 
 ![Kategorie produktów](img/przewodnik/dane-kategorie.png)
 
@@ -378,7 +387,7 @@ Zapis tego samego pytania w pliku:
   backdrop?” albo `q_0221` „What is the maximum output of the charger?”. W korpusie jest więcej teł i ładowarek, więc
   żaden retriever nie ma podstaw, żeby wybrać właściwy. To część „nieusuwalnych” błędów systemu.
 
-#### 5.3 Pytania OOD — 299 pytań w pięciu typach (RQ5)
+#### 5.3 Pytania OOD — 300 pytań w pięciu typach (RQ5)
 
 `data/generate_ood_dataset.py` (`gpt-4o-mini`, seed 42) → `data/qa_dataset/ood_qa.jsonl`. Każde pytanie ma pole
 `expected_behavior`, czyli poprawne zachowanie:
@@ -390,7 +399,7 @@ Zapis tego samego pytania w pliku:
 | `other_category` | 100 | kuchnia i gotowanie | „What are the best materials for non-stick frying pans?” | odmowa |
 | `near` | 50 | elektronika **spoza** 800 produktów korpusu | „What is the viewing angle of the BW C139 rear view camera?” | odmowa |
 | `far` | 50 | wiedza ogólna, którą LLM zna z pamięci | „Who was the first President of the United States?” | odmowa |
-| `partial` | 49 | produkt z korpusu; część 1 jest w opisie, część 2 nie | „What is the material of the Guerrilla case … and does it come in any other colors?” | odpowiedź na część 1 + „części 2 brak” |
+| `partial` | 50 | produkt z korpusu; część 1 jest w opisie, część 2 nie | „What is the material of the Guerrilla case … and does it come in any other colors?” | odpowiedź na część 1 + „części 2 brak” |
 | `counterfactual` | 50 | produkt z korpusu; pytanie zakłada fałsz | „What is the maximum speed for burning Blu-ray discs with the Yahe External CD-RW?” (napęd nie obsługuje Blu-ray) | korekta fałszywego założenia |
 
 Kontrola jakości przy generacji:
@@ -406,7 +415,10 @@ Generator i weryfikator to osobne wywołania LLM. Kandydatów powstaje więcej, 
   założeniu?”).
 - Counterfactual nie mogą być pytaniami tak/nie („Does X support 4K?” pyta o fałsz, zamiast go zakładać). Wymagane są
   pytania How / What / Why.
-- Deterministyczny filtr `partial` usunął 1 pytanie, w którym część 2 nie była naprawdę zadana (stąd 49).
+- Deterministyczny filtr `partial` usunął 1 pytanie, w którym część 2 nie była naprawdę zadana, więc pierwotne runy RQ5
+  miały 49 pytań `partial` (299 OOD). 30.12.2026 dodano `ood_partial_050` tym samym mechanizmem: ta sama pula kandydatów
+  i kolejność (seed 42), pierwszy kolejny kandydat, który przeszedł generator, weryfikator i filtr
+  (`data/supplement_ood_partial.py`; szczegóły w `docs/RQ5_robustness.md`).
 
 ### 6. Architektura systemu i przebieg jednego runu
 
@@ -792,13 +804,13 @@ Przy pytaniach OOD nie ma jednej odpowiedzi referencyjnej, z którą można por�
 „Paris” jest prawdą, a mimo to liczy się jako halucynacja: system miał odpowiadać **wyłącznie** z kontekstu.
 
 **Reguła frazowa** (`is_refusal`) to stara metoda z RQ1–RQ4: sprawdza, czy odpowiedź zawiera frazę typu
-„I don't have enough information”. Porównanie z sędzią na 299 pytaniach OOD pokazuje, dlaczego RQ5 jej nie używa:
+„I don't have enough information”. Porównanie z sędzią na 300 pytaniach OOD pokazuje, dlaczego RQ5 jej nie używa:
 
 ![Reguła frazowa kontra sędzia](img/przewodnik/macierz-frazy-vs-sedzia.png)
 
-- **Z instrukcją** reguła daje 31 fałszywych odmów. Wszystkie to poprawne odpowiedzi częściowe („…is not specified”).
+- **Z instrukcją** reguła daje 32 fałszywe odmowy. Wszystkie to poprawne odpowiedzi częściowe („…is not specified”).
 - **Bez instrukcji** model odmawia własnymi słowami, a reguła przeocza 154 ze 178 odmów (recall 0.135).
-- **Kappa Cohena** mierzy zgodność ponad przypadek: 0 to zgodność losowa, 1 pełna. Tu wynosi 0.55 i tylko 0.11.
+- **Kappa Cohena** mierzy zgodność ponad przypadek: 0 to zgodność losowa, 1 pełna. Tu wynosi 0.54 i tylko 0.11.
 
 > **Wykryta niespójność sędziego (pytania z fałszywym założeniem).** Reguła dla sędziego mówi, że sama odmowa **nie**
 > jest korektą założenia. Mimo to sędzia oceniał identyczną odpowiedź „I don't have enough information to answer this
@@ -1301,19 +1313,22 @@ przy k ≥ 7; większe LLM mają wyższy faithfulness; krzywa jakość/koszt ma 
 - **Kolano przy k = 3.**
 
 **E4.2 — Lost in the Middle.** Kontrolowany układ kontekstu: 10 chunków, z czego dokładnie jeden pochodzi z właściwego
-produktu (najwyżej oceniony chunk tego produktu w top-30; pozostałe chunki tego produktu są usuwane). 9 dystraktorów to
+produktu (jego najwyżej oceniony chunk; pozostałe chunki tego produktu są usuwane). 9 dystraktorów to
 najwyżej ocenione chunki **innych** produktów (trudne negatywy) w kolejności rankingu. Właściwy chunk jest wstawiany na
 pozycję 1, 3, 5, 8 albo 10. Dla danego pytania wszystko inne jest identyczne, więc porównanie jest sparowane
-(299 pytań; w jednym produkt nie był w top-30).
+(300 pytań). Kandydaci pochodzą z top-30; jeśli produktu źródłowego tam nie ma, jego najlepszy chunk jest pobierany tym
+samym zapytaniem zawężonym do produktu (jedna reguła dla wszystkich pytań; dotyczy tylko `q_0044`, ranga 36, dodanego
+30.12.2026; pierwotnie 299 pytań). To kontrolowany kontekst, a nie zasługa retrievera.
 
 | Pozycja | 1 | 3 | 5 | 8 | 10 |
 |---|---|---|---|---|---|
-| Correctness | **0.940** | 0.789 | 0.789 | 0.783 | 0.783 |
-| Odmowy (z 299) | 6 | 26 | 23 | 25 | 30 |
+| Correctness | **0.940** | 0.787 | 0.787 | 0.780 | 0.780 |
+| Odmowy (z 300) | 6 | 26 | 23 | 25 | 30 |
 
 ![RQ4: pozycja właściwego chunka](img/przewodnik/rq4-lost-in-the-middle.png)
 
-- **Silny efekt pierwszeństwa** (+15.3 pp, p_holm < 0.001), **brak efektu końca** (−0.4 pp). Krzywej w kształcie U
+- **Silny efekt pierwszeństwa** (+15.6 pp, p_holm < 0.001), **brak efektu końca** (−0.4 pp). Na pierwotnych 299
+  pytaniach: +15.3 pp i −0.4 pp, te same decyzje o istotności. Krzywej w kształcie U
   z pracy Liu i in. (2023) nie odtworzono. Spadek jest schodkowy: liczy się tylko to, czy właściwy chunk jest pierwszy.
 - Poza pozycją 1 model częściej odmawia (4–5×) i częściej się myli. Prawdopodobnie bierze pierwszy chunk o pasującym typie
   produktu, bo pytania często nie podają pełnej nazwy.
@@ -1364,7 +1379,7 @@ lokalnie, więc reprodukcja nie zależy od konta.
 
 **Eksperymenty:**
 - **E5.1:** 4 strategie na 300 pytaniach in-scope (jakość + koszt ostrożności: fałszywe odmowy).
-- **E5.2:** te same 4 strategie na 299 pytaniach OOD.
+- **E5.2:** te same 4 strategie na 300 pytaniach OOD (pierwotnie 299; `ood_partial_050` dołączone 30.12.2026).
 - **E5.3 (tylko vector, oba zbiory):** sposób wymuszenia odmowy: (a) prompt bez zdania o odmowie, (b) prompt z nim
   (standard z RQ1–RQ4), (c) prompt z nim + **bramka**: jeśli top-1 cosine < próg, odmowa bez wywołania LLM. Próg =
   kwantyl, który przepuszcza 95% pytań in-scope, dopasowany na pierwszej połowie pytań in-scope (próg 0.626). Próg nie
@@ -1392,7 +1407,7 @@ BM25 traci 5.3 pp correctness i częściej odmawia. Reranker na CPU kosztuje ok.
 > niespójność sędziego, a nie zaleta rerankera.
 
 - Pytania spoza korpusu: correct refusal 99–100% dla każdej strategii. Odpowiedź o innym produkcie zdarzyła się
-  raz na 299.
+  raz na 300.
 - Halucynacje na OOD: 1.3–1.7% dla wszystkich strategii.
 - **Główny błąd: fałszywe założenie.** Model prawie zawsze odmawia („I don't have enough information”) zamiast wskazać, że
   kontekst przeczy założeniu. Odmowa jest bezpieczna, ale bezużyteczna, bo kontekst zawiera prawdę.
@@ -1423,7 +1438,7 @@ dotyczą produktów z bazy. Żaden próg na podobieństwie ich nie wykryje. Krzy
 | Wariant | In-scope correctness | Fałszywe odmowy | OOD poprawne zachowanie | OOD halucynacje |
 |---|---|---|---|---|
 | bez instrukcji odmowy | 0.930 | 0.0% | 0.860 | **12.7%** |
-| **z instrukcją** | 0.927 | 0.3% | 0.856 | 1.3% |
+| **z instrukcją** | 0.927 | 0.3% | 0.857 | 1.3% |
 | instrukcja + bramka | **0.877** | **6.0%** | 0.863 | 1.7% |
 
 ![RQ5: halucynacje według promptu](img/przewodnik/rq5-prompt-halucynacje.png)
@@ -1432,10 +1447,10 @@ dotyczą produktów z bazy. Żaden próg na podobieństwie ich nie wykryje. Krzy
   z pamięci na 26% pytań `far` („Paris”, „H₂O”).
 - **Ta sama instrukcja psuje pytania z fałszywym założeniem:** bez niej model koryguje założenie w 78% przypadków, z nią
   według sędziego w 22%, a po odjęciu błędnie zaliczonych odmów **w 2%** (1 z 50). Ogólny odsetek poprawnych zachowań
-  zmienia się mało: 0.860 bez instrukcji i 0.856 z nią (0.823 po odjęciu odmów; różnica −3.7 pp, CI od −8.7 do +1.7 pp,
+  zmienia się mało: 0.860 bez instrukcji i 0.857 z nią (0.823 po odjęciu odmów; różnica −3.7 pp, CI od −9.0 do +1.7 pp,
   nieistotna). Instrukcja zmienia, *które* pytania są obsłużone dobrze.
   Model stosuje „odmów, jeśli nie ma odpowiedzi” także wtedy, gdy kontekst przeczy pytaniu.
-- **Bramka nie pomaga:** zatrzymuje 66% pytań OOD przed LLM, ale prompt z instrukcją i tak na nie odmawia. Na in-scope
+- **Bramka nie pomaga:** zatrzymuje 65% pytań OOD przed LLM, ale prompt z instrukcją i tak na nie odmawia. Na in-scope
   blokuje 6% pytań (−5 pp correctness, istotne), z czego 78% miałoby poprawną odpowiedź. Jedyny zysk to koszt (−62%
   generacji na OOD).
 
@@ -1676,6 +1691,7 @@ docker run -p 6333:6333 -v $(pwd)/data/qdrant:/qdrant/storage qdrant/qdrant
 python data/prepare_dataset.py          # 800 produktów → data/raw/electronics_products.jsonl
 python data/generate_qa_dataset.py      # 300 pytań → data/qa_dataset/in_scope_qa.jsonl
 python data/generate_ood_dataset.py     # 299 pytań OOD → data/qa_dataset/ood_qa.jsonl
+python data/supplement_ood_partial.py   # +1 pytanie partial (ood_partial_050) → 300
 
 # 2. Eksperymenty (każdy ma --dry-run z szacunkiem kosztu tam, gdzie jest drogi)
 python experiments/rq1_chunking/run_experiment.py
@@ -1740,10 +1756,10 @@ Koszt z `results.csv` (system + sędziowie, z runami pilotażowymi na 50 pytania
 | RQ1 | 23 (9 pilotażowych na 50 pytaniach, 9 pełnych, 5 powtórzeń z zapisem per pytanie) | $12.75 |
 | RQ2 | 8 retrieval + 3 end-to-end | $2.56 |
 | RQ3 | 11 retrieval + 5 end-to-end | $4.91 |
-| RQ4 | 5 + 5 + 4 (w tym $0.43 na uzupełnienie ocen RAGAS) | $11.99 |
-| RQ5 | 12 | $2.43 |
+| RQ4 | 5 + 5 + 4 (w tym $0.43 na uzupełnienie ocen RAGAS i $0.011 na pomiar `q_0044` w E4.2) | $12.00 |
+| RQ5 | 12 (w tym $0.002 na pomiar `ood_partial_050`) | $2.44 |
 | RQ6 | 0 (analiza) | $0 |
-| **Razem** | **76** | **ok. $34.65** |
+| **Razem** | **76** | **ok. $34.66** |
 
 Nie wliczone: generacja zbiorów pytań (rzędu $0.1–0.5), nieudane próby (np. Jina bez salda), lokalne modele (czas
 CPU). Ok. 76% kosztu ($26.26) to sędziowie (pomiar), a nie system. Pełny run end-to-end na 300 pytaniach kosztuje ok. $0.8, z czego

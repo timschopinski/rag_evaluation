@@ -653,11 +653,11 @@
       "slides": [
         {
           "title": "Dane",
-          "body": "800 produktów, 1128 chunków, 300 pytań, 299 pytań OOD."
+          "body": "800 produktów, 1128 chunków, 300 pytań, 300 pytań OOD."
         },
         {
           "title": "Koszt",
-          "body": "76 runów, ok. $34.65, sędziowie 76%."
+          "body": "76 runów, ok. $34.66, sędziowie 76%."
         },
         {
           "title": "Zwycięzca",
@@ -843,7 +843,7 @@
         "Ok. $35"
       ],
       "answer": 3,
-      "explanation": "$34.65, w tym $26.26 za sędziów.",
+      "explanation": "$34.66, w tym $26.26 za sędziów.",
       "sources": [
         {
           "label": "PRZEWODNIK §0, §15–17 (test)"

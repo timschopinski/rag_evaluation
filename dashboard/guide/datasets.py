@@ -31,7 +31,8 @@ def corpus_to_questions() -> go.Figure:
     }
     edges = [("source", "filter"), ("filter", "corpus"), ("filter", "pool"), ("corpus", "in_scope"),
              ("corpus", "partial"), ("corpus", "counterfactual"), ("pool", "near"), ("llm", "other"), ("llm", "far")]
-    return flow(nodes, edges, "Skąd pochodzi każde z 599 pytań", 520)
+    total = len(questions("in_scope_qa.jsonl")) + int(counts.sum())
+    return flow(nodes, edges, f"Skąd pochodzi każde z {total} pytań", 520)
 
 
 def in_scope_recipe() -> go.Figure:
@@ -58,7 +59,7 @@ def verified_recipe() -> go.Figure:
         "p1": Node(11, 76, "<b>Produkt z korpusu</b><br>bez pytania in-scope", "data", 19, 20),
         "p2": Node(33, 76, "<b>Generator</b><br>pytanie z 2 częściami:<br>jedna jest w opisie,<br>druga nie", "step", 19, 28),
         "p3": Node(57, 76, "<b>Weryfikator LLM</b><br>pełny opis: czy część 2<br>jest zadana? czy opis<br>na nią odpowiada?", "judge", 22, 28),
-        "p4": Node(86, 76, "<b>częściowe: 49</b><br><i>What is the material of the<br>Guerrilla case… and does it<br>come in other colors?</i>", "result", 27, 28),
+        "p4": Node(86, 76, f"<b>częściowe: {questions('ood_qa.jsonl')['ood_type'].eq('partial').sum()}</b><br><i>What is the material of the<br>Guerrilla case… and does it<br>come in other colors?</i>", "result", 27, 28),
         "c1": Node(11, 26, "<b>Produkt z korpusu</b><br>bez pytania in-scope", "data", 19, 20),
         "c2": Node(33, 26, "<b>Generator</b><br>pytanie, które zakłada<br>fałszywy fakt<br>(How / What / Why)", "step", 19, 28),
         "c3": Node(57, 26, "<b>Weryfikator LLM</b><br>czy opis wprost<br>przeczy założeniu?<br>+ filtr pytań tak/nie", "judge", 22, 28),

@@ -37,6 +37,30 @@ def test_unbuildable_questions_are_skipped():
         arrange_context(qa, _res("src", "x1", "x2"), position=4, size=3)
 
 
+def test_pool_extension_fetches_the_source_only_when_it_is_missing():
+    """One rule for every question: the lookup is consulted only if the pool has no source chunk."""
+    qa = {"source_product_id": "src", "question": "q"}
+    calls = []
+
+    def lookup(question, source):
+        calls.append((question, source))
+        return RetrievalResult(Chunk(id="deep", doc_id=source, text="src#deep"), 0.5, 36)
+
+    # Source in the pool: identical to the call without a lookup, and the lookup is never used
+    in_pool = _res("x1", "src", "x2", "x3")
+    assert arrange_context(qa, in_pool, 2, 4, lookup) == arrange_context(qa, in_pool, 2, 4)
+    assert calls == []
+    # Source missing: the looked-up chunk goes to the requested position, distractors are unchanged
+    missing = _res("x1", "x2", "x3", "x4")
+    by_pos = {p: arrange_context(qa, missing, p, 4, lookup) for p in (1, 2, 4)}
+    for p, ctx in by_pos.items():
+        assert ctx[p - 1] == "src#deep"
+        assert [c for c in ctx if c != "src#deep"] == ["x1#0", "x2#1", "x3#2"]
+    assert calls == [("q", "src")] * 3
+    # A lookup that finds nothing leaves the question unbuildable, as before
+    assert arrange_context(qa, missing, 1, 4, lambda q, s: None) is None
+
+
 # ── evaluate_queries extensions ──────────────────────────────────────────────
 
 class _Static(BaseRetriever):

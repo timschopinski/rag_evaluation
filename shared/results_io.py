@@ -16,7 +16,7 @@ def load_final_results(results_dir: Path) -> pd.DataFrame:
     Runs at the largest eval sample only, and the latest run per config.
 
     The largest sample is taken per question set where runs record one (RQ5 mixes 300
-    in-scope and 299 OOD questions in one stage), otherwise one OOD run would hide another.
+    in-scope and 300 OOD questions in one stage), otherwise one OOD run would hide another.
     """
     raw = pd.read_csv(results_dir / "results.csv")
     if "question_set" in raw:

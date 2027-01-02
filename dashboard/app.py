@@ -23,6 +23,7 @@ RESEARCH_QUESTIONS = [
 
 st.title("Wpływ strategii przetwarzania i wyszukiwania informacji na jakość systemów RAG")
 st.caption("Korpus: Amazon Reviews 2023 — Electronics, 800 produktów · ewaluacja: RAGAS")
+st.page_link("pages/1_Korpus.py", label="Korpus: statystyki kart produktowych", icon=":material/inventory_2:")
 
 config = Config.load()
 

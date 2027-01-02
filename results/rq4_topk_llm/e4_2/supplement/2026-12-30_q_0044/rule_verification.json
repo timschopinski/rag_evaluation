@@ -1,0 +1,14 @@
+{
+  "questions": 300,
+  "original": 299,
+  "identical_contexts": 299,
+  "best_chunk_matches_lookup": 300,
+  "retrieval_metrics_match": 299,
+  "distractors_identical": 300,
+  "built_only_by_extension": [
+    "q_0044"
+  ],
+  "unbuildable": [],
+  "mismatches": [],
+  "ok": true
+}

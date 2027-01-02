@@ -10,18 +10,35 @@
 
 Odpowiednio dobrane strategie przetwarzania dokumentów, reprezentacji wektorowej i wyszukiwania informacji istotnie wpływają na jakość odpowiedzi systemów RAG, przy czym poprawa jakości odpowiedzi może wiązać się ze zwiększeniem czasu odpowiedzi, zużycia zasobów oraz kosztu przetwarzania.
 
+### Cel badawczy i scenariusz
+
+Celem jest zmierzenie, jak chunking, model embeddingowy, strategia wyszukiwania, top-k i model LLM wpływają na jakość
+odpowiedzi, odporność na pytania spoza bazy i koszt systemu RAG. Scenariuszem zastosowania (założeniem projektowym) jest
+asystent wielomarkowego sklepu z elektroniką, który odpowiada na pytania klientów o funkcje i parametry produktów
+wyłącznie na podstawie kart produktowych o nierównej jakości i kompletności, musi rozróżniać podobne produkty, odmawiać,
+gdy karta nie zawiera odpowiedzi, i działać przy ograniczonym koszcie.
+
+### Dane
+
+- **Korpus:** 800 kart produktowych z `McAuley-Lab/Amazon-Reviews-2023` (`raw_meta_Electronics`): pierwsze 800 produktów
+  spełniających filtr, 662 wartości pola `store`, 21 kategorii pierwszego poziomu, 47.6% kart bez opisu słownego,
+  mediana 452.5 tokena na kartę; przy fixed-512 1128 fragmentów (477 kart mieści się w 512 tokenach w całości, 502
+  produkty mają jeden fragment). Korpus nie jest reprezentatywną próbą rynku. Szczegóły i wykresy:
+  [docs/dataset.md](docs/dataset.md).
+- **Pytania:** 300 pytań in-scope (RQ1–RQ6) i 300 pytań OOD w pięciu typach (RQ5).
+
 ---
 
 ## Pytania badawcze
 
 | # | Pytanie | Status |
 |---|---------|--------|
-| [RQ1](docs/RQ1_chunking.md) | Jak strategia podziału dokumentów wpływa na jakość systemu RAG? | 🔲 Planowane |
-| [RQ2](docs/RQ2_embeddings.md) | Jak wybór modelu embeddingowego wpływa na jakość wyszukiwania? | 🔲 Planowane |
-| [RQ3](docs/RQ3_search_strategies.md) | Jak strategia wyszukiwania wpływa na jakość odpowiedzi? | 🔲 Planowane |
-| [RQ4](docs/RQ4_topk_llm.md) | Jak top-k i model LLM wpływają na jakość i wydajność? | 🔲 Planowane |
-| [RQ5](docs/RQ5_robustness.md) | Jak system radzi sobie z pytaniami OOD (poza bazą wiedzy)? | 🔲 Planowane |
-| [RQ6](docs/RQ6_cost_quality.md) | Jaki jest trade-off jakość vs. koszt dla różnych konfiguracji? | 🔲 Planowane |
+| [RQ1](docs/RQ1_chunking.md) | Jak strategia podziału dokumentów wpływa na jakość systemu RAG? | ✅ Zakończone |
+| [RQ2](docs/RQ2_embeddings.md) | Jak wybór modelu embeddingowego wpływa na jakość wyszukiwania? | ✅ Zakończone |
+| [RQ3](docs/RQ3_search_strategies.md) | Jak strategia wyszukiwania wpływa na jakość odpowiedzi? | ✅ Zakończone |
+| [RQ4](docs/RQ4_topk_llm.md) | Jak top-k i model LLM wpływają na jakość i wydajność? | ✅ Zakończone |
+| [RQ5](docs/RQ5_robustness.md) | Jak system radzi sobie z pytaniami OOD (poza bazą wiedzy)? | ✅ Zakończone |
+| [RQ6](docs/RQ6_cost_quality.md) | Jaki jest trade-off jakość vs. koszt dla różnych konfiguracji? | ✅ Zakończone |
 
 ---
 
